@@ -153,5 +153,11 @@ const SITE = {
   /* ------------------------------------------------------------- Software
      Hidden while empty. Example:
      { title: "Line-follower sim", hook: "PID line follower in Python", url: "https://github.com/..." }, */
-  software: [],
+  software: [
+    {
+      title: "Garmin sleep & training dashboard",
+      hook: "Streamlit app on my own Garmin data: bedtime, recovery and workout suggestions (Python, SQLite)",
+      url: "https://github.com/wangjmryan/garmin-sleep",
+    },
+  ],
 };
