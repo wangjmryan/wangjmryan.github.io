@@ -114,6 +114,35 @@ const SITE = {
     },
 
     {
+      type: "log",
+      slug: "garmin",
+      title: "Garmin sleep & training dashboard",
+      hook: "Streamlit app on my own Garmin data: bedtime, recovery and workout suggestions (Python, SQLite)",
+      status: "in daily use",
+      image: "",
+
+      goal:
+        "Turn my Garmin sleep, HRV and workout data into two answers I use every day: " +
+        "what time to go to bed, and what workout to do.", // DRAFT, from your résumé
+
+      facts: [
+        { label: "Code",  value: "[github.com/wangjmryan/baseline](https://github.com/wangjmryan/baseline)" },
+        { label: "Stack", value: "Python, Streamlit, pandas, SQLite" },
+        { label: "Size",  value: "3,900+ lines of Python" },
+        { label: "Data",  value: "6 Garmin Connect data streams, stored in SQLite" },
+      ],
+
+      done: [
+        "Garmin Connect sync that handles token expiry, request limits and paging.",  // DRAFT, from your résumé
+        "Bedtime target and workout recommendation from sleep, HRV and training data.",
+        "Photo-based meal logging with the Gemini API.",
+      ],
+      next: [],
+
+      log: [],
+    },
+
+    {
       type: "gallery",
       slug: "prints",
       title: "3D-printed parts",
@@ -153,11 +182,5 @@ const SITE = {
   /* ------------------------------------------------------------- Software
      Hidden while empty. Example:
      { title: "Line-follower sim", hook: "PID line follower in Python", url: "https://github.com/..." }, */
-  software: [
-    {
-      title: "Garmin sleep & training dashboard",
-      hook: "Streamlit app on my own Garmin data: bedtime, recovery and workout suggestions (Python, SQLite)",
-      url: "https://github.com/wangjmryan/baseline",
-    },
-  ],
+  software: [],
 };
