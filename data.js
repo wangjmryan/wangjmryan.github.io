@@ -16,7 +16,7 @@
 
 const SITE = {
   name: "Ryan Wang",
-  updated: "2026-11-18",   // shown at the bottom of the page
+  updated: "2026-12-01",   // shown at the bottom of the page
 
   /* ---------------------------------------------------------------- Bio
      DRAFT. A few short paragraphs, in your own voice. The first one is what
@@ -157,7 +157,7 @@ const SITE = {
     {
       title: "Garmin sleep & training dashboard",
       hook: "Streamlit app on my own Garmin data: bedtime, recovery and workout suggestions (Python, SQLite)",
-      url: "https://github.com/wangjmryan/garmin-sleep",
+      url: "https://github.com/wangjmryan/baseline",
     },
   ],
 };
