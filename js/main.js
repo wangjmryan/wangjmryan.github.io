@@ -205,9 +205,7 @@
           t.url ? h("a", { class: "item-name", href: t.url }, t.name) : h("span", { class: "item-name" }, t.name),
           t.role && h("span", { class: "item-desc" }, t.role))),
       t.points && t.points.length > 0 && h("ul", { class: "item-notes" }, t.points.map((p) => h("li", null, p))),
-      t.model
-        ? h("div", { class: "gallery is-natural" }, modelViewer(t.model, t.modelName || t.name, () => figures(t.images, true)))
-        : figures(t.images, true)
+      figures(t.images, true)
     )));
   }
 
@@ -316,7 +314,7 @@
   // drag to turn it. No WebGL or no file: show the fallback pictures instead.
   function modelViewer(url, title, fallback) {
     const canvas = h("canvas", { class: "model", role: "img", tabindex: "0", "aria-label": "3D model of the " + title + ". Drag, or use the arrow keys, to turn it." });
-    const fig = h("figure", null, canvas, h("figcaption", null, h("span", { class: "item-desc" }, "Drag to turn it.")));
+    const fig = h("figure", null, canvas);
     const gl = canvas.getContext("webgl");
     if (!gl) return fallback();
     const giveUp = () => { const pics = fallback(); if (pics) fig.replaceWith(pics); else fig.remove(); };

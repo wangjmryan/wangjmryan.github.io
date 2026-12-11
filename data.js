@@ -170,8 +170,6 @@ const SITE = {
         "Designed a two-part cable-management clamp in Onshape that mounts to the frame and keeps wiring secure.",
         "In progress: a modular Onshape enclosure for a vertical-profiling float.",
       ],
-      model: "assets/wutt_clamp.stl",
-      modelName: "cable-management clamp",
     },
     {
       name: "Sustainable Physical AI Society",
