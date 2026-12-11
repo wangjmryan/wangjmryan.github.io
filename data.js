@@ -42,8 +42,8 @@ const SITE = {
              "in progress", "done".
      image:  optional photo for the list, e.g. "assets/drone.jpg". A photo
              with a plain or cut-out background looks best.
-     images: optional pictures shown on the build page, each
-             { image: "assets/x.png", alt: "what it shows", caption: "", purpose: "" }.
+     images: optional pictures on the build page, each
+             { image: "assets/x.png", alt: "what it shows" }.
              A picture whose file isn't there yet is simply left out.
      type:   "log" (a build log) or "gallery" (a set of items, e.g. prints). */
   builds: [
@@ -51,28 +51,17 @@ const SITE = {
       type: "log",
       slug: "garmin",
       title: "Garmin sleep & training dashboard",
-      hook: "a Streamlit app on my own Garmin data that suggests a bedtime and a workout (Python, SQLite)",
+      hook: "tells me when to sleep and how to train, from my own Garmin data",
       status: "in daily use",
       image: "",
-
-      goal:
-        "Turn my Garmin sleep, HRV and workout data into two answers I use every day: " +
-        "what time to go to bed, and what workout to do.",
-
+      goal: "A Streamlit app I use every day. It pulls my sleep, HRV and workouts from Garmin Connect and turns them into a bedtime and a workout.",
       facts: [
         { label: "Code",  value: "[github.com/wangjmryan/baseline](https://github.com/wangjmryan/baseline)" },
-        { label: "Stack", value: "Python, Streamlit, pandas, SQLite" },
-        { label: "Size",  value: "3,900+ lines of Python" },
-        { label: "Data",  value: "6 Garmin Connect data streams, stored in SQLite" },
+        { label: "Stack", value: "Python, Streamlit, SQLite, Gemini API" },
       ],
-
-      done: [
-        "Garmin Connect sync that handles token expiry, rate limits and paging.",
-        "Bedtime target and workout recommendation from sleep, HRV and training data.",
-        "Photo-based meal logging with the Gemini API.",
+      images: [
+        { image: "assets/garmin_today.png", alt: "The dashboard's Today tab: last night's sleep score, a recovery check, tonight's bedtime and a suggested workout (sample data)" },
       ],
-      next: [],
-
       log: [],
     },
 
@@ -80,188 +69,77 @@ const SITE = {
       type: "log",
       slug: "drone",
       title: "Autonomous quadcopter",
-      hook: "a $150 quad that flies a GPS waypoint mission and drops a payload",
+      hook: "a $150 quad that flies a GPS mission and drops a payload",
       status: "sourcing parts",
       image: "",
-
-      goal:
-        "Build an autonomous quadcopter on INAV that can fly a GPS waypoint mission and drop a " +
-        "payload with a servo-actuated release. Keep the whole build near $150. It hasn't been built or flown yet.",
-
-      // Key facts, shown as a short list on the build page.
+      goal: "An INAV quad that flies a GPS waypoint mission and drops a payload with a servo. Parts are picked; it hasn't been built or flown yet.",
       facts: [
-        { label: "Budget",   value: "about $150 [CAD?]" },
-        { label: "Firmware", value: "INAV" },
-        { label: "Frame",    value: "F450" },
-        { label: "Flight controller", value: "SpeedyBee F405 Wing Mini" },
-        { label: "Payload",  value: "servo-actuated release" },
+        { label: "Frame",  value: "F450, 2212 1400KV motors, 40A ESCs, 3S LiPo" },
+        { label: "Flight controller", value: "SpeedyBee F405 Wing Mini on INAV" },
+        { label: "Nav and link", value: "M100 GPS/compass, ELRS 2.4 GHz" },
+        { label: "Payload", value: "MG995 servo release" },
       ],
-
-      done: [
-        "Selected the parts: frame, motors, ESCs, props, flight controller, GPS/compass, receiver, payload servo and battery.",
-      ],
-      next: [
-        "Finish sourcing the parts.",
-        "Bench-test the flight controller and servo output with props off.",
-      ],
-
-      constraints: [
-        "Total budget around $150. [Is your transmitter included?]",
-        "Must run open-source firmware that supports waypoint missions.",
-      ],
-      decisions: [
-        {
-          title: "F450 frame",
-          body: "[Why: e.g. cheap, rugged, lots of room to mount a GPS mast and the payload servo, spare arms are easy to find.]",
-        },
-        {
-          title: "SpeedyBee F405 Wing Mini flight controller",
-          body: "[Why: e.g. price, spare PWM outputs for the servo, built-in BEC. It's sold as a fixed-wing board, so say how you'll set it up for a quad in INAV.]",
-        },
-        {
-          title: "INAV over Betaflight or ArduPilot",
-          body: "[Why: e.g. INAV has GPS navigation and missions, which Betaflight doesn't, and it runs on this cheap F405 board.]",
-        },
-      ],
-
-      // cost = price for ONE unit, as a number (no $). null if you don't know yet.
-      parts: [
-        { part: "F450 frame",                qty: 1, cost: null, why: "frame" },
-        { part: "2212 1400KV motor",         qty: 4, cost: null, why: "motors" },
-        { part: "40A ESC",                   qty: 4, cost: null, why: "motor speed control" },
-        { part: "8045 props",                qty: 4, cost: null, why: "props" },
-        { part: "SpeedyBee F405 Wing Mini",  qty: 1, cost: null, why: "flight controller, runs INAV" },
-        { part: "M100 GPS / compass",        qty: 1, cost: null, why: "position and heading for waypoints" },
-        { part: "ELRS 2.4 GHz receiver",     qty: 1, cost: null, why: "radio link" },
-        { part: "MG995 servo",               qty: 1, cost: null, why: "payload release" },
-        { part: "3S LiPo",                   qty: 1, cost: null, why: "battery" },
-      ],
-
-      learning: [
-        "[What has surprised you so far? e.g. how much of the budget goes to the battery and radio, not the frame.]",
-      ],
-
-      // Dated updates, NEWEST FIRST. Add new entries at the top.
-      log: [
-        { date: "2026-11-18", text: "Started this log. Parts selected; sourcing them now." },
-      ],
+      log: [],
     },
 
     {
       type: "log",
       slug: "cyberdeck",
-      title: "Handheld cyberdeck / runner game",
-      hook: "a Raspberry Pi Pico handheld with an OLED, buttons, a buzzer and a servo, running an endless-runner game",
+      title: "Handheld cyberdeck",
+      hook: "a Raspberry Pi Pico handheld running a runner game I built",
       status: "done",
       image: "",
-
-      goal:
-        "Started at the PRISM Collective “Build Your Own Cyberdeck” workshop, then extended on my own: " +
-        "a breadboard handheld that runs an endless-runner game, with a servo that shows the game speed like a speedometer. " +
-        "I wired the hardware, then uploaded, tested and debugged the firmware on the device. " +
-        "The game code was written with help from an AI assistant; I directed the fixes and tuned it by playtesting.",
-
+      goal: "Started at the PRISM Collective cyberdeck workshop, then extended on my own. I wired it, then tested and debugged the game on the device.",
       facts: [
-        { label: "Board",    value: "Raspberry Pi Pico (RP2040)" },
-        { label: "Display",  value: "128×64 two-colour OLED over I2C, on a second I2C bus" },
-        { label: "Inputs and outputs", value: "2 push buttons, a PWM buzzer, a hobby servo" },
-        { label: "Firmware", value: "C++ in the Arduino IDE, Arduino Mbed OS RP2040 core, AI-assisted" },
-        { label: "Started at", value: "PRISM Collective cyberdeck workshop, 1 December 2026" },
+        { label: "Hardware", value: "Raspberry Pi Pico, 128×64 OLED (I2C), buttons, buzzer, servo" },
+        { label: "Firmware", value: "C++, Arduino IDE" },
       ],
-
       images: [
-        {
-          image: "assets/cyberdeck.mp4",
-          alt: "Video: the runner game playing on the OLED, held in my hand, with the Pico and breadboard wiring behind it",
-          caption: "The game running on the device",
-          purpose: "",
-        },
+        { image: "assets/cyberdeck.jpg", alt: "The runner game on the OLED, held in my hand, with the Pico and breadboard wiring behind it" },
       ],
-
       done: [
-        "Wired the Pico, OLED, buttons, buzzer and servo on a breadboard.",
-        "Power-on self-test: a buzzer tone, a 0–180° servo sweep, an I2C bus scan that finds the display's address, and a full-screen pixel test.",
-        "A display driver that works with both SSD1306 and SH1106 controllers.",
-        "An endless runner with original pixel-art sprites at about 30 fps: delta-time physics (gravity, variable-height jumps, fast-fall, speed that ramps up), random obstacles spaced by speed so every pattern can be cleared, bounding-box collisions, high scores, and title / playing / game-over screens.",
-        "The servo sweeps with the game speed, a physical speedometer.",
+        "Self-test on power-up, and a driver for both common OLED controllers.",
+        "A 30 fps runner game with high scores; the servo shows the game speed.",
+        "Fixed edge noise and sprites splitting across the screen's yellow band.",
       ],
-      next: [],
-
-      learning: [
-        "Noise along the display's edge went away once I cleared the controller's full 132-column memory, not just the 128 columns the panel shows.",
-        "The OLED's top band is fixed yellow, so I moved the gameplay below it to stop sprites splitting across two colours.",
-        "The difficulty only felt right after playtesting on the device and tuning it.",
-      ],
-
-      log: [
-        { date: "2026-12-01", text: "Built the first version at the PRISM Collective “Build Your Own Cyberdeck” workshop." },
-      ],
+      log: [],
     },
 
     {
       type: "log",
       slug: "stirling",
       title: "Stirling engine (CAD)",
-      hook: "a Stirling engine modelled in Onshape from a step-by-step tutorial: 15 parts, one assembly, 2D drawings",
+      hook: "a 15-part Onshape assembly with drawings",
       status: "done",
       image: "",
-
-      goal:
-        "Learn Onshape parts, assemblies and drawings by modelling a complete Stirling engine, following a " +
-        "step-by-step design and assembly tutorial. The power piston, displacer and flywheel are linked so the " +
-        "mechanism moves together. This is CAD only; it hasn't been printed or built.",
-
+      goal: "A Stirling engine modelled in Onshape by following a step-by-step tutorial, with 2D drawings of the parts. CAD only; not built.",
       facts: [
-        { label: "Tool",         value: "Onshape" },
-        { label: "Method",       value: "followed a step-by-step design and assembly tutorial" },
-        { label: "Parts",        value: "15, across 5 part studios" },
-        { label: "Part studios", value: "Main Mechanism, Flywheel, Connecting Rod, Pins, Displacer" },
-        { label: "Assembly",     value: "one assembly, 12 mates" },
-        { label: "Drawings",     value: "2D engineering drawings of the components" },
+        { label: "Parts",    value: "15, in 5 part studios" },
+        { label: "Assembly", value: "12 mates linking piston, displacer and flywheel" },
       ],
-
+      model: "assets/stirling_engine.stl",   // binary STL, turned in 3D; the picture is the fallback
       images: [
-        {
-          image: "assets/stirling_engine.png",
-          alt: "Onshape render of the Stirling engine: a green spoked flywheel on a post above two round plates, with the glass piston sleeve and displacer between them",
-          caption: "The assembly in Onshape",
-          purpose: "power piston, displacer and flywheel joined with 12 mates",
-        },
+        { image: "assets/stirling_engine.png", alt: "Onshape render of the Stirling engine: a green spoked flywheel on a post above two round plates" },
       ],
-
-      done: [
-        "Modelled the lower and upper plates, glass sleeve, piston and piston sleeve, piston rod, displacer and displacer rod, connecting rods, flywheel, flywheel post, hub and pins.",
-        "Joined them in one assembly with 12 mates linking the power piston, displacer and flywheel.",
-        "Made 2D engineering drawings of the components.",
-      ],
-      next: [],
-
       log: [],
     },
 
     {
       type: "log",
-      slug: "game-panel",
-      title: "Arduino game control panel",
-      hook: "NASA Space Apps hackathon: an Arduino Uno panel of LEDs, a stepper and knobs, built to control our Mars game",
+      slug: "marsivity",
+      title: "Marsivity",
+      hook: "a Mars-outpost game on real NASA data, made at NASA Space Apps",
       status: "done",
       image: "",
-
-      goal:
-        "Built with a teammate at the NASA Space Apps hackathon: an Arduino Uno panel with 9 LEDs, a stepper motor and " +
-        "3 potentiometers, meant to show our game's live state and let the knobs set its three power channels. " +
-        "The game side is ready for it, but we didn't get the panel connected to the game before the end of the hackathon.",
-
+      goal: "Our team's Unity game for the NASA Space Apps 2026 Junior Astronaut Mission Trainer challenge. I added the home screen, the expedition tools, base camp and survey sites, and co-built an Arduino knob panel meant to control it.",
       facts: [
-        { label: "Event",  value: "NASA Space Apps Challenge 2026, Junior Astronaut Mission Trainer challenge" },
-        { label: "Game",   value: "Marsivity, our team's Unity game about running a Mars outpost in Gale Crater on real NASA data" },
-        { label: "Code",   value: "[github.com/aren-gg/NASA-SpaceAppsChallenge2026](https://github.com/aren-gg/NASA-SpaceAppsChallenge2026)" },
-        { label: "Board",  value: "Arduino Uno" },
-        { label: "Parts",  value: "9 LEDs, a stepper motor, 3 potentiometers" },
+        { label: "Code",  value: "[github.com/aren-gg/NASA-SpaceAppsChallenge2026](https://github.com/aren-gg/NASA-SpaceAppsChallenge2026)" },
+        { label: "Stack", value: "Unity, C#, Arduino Uno" },
       ],
-
-      done: [],
-      next: [],
+      images: [
+        { image: "assets/marsivity_terrain_tracks.png", alt: "The astronaut beside the rover and its tracks in Gale Crater at night, with the outpost behind" },
+        { image: "assets/marsivity_garden_ripe.png", alt: "Ripe crops in the outpost's greenhouse beds" },
+      ],
       log: [],
     },
 

@@ -239,8 +239,9 @@
       if (b.goal) parts.push(h("p", { class: "d-goal" }, b.goal));
       if (b.facts && b.facts.length) parts.push(h("dl", { class: "facts" },
         b.facts.flatMap((f) => [h("dt", null, f.label), h("dd", null, f.value)])));
-      const pics = figures(b.images, true);
-      if (pics) parts.push(h("div", { class: "gallery-wrap" }, pics));
+      const pics = () => figures(b.images, true);   // built only when needed, so a working model skips the download
+      const shown = b.model ? modelViewer(b.model, b.title, pics) : pics();
+      if (shown) parts.push(h("div", { class: "gallery-wrap" }, shown));
       if ((b.done && b.done.length) || (b.next && b.next.length)) parts.push(h("div", { class: "d-pair" },
         b.done && b.done.length > 0 && section("Done so far", bullets(b.done)),
         b.next && b.next.length > 0 && section("Next", bullets(b.next))));
@@ -283,19 +284,15 @@
 
   // Pictures as captioned figures. A picture whose file isn't there (yet)
   // removes itself instead of showing a broken image.
-  // natural: keep each picture's own shape (CAD screenshots, videos) instead
-  // of the 4:3 crop the prints gallery uses. A .mp4/.webm file becomes a
-  // silent, looping video with controls.
+  // natural: keep each picture's own shape (screenshots) instead of the 4:3
+  // crop the prints gallery uses.
   function figures(images, natural) {
     const list = (images || []).filter((i) => i.image);
     if (!list.length) return null;
     return h("div", { class: "gallery" + (natural ? " is-natural" : "") }, list.map((item) => {
-      const isVideo = /\.(mp4|webm|mov)$/i.test(item.image);
-      const img = isVideo
-        ? h("video", { src: item.image, "aria-label": item.alt || null, controls: true, muted: true, loop: true, playsinline: true, preload: "metadata" })
-        : h("img", { src: item.image, alt: item.alt || "", loading: "lazy", decoding: "async",
-            width: natural ? null : 800, height: natural ? null : 600 });
-      if (isVideo) img.muted = true;   // the attribute alone doesn't mute in every browser
+      // Natural-size pictures have no height until loaded, so lazy loading would never start them.
+      const img = h("img", { src: item.image, alt: item.alt || "", loading: natural ? null : "lazy", decoding: "async",
+        width: natural ? null : 800, height: natural ? null : 600 });
       const fig = h("figure", null, img,
         (item.caption || item.purpose) && h("figcaption", null,
           item.caption && h("span", { class: "item-name" }, item.caption), " ",
@@ -310,6 +307,91 @@
       });
       return fig;
     }));
+  }
+
+  // A binary STL drawn with plain WebGL in the page's grey, turning slowly;
+  // drag to turn it. No WebGL or no file: show the fallback pictures instead.
+  function modelViewer(url, title, fallback) {
+    const canvas = h("canvas", { class: "model", role: "img", "aria-label": "3D model of the " + title + ". Drag to turn it." });
+    const fig = h("figure", null, canvas, h("figcaption", null, h("span", { class: "item-desc" }, "Drag to turn it.")));
+    const gl = canvas.getContext("webgl");
+    if (!gl) return fallback();
+    const giveUp = () => { const pics = fallback(); if (pics) fig.replaceWith(pics); else fig.remove(); };
+
+    fetch(url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject())).then((buf) => {
+      // Binary STL: 80-byte header, triangle count, then 50 bytes per triangle.
+      const dv = new DataView(buf);
+      const n = dv.getUint32(80, true);
+      const pos = new Float32Array(n * 9), nor = new Float32Array(n * 9);
+      const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+      for (let i = 0; i < n * 9; i++) {
+        const v = dv.getFloat32(84 + Math.floor(i / 9) * 50 + 12 + (i % 9) * 4, true);
+        pos[i] = v; lo[i % 3] = Math.min(lo[i % 3], v); hi[i % 3] = Math.max(hi[i % 3], v);
+      }
+      const c = lo.map((l, k) => (l + hi[k]) / 2);
+      const r = Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2;
+      for (let i = 0; i < n * 9; i++) pos[i] = (pos[i] - c[i % 3]) / r;
+      for (let t = 0; t < n * 9; t += 9) {   // face normals from the edges; STL normals are often blank
+        const ax = pos[t + 3] - pos[t], ay = pos[t + 4] - pos[t + 1], az = pos[t + 5] - pos[t + 2];
+        const bx = pos[t + 6] - pos[t], by = pos[t + 7] - pos[t + 1], bz = pos[t + 8] - pos[t + 2];
+        const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+        for (let k = 0; k < 9; k += 3) { nor[t + k] = nx; nor[t + k + 1] = ny; nor[t + k + 2] = nz; }
+      }
+
+      const shader = (type, src) => { const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); return sh; };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, shader(gl.VERTEX_SHADER,
+        "attribute vec3 p,n;uniform mat4 mv,pr;varying vec3 vn;" +
+        "void main(){vn=mat3(mv)*n;gl_Position=pr*mv*vec4(p,1.);}"));
+      gl.attachShader(prog, shader(gl.FRAGMENT_SHADER,
+        "precision mediump float;uniform vec3 col;varying vec3 vn;" +
+        "void main(){float d=abs(dot(normalize(vn),normalize(vec3(.4,.7,.6))));gl_FragColor=vec4(col*(.4+.6*d),1.);}"));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return giveUp();
+      gl.useProgram(prog);
+      [["p", pos], ["n", nor]].forEach(([name, data]) => {
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, name);
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+      });
+      gl.enable(gl.DEPTH_TEST);
+      const u = (name) => gl.getUniformLocation(prog, name);
+
+      let yaw = 0.6, last = 0, dragX = null;
+      canvas.addEventListener("pointerdown", (e) => { dragX = e.clientX; canvas.setPointerCapture(e.pointerId); });
+      canvas.addEventListener("pointermove", (e) => { if (dragX !== null) { yaw += (e.clientX - dragX) * 0.01; dragX = e.clientX; } });
+      canvas.addEventListener("pointerup", () => { dragX = null; });
+      canvas.addEventListener("pointercancel", () => { dragX = null; });
+
+      function frame(now) {
+        if (!canvas.isConnected) return;              // left the build page
+        if (dragX === null && !reduceMotion.matches) yaw += Math.min(now - last, 50) * 0.0003;
+        last = now;
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.round(canvas.clientWidth * dpr), ht = Math.round(canvas.clientHeight * dpr);
+        if (canvas.width !== w || canvas.height !== ht) { canvas.width = w; canvas.height = ht; }
+        gl.viewport(0, 0, w, ht);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        // Model is Z-up: turn about Z, stand it up, tip it 20° towards the viewer, move it back.
+        const cy = Math.cos(yaw), sy = Math.sin(yaw), ct = Math.cos(0.35), st = Math.sin(0.35);
+        gl.uniformMatrix4fv(u("mv"), false, [
+          cy, sy * st, -sy * ct, 0,
+          -sy, cy * st, -cy * ct, 0,
+          0, ct, st, 0,
+          0, 0, -3.2, 1]);
+        const f = 1 / Math.tan(0.3), a = w / ht;
+        gl.uniformMatrix4fv(u("pr"), false, [f / a, 0, 0, 0, 0, f, 0, 0, 0, 0, -1.06, -1, 0, 0, -0.62, 0]);
+        const hex = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim();
+        gl.uniform3f(u("col"), ...[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255));
+        gl.drawArrays(gl.TRIANGLES, 0, n * 3);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }).catch(giveUp);
+    return fig;
   }
 
   // Parts table with a running total of the parts whose cost is known.
@@ -460,7 +542,7 @@
      are never hidden. Several arriving together go one after another. */
 
   const REVEAL = ".group-title, .items > .item, .foot, .d-goal, .facts, .d-section > h2, " +
-    ".bullets li, .decision, .parts tbody tr, .log li, .gallery figure";
+    ".bullets li, .decision, .parts tbody tr, .log li, .gallery:not(.is-natural) figure";   // natural pictures have no height to watch until they load
 
   const revealer = ("IntersectionObserver" in window) && new IntersectionObserver((entries) => {
     let n = 0;
