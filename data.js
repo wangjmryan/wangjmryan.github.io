@@ -54,7 +54,7 @@ const SITE = {
       hook: "tells me when to sleep and how to train, from my own Garmin data",
       status: "in daily use",
       image: "",
-      goal: "A Streamlit app I use every day. It pulls my sleep, HRV and workouts from Garmin Connect and turns them into a bedtime and a workout.",
+      goal: "I use it every day. It syncs my Garmin data into SQLite and logs meals from a photo with Gemini.",
       facts: [
         { label: "Code",  value: "[github.com/wangjmryan/baseline](https://github.com/wangjmryan/baseline)" },
         { label: "Stack", value: "Python, Streamlit, SQLite, Gemini API" },
@@ -72,7 +72,7 @@ const SITE = {
       hook: "a $150 quad that flies a GPS mission and drops a payload",
       status: "sourcing parts",
       image: "",
-      goal: "An INAV quad that flies a GPS waypoint mission and drops a payload with a servo. Parts are picked; it hasn't been built or flown yet.",
+      goal: "Parts are picked; it hasn't been built or flown yet.",
       facts: [
         { label: "Frame",  value: "F450, 2212 1400KV motors, 40A ESCs, 3S LiPo" },
         { label: "Flight controller", value: "SpeedyBee F405 Wing Mini on INAV" },
@@ -109,10 +109,10 @@ const SITE = {
       type: "log",
       slug: "stirling",
       title: "Stirling engine (CAD)",
-      hook: "a 15-part Onshape assembly with drawings",
+      hook: "modelled in Onshape, with 2D drawings of the parts",
       status: "done",
       image: "",
-      goal: "A Stirling engine modelled in Onshape by following a step-by-step tutorial, with 2D drawings of the parts. CAD only; not built.",
+      goal: "Modelled by following a step-by-step tutorial. CAD only; not built.",
       facts: [
         { label: "Parts",    value: "15, in 5 part studios" },
         { label: "Assembly", value: "12 mates linking piston, displacer and flywheel" },
@@ -131,14 +131,14 @@ const SITE = {
       hook: "a Mars-outpost game on real NASA data, made at NASA Space Apps",
       status: "done",
       image: "",
-      goal: "Our team's Unity game for the NASA Space Apps 2026 Junior Astronaut Mission Trainer challenge. I added the home screen, the expedition tools, base camp and survey sites, and co-built an Arduino knob panel meant to control it.",
+      goal: "Our team's Unity game for the Junior Astronaut Mission Trainer challenge. I added the home screen, the expedition tools, base camp and survey sites, and co-built an Arduino knob panel meant to control it.",
       facts: [
         { label: "Code",  value: "[github.com/aren-gg/NASA-SpaceAppsChallenge2026](https://github.com/aren-gg/NASA-SpaceAppsChallenge2026)" },
         { label: "Stack", value: "Unity, C#, Arduino Uno" },
       ],
       images: [
         { image: "assets/marsivity_terrain_tracks.png", alt: "The astronaut beside the rover and its tracks in Gale Crater at night, with the outpost behind" },
-        { image: "assets/marsivity_garden_ripe.png", alt: "Ripe crops in the outpost's greenhouse beds" },
+        { image: "assets/marsivity_hub.png", alt: "The astronaut in the outpost's domed command hub, beside the tree at its centre" },
       ],
       log: [],
     },

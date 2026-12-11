@@ -293,11 +293,12 @@
       // Natural-size pictures have no height until loaded, so lazy loading would never start them.
       const img = h("img", { src: item.image, alt: item.alt || "", loading: natural ? null : "lazy", decoding: "async",
         width: natural ? null : 800, height: natural ? null : 600 });
-      const fig = h("figure", null, img,
+      const fig = h("figure", null, h("a", { href: item.image }, img),   // tap for full size
         (item.caption || item.purpose) && h("figcaption", null,
           item.caption && h("span", { class: "item-name" }, item.caption), " ",
           item.purpose && h("span", { class: "item-desc" }, item.purpose)));
       img.addEventListener("error", () => {
+        if (PREVIEW) { fig.replaceChildren(text("[missing " + item.image + "]")); return; }
         const grid = fig.parentElement;
         fig.remove();
         if (!grid || grid.children.length) return;
@@ -312,7 +313,7 @@
   // A binary STL drawn with plain WebGL in the page's grey, turning slowly;
   // drag to turn it. No WebGL or no file: show the fallback pictures instead.
   function modelViewer(url, title, fallback) {
-    const canvas = h("canvas", { class: "model", role: "img", "aria-label": "3D model of the " + title + ". Drag to turn it." });
+    const canvas = h("canvas", { class: "model", role: "img", tabindex: "0", "aria-label": "3D model of the " + title + ". Drag, or use the arrow keys, to turn it." });
     const fig = h("figure", null, canvas, h("figcaption", null, h("span", { class: "item-desc" }, "Drag to turn it.")));
     const gl = canvas.getContext("webgl");
     if (!gl) return fallback();
@@ -364,6 +365,10 @@
       canvas.addEventListener("pointermove", (e) => { if (dragX !== null) { yaw += (e.clientX - dragX) * 0.01; dragX = e.clientX; } });
       canvas.addEventListener("pointerup", () => { dragX = null; });
       canvas.addEventListener("pointercancel", () => { dragX = null; });
+      canvas.addEventListener("keydown", (e) => {
+        const step = { ArrowLeft: -0.2, ArrowRight: 0.2 }[e.key];
+        if (step) { yaw += step; e.preventDefault(); }
+      });
 
       function frame(now) {
         if (!canvas.isConnected) return;              // left the build page

@@ -836,3 +836,6 @@ mark.ph {
   touch-action: pan-y;
 }
 .model:active { cursor: grabbing; }
+
+/* No lone last word in prose, the goal line or fact values. */
+.bio p, .d-goal, .facts dd { text-wrap: pretty; }
