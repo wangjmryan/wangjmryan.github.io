@@ -12,13 +12,13 @@ Static HTML, CSS and vanilla JS. No framework, no build step, no npm. Must work 
 
 ## Users
 
-- **Hardware / embedded co-op recruiters** (primary). About 30 seconds on the site, often on a phone. Need to learn who Ryan is and that he wants a hardware/embedded co-op for Summer 2027, see evidence he builds physical things, and reach the résumé or contact in one click.
+- **Mechanical design, manufacturing and robotics co-op recruiters** (primary). About 30 seconds on the site, often on a phone. Need to learn who Ryan is and that he wants a mechanical design, manufacturing or robotics co-op for Summer 2027, see evidence he builds physical things, and reach the résumé or contact in one click.
 - **People Ryan meets**: classmates, design-team leads, people from events who look him up afterwards.
 - **Anyone curious about him**: the site is a personal home on the web, not only a portfolio. Life outside engineering (triathlon training, Muay Thai / kickboxing / BJJ, fiction and philosophy, baking) belongs here.
 
 ## Product Purpose
 
-Ryan Wang's personal site. It gets him his first hardware/embedded co-op and gives people who meet him a truthful picture of who he is. Success: a recruiter leaves knowing his name, his target role and term, and that he actually builds things; a non-recruiter leaves with a sense of the person.
+Ryan Wang's personal site. It gets him his first mechanical design, manufacturing or robotics co-op and gives people who meet him a truthful picture of who he is. Success: a recruiter leaves knowing his name, his target role and term, and that he actually builds things; a non-recruiter leaves with a sense of the person.
 
 ## Positioning
 

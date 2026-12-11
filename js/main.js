@@ -205,7 +205,9 @@
           t.url ? h("a", { class: "item-name", href: t.url }, t.name) : h("span", { class: "item-name" }, t.name),
           t.role && h("span", { class: "item-desc" }, t.role))),
       t.points && t.points.length > 0 && h("ul", { class: "item-notes" }, t.points.map((p) => h("li", null, p))),
-      figures(t.images, true)
+      t.model
+        ? h("div", { class: "gallery is-natural" }, modelViewer(t.model, t.modelName || t.name, () => figures(t.images, true)))
+        : figures(t.images, true)
     )));
   }
 

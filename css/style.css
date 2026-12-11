@@ -836,6 +836,7 @@ mark.ph {
   touch-action: pan-y;
 }
 .model:active { cursor: grabbing; }
+.item .model { max-width: 16rem; }   /* smaller under a team's notes */
 
 /* No lone last word in prose, the goal line or fact values. */
 .bio p, .d-goal, .facts dd { text-wrap: pretty; }

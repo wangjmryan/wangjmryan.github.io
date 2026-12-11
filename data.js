@@ -23,7 +23,7 @@ const SITE = {
      a recruiter reads first, so it says who you are and what you're after. */
   bio: [
     "I'm a first-year Systems Design Engineering student at [Waterloo](https://uwaterloo.ca), looking for a Summer 2027 co-op in mechanical design, manufacturing or robotics.",
-    "I'm on the mechanical team at the Waterloo Underwater Technology Team, where we're building an ROV for the MATE competition, and I'm a systems engineer at SPAIS, where we're designing an agricultural robot around problems a local farmer told us about. On my own I've modelled a Stirling engine in Onshape and I'm putting together a $150 autonomous quadcopter.",
+    "I'm on the mechanical team at the Waterloo Underwater Technology Team, where we're building an ROV for the MATE competition, and I'm a systems engineer at SPAIS, where we're designing an agricultural robot around problems a local farmer told us about.",
     "Outside of engineering I'm training for a triathlon, I do Muay Thai and BJJ, and I bake, play chess and read a lot of fiction and philosophy.",
   ],
 
@@ -170,14 +170,8 @@ const SITE = {
         "Designed a two-part cable-management clamp in Onshape that mounts to the frame and keeps wiring secure.",
         "In progress: a modular Onshape enclosure for a vertical-profiling float.",
       ],
-      images: [
-        {
-          image: "assets/cable_management_clamp.png",
-          alt: "Onshape screenshot of the two-part cable-management clamp that mounts to the rover's aluminum extrusion",
-          caption: "Cable-management clamp",
-          purpose: "two parts, mounts to the frame's extrusion",
-        },
-      ],
+      model: "assets/wutt_clamp.stl",
+      modelName: "cable-management clamp",
     },
     {
       name: "Sustainable Physical AI Society",
