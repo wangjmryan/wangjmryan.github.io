@@ -808,3 +808,20 @@ mark.ph {
   .intro { position: static; margin-bottom: 2rem; }
   a { text-decoration: none; }
 }
+
+/* Pictures under a design team's notes. */
+.item > .gallery { margin: -0.25rem 0 1.25rem; max-width: 40rem; }
+
+/* Build and team pictures keep their own shape: CAD screenshots and phone
+   videos aren't 4:3. Capped in height so a tall one doesn't fill the screen. */
+.gallery.is-natural img,
+.gallery.is-natural video {
+  aspect-ratio: auto;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 28rem;
+  object-fit: contain;
+  border-radius: 3px;
+  display: block;
+}

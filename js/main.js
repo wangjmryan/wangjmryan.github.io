@@ -133,6 +133,7 @@
       b.items = (b.items || []).map((i) => Object.assign(i, { caption: clean(i.caption), purpose: clean(i.purpose) || "" }))
         .filter((i) => i.caption);
       b.log = (b.log || []).map((e) => Object.assign(e, { text: clean(e.text) })).filter((e) => e.text);
+      b.images = (b.images || []).filter((i) => i.image);
       return b;
     }).filter((b) => b.title && (b.type !== "gallery" || b.items.length > 0));
     s.team = (s.team || []).map((t) => Object.assign(t, { name: clean(t.name), role: clean(t.role), points: lines(t.points) }))
@@ -203,7 +204,8 @@
         h("span", { class: "item-text" },
           t.url ? h("a", { class: "item-name", href: t.url }, t.name) : h("span", { class: "item-name" }, t.name),
           t.role && h("span", { class: "item-desc" }, t.role))),
-      t.points && t.points.length > 0 && h("ul", { class: "item-notes" }, t.points.map((p) => h("li", null, p)))
+      t.points && t.points.length > 0 && h("ul", { class: "item-notes" }, t.points.map((p) => h("li", null, p))),
+      figures(t.images, true)
     )));
   }
 
@@ -237,6 +239,8 @@
       if (b.goal) parts.push(h("p", { class: "d-goal" }, b.goal));
       if (b.facts && b.facts.length) parts.push(h("dl", { class: "facts" },
         b.facts.flatMap((f) => [h("dt", null, f.label), h("dd", null, f.value)])));
+      const pics = figures(b.images, true);
+      if (pics) parts.push(h("div", { class: "gallery-wrap" }, pics));
       if ((b.done && b.done.length) || (b.next && b.next.length)) parts.push(h("div", { class: "d-pair" },
         b.done && b.done.length > 0 && section("Done so far", bullets(b.done)),
         b.next && b.next.length > 0 && section("Next", bullets(b.next))));
@@ -269,14 +273,43 @@
     const withImage = b.items.filter((i) => i.image);
     const textOnly = b.items.filter((i) => !i.image);
     return h("div", { class: "gallery-wrap" },
-      withImage.length > 0 && h("div", { class: "gallery" }, withImage.map((item) => h("figure", null,
-        h("img", { src: item.image, alt: item.alt || "", loading: "lazy", decoding: "async", width: 800, height: 600 }),
-        h("figcaption", null, h("span", { class: "item-name" }, item.caption), " ", h("span", { class: "item-desc" }, item.purpose))))),
+      figures(withImage),
       textOnly.length > 0 && h("ul", { class: "items" }, textOnly.map((item) => h("li", { class: "item" },
         h("div", { class: "item-row" }, h("span", { class: "item-text" },
           h("span", { class: "item-name" }, item.caption),
           h("span", { class: "item-desc" }, item.purpose))))))
     );
+  }
+
+  // Pictures as captioned figures. A picture whose file isn't there (yet)
+  // removes itself instead of showing a broken image.
+  // natural: keep each picture's own shape (CAD screenshots, videos) instead
+  // of the 4:3 crop the prints gallery uses. A .mp4/.webm file becomes a
+  // silent, looping video with controls.
+  function figures(images, natural) {
+    const list = (images || []).filter((i) => i.image);
+    if (!list.length) return null;
+    return h("div", { class: "gallery" + (natural ? " is-natural" : "") }, list.map((item) => {
+      const isVideo = /\.(mp4|webm|mov)$/i.test(item.image);
+      const img = isVideo
+        ? h("video", { src: item.image, "aria-label": item.alt || null, controls: true, muted: true, loop: true, playsinline: true, preload: "metadata" })
+        : h("img", { src: item.image, alt: item.alt || "", loading: "lazy", decoding: "async",
+            width: natural ? null : 800, height: natural ? null : 600 });
+      if (isVideo) img.muted = true;   // the attribute alone doesn't mute in every browser
+      const fig = h("figure", null, img,
+        (item.caption || item.purpose) && h("figcaption", null,
+          item.caption && h("span", { class: "item-name" }, item.caption), " ",
+          item.purpose && h("span", { class: "item-desc" }, item.purpose)));
+      img.addEventListener("error", () => {
+        const grid = fig.parentElement;
+        fig.remove();
+        if (!grid || grid.children.length) return;
+        const wrap = grid.parentElement;
+        grid.remove();
+        if (wrap && wrap.classList.contains("gallery-wrap") && !wrap.children.length) wrap.remove();
+      });
+      return fig;
+    }));
   }
 
   // Parts table with a running total of the parts whose cost is known.

@@ -97,7 +97,9 @@ Edit the text in `tools/og-image.html`, then from a terminal in this folder run
 ```
 
 The home-screen icon works the same way with `tools/touch-icon.html`,
-`--window-size=180,180` and `assets\apple-touch-icon.png`.
+`--window-size=180,180` and `assets\apple-touch-icon.png`. Add
+`--blink-settings=preferredColorScheme=1` so it renders the light version.
+The icon itself is `assets/favicon.svg`; edit that and both follow.
 
 ## Design rules (so additions stay consistent)
 
