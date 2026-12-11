@@ -51,7 +51,7 @@ const SITE = {
       type: "log",
       slug: "garmin",
       title: "Garmin sleep & training dashboard",
-      hook: "tells me when to sleep and how to train, from my own Garmin data",
+      hook: "tells me when to sleep and how to train",
       status: "in daily use",
       image: "",
       goal: "I use it every day. It syncs my Garmin data into SQLite and logs meals from a photo with Gemini.",
