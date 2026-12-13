@@ -91,7 +91,7 @@ const SITE = {
       image: "",
       goal: "Started at the PRISM Collective cyberdeck workshop, then extended on my own. I wired it, then tested and debugged the game on the device.",
       facts: [
-        { label: "Hardware", value: "Raspberry Pi Pico, 128×64 OLED (I2C), buttons, buzzer, servo" },
+        { label: "Hardware", value: "Raspberry Pi Pico, 128×64 OLED (I2C), buttons, buzzer" },
         { label: "Firmware", value: "C++, Arduino IDE" },
       ],
       images: [
@@ -99,7 +99,7 @@ const SITE = {
       ],
       done: [
         "Self-test on power-up, and a driver for both common OLED controllers.",
-        "A 30 fps runner game with high scores; the servo shows the game speed.",
+        "A 30 fps runner game with high scores.",
         "Fixed edge noise and sprites splitting across the screen's yellow band.",
       ],
       log: [],
