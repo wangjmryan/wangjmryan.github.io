@@ -95,7 +95,7 @@ const SITE = {
         { label: "Firmware", value: "C++, Arduino IDE" },
       ],
       images: [
-        { image: "assets/cyberdeck.jpg", alt: "The runner game on the OLED, held in my hand, with the Pico and breadboard wiring behind it" },
+        { image: "assets/cyberdeck.webp", alt: "The runner game on the OLED, held in my hand, with the Pico on a breadboard in a tin behind it" },
       ],
       done: [
         "Self-test on power-up, and a driver for both common OLED controllers.",
