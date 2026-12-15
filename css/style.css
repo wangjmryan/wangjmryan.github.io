@@ -402,6 +402,13 @@ a.item-name { text-decoration: none; }
   .item-text { flex-basis: 100%; }
   .item-link .status { margin-top: -0.5rem; }
 }
+/* Wider screens: status sits beside the title only, so the line under it can use the full width. */
+@media (min-width: 34.01rem) {
+  .item-link { display: grid; grid-template-columns: 1fr auto; row-gap: 0.125rem; }
+  .item-link .item-text { display: contents; }
+  .item-link .status { grid-column: 2; grid-row: 1; }
+  .item-link .item-desc { grid-column: 1 / -1; }
+}
 
 .foot {
   margin-top: 4rem;

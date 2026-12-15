@@ -1,66 +1,61 @@
+
 /* ==========================================================================
-   data.js — ALL of the site's content lives here.
+   data.js — All of the site's content lives here.
    --------------------------------------------------------------------------
-   Edit this file, save, refresh the page. You never need to touch index.html
-   for content.
+   Edit this file, save, and refresh the page. You don't need to edit
+   index.html to change the content.
 
    Conventions
-   - Links inside text: write [the words](https://the-url). Example:
-       "I'm on [WUTT](https://example.com), building an underwater rover."
-   - Anything else in [SQUARE BRACKETS] (no (url) after it) is a placeholder.
-     It shows up highlighted on the page until you replace it.
-   - Text marked DRAFT was written for you. Rewrite it in your own words.
-   - Dates are YYYY-MM-DD, e.g. "2026-11-18".
+   - Links inside text: [link text](https://the-url).
+   - Anything in [SQUARE BRACKETS] without a URL is a placeholder.
+   - Replace placeholders with your own content.
+   - Dates use YYYY-MM-DD format, e.g. "2026-11-18".
    - Keep a comma after every item in a list.
    ========================================================================== */
 
 const SITE = {
   name: "Ryan Wang",
-  updated: "2026-12-10",   // shown at the bottom of the page
+  updated: "2026-12-10",   // Last updated
 
-  /* ---------------------------------------------------------------- Bio
-     DRAFT. A few short paragraphs, in your own voice. The first one is what
-     a recruiter reads first, so it says who you are and what you're after. */
+  /* ---------------------------------------------------------------- About
+     A short introduction. Start with what you're studying and what
+     you're interested in. Keep it conversational. */
   bio: [
-    "I'm a first-year Systems Design Engineering student at [Waterloo](https://uwaterloo.ca), looking for a Summer 2027 co-op in robotics.",
-    "I'm on the mechanical team at the Waterloo Underwater Technology Team, where we're building an ROV for the MATE competition, and I'm a systems engineer at SPAIS, where we're designing an agricultural robot.",
-    "Outside of engineering, I'm training for a triathlon and doing Muay Thai and BJJ. I also bake and read a lot of fiction and philosophy.",
+    "I'm a first-year Systems Design Engineering student at [Waterloo](https://uwaterloo.ca), interested in robotics and looking for a Summer 2027 co-op.",
+    "I'm part of the mechanical team at Waterloo Underwater Technology Team, where I'm working on an ROV for the MATE competition. I'm also a systems engineer at SPAIS, where we're exploring ways to use robotics in agriculture.",
+    "Outside of engineering, I'm training for my first triathlon, practising Muay Thai and BJJ, and usually reading or trying out a new baking recipe.",
   ],
 
   links: {
     email:    "wangjmryan@gmail.com",
-    resume:   "assets/resume.pdf",   // replace the file to update it (keep the name so old links work)
+    resume:   "assets/resume.pdf",
     linkedin: "https://www.linkedin.com/in/wjmryan",
     github:   "https://github.com/wangjmryan",
   },
 
-  /* ------------------------------------------------------------- Building
-     Your own projects, shown in this order. Each one gets its own page at
-     #build/<slug> with the full log.
+  /* ---------------------------------------------------------- Projects
+     Projects I've worked on, listed in order.
+     Each project has its own page at #build/<slug>.
 
-     status: write it how you'd say it, e.g. "planning", "sourcing parts",
-             "in progress", "done".
-     image:  optional photo for the list, e.g. "assets/drone.jpg". A photo
-             with a plain or cut-out background looks best.
-     images: optional pictures on the build page, each
-             { image: "assets/x.png", alt: "what it shows" }.
-             A picture whose file isn't there yet is simply left out.
-     type:   "log" (a build log) or "gallery" (a set of items, e.g. prints). */
+     status: Current state of the project.
+     image:  Optional thumbnail for the project list.
+     images: Optional photos on the project page.
+     type:   "log" for a build log or "gallery" for a collection. */
   builds: [
     {
       type: "log",
       slug: "garmin",
-      title: "Garmin sleep & training dashboard",
-      hook: "turns my Garmin data into an optimal sleep and workout schedule",
+      title: "Garmin training dashboard",
+      hook: "A dashboard for tracking sleep, recovery, workouts and nutrition.",
       status: "in daily use",
       image: "",
-      goal: "I use it every day. It syncs my Garmin data into SQLite and logs meals from a photo with Gemini.",
+      goal: "I built this to get a better picture of how I'm recovering and training for my first sprint triathlon. It syncs Garmin data into SQLite and uses Gemini to log meals from photos.",
       facts: [
-        { label: "Code",  value: "[github.com/wangjmryan/baseline](https://github.com/wangjmryan/baseline)" },
+        { label: "Code", value: "[GitHub](https://github.com/wangjmryan/baseline)" },
         { label: "Stack", value: "Python, Streamlit, SQLite, Gemini API" },
       ],
       images: [
-        { image: "assets/garmin_today.png", alt: "The dashboard's Today tab: last night's sleep score, a recovery check, tonight's bedtime and a suggested workout (sample data)" },
+        { image: "assets/garmin_today.png", alt: "Today tab showing sleep, recovery, bedtime and a suggested workout using sample data" },
       ],
       log: [],
     },
@@ -69,14 +64,14 @@ const SITE = {
       type: "log",
       slug: "drone",
       title: "Autonomous quadcopter",
-      hook: "working on a $150 quad that flies a GPS mission and drops a payload",
+      hook: "Building an F450 quadcopter for GPS-guided flight and payload release.",
       status: "sourcing parts",
       image: "",
-      goal: "Parts are picked; it hasn't been built or flown yet.",
+      goal: "I'm putting together a budget quadcopter that can fly a GPS waypoint mission and release a small payload. I've selected the main components, but haven't started building or flying it yet.",
       facts: [
-        { label: "Frame",  value: "F450, 2212 1400KV motors, 40A ESCs, 3S LiPo" },
-        { label: "Flight controller", value: "SpeedyBee F405 Wing Mini on INAV" },
-        { label: "Nav and link", value: "M100 GPS/compass, ELRS 2.4 GHz" },
+        { label: "Frame", value: "F450, 2212 1400KV motors, 40A ESCs, 3S LiPo" },
+        { label: "Flight controller", value: "SpeedyBee F405 Wing Mini running INAV" },
+        { label: "Navigation", value: "M100 GPS/compass, ELRS 2.4 GHz" },
         { label: "Payload", value: "MG995 servo release" },
       ],
       log: [],
@@ -86,21 +81,21 @@ const SITE = {
       type: "log",
       slug: "cyberdeck",
       title: "Handheld cyberdeck",
-      hook: "a Raspberry Pi Pico handheld running my version of the Google dino game",
+      hook: "A Raspberry Pi Pico handheld with my own version of the Chrome Dino game.",
       status: "done",
       image: "",
-      goal: "Started at the PRISM Collective cyberdeck workshop, then extended on my own. I wired it, then tested and debugged the game on the device.",
+      goal: "I started this at a PRISM Collective cyberdeck workshop and continued working on it afterwards. I wired the components, wrote the game in C++, and tested and debugged it directly on the device.",
       facts: [
         { label: "Hardware", value: "Raspberry Pi Pico, 128×64 OLED (I2C), buttons, buzzer" },
-        { label: "Firmware", value: "C++, Arduino IDE" },
+        { label: "Software", value: "C++, Arduino IDE" },
       ],
       images: [
-        { image: "assets/cyberdeck.webp", alt: "The runner game on the OLED, held in my hand, with the Pico on a breadboard in a tin behind it" },
+        { image: "assets/cyberdeck.webp", alt: "The runner game displayed on the OLED, with the Pico and wiring on a breadboard in the background" },
       ],
       done: [
-        "Self-test on power-up, and a driver for both common OLED controllers.",
-        "A 30 fps runner game with high scores.",
-        "Fixed edge noise and sprites splitting across the screen's yellow band.",
+        "Added a startup self-test and support for two common OLED controllers.",
+        "Built a runner game that runs at 30 FPS and saves high scores.",
+        "Fixed display issues, including edge noise and sprites splitting across the screen's yellow band.",
       ],
       log: [],
     },
@@ -108,18 +103,18 @@ const SITE = {
     {
       type: "log",
       slug: "stirling",
-      title: "Stirling engine (CAD)",
-      hook: "a 15-part assembly modelled in Onshape",
+      title: "Stirling engine CAD",
+      hook: "A 15-part Stirling engine assembly modelled in Onshape.",
       status: "done",
       image: "",
-      goal: "Modelled by following a step-by-step tutorial. CAD only; not built.",
+      goal: "Modelled the engine in Onshape by following a step-by-step tutorial. This was a CAD exercise; I haven't built the physical engine.",
       facts: [
-        { label: "Parts",    value: "15, in 5 part studios" },
-        { label: "Assembly", value: "12 mates linking piston, displacer and flywheel" },
+        { label: "Parts", value: "15 parts across 5 part studios" },
+        { label: "Assembly", value: "12 mates connecting the piston, displacer and flywheel" },
       ],
-      model: "assets/stirling_engine.stl",   // binary STL, turned in 3D; the picture is the fallback
+      model: "assets/stirling_engine.stl",
       images: [
-        { image: "assets/stirling_engine.png", alt: "Onshape render of the Stirling engine: a green spoked flywheel on a post above two round plates" },
+        { image: "assets/stirling_engine.png", alt: "Onshape render of the Stirling engine assembly" },
       ],
       log: [],
     },
@@ -128,17 +123,17 @@ const SITE = {
       type: "log",
       slug: "marsivity",
       title: "Marsivity",
-      hook: "a Mars-outpost game on real NASA data, made at NASA Space Apps",
+      hook: "A Mars survival game built with NASA data for the NASA Space Apps Challenge.",
       status: "done",
       image: "",
-      goal: "Our team's Unity game for the Junior Astronaut Mission Trainer challenge. I added the home screen, the expedition tools, base camp and survey sites, and co-built an Arduino knob panel meant to control it.",
+      goal: "Our team built a Unity game for the Junior Astronaut Mission Trainer challenge. I worked on the home screen, expedition tools, base camp and survey sites. I also helped build an Arduino knob controller intended to interact with the game.",
       facts: [
-        { label: "Code",  value: "[github.com/aren-gg/NASA-SpaceAppsChallenge2026](https://github.com/aren-gg/NASA-SpaceAppsChallenge2026)" },
+        { label: "Code", value: "[GitHub](https://github.com/aren-gg/NASA-SpaceAppsChallenge2026)" },
         { label: "Stack", value: "Unity, C#, Arduino Uno" },
       ],
       images: [
-        { image: "assets/marsivity_terrain_tracks.png", alt: "The astronaut beside the rover and its tracks in Gale Crater at night, with the outpost behind" },
-        { image: "assets/marsivity_hub.png", alt: "The astronaut in the outpost's domed command hub, beside the tree at its centre" },
+        { image: "assets/marsivity_terrain_tracks.png", alt: "Astronaut beside the rover and its tracks in Gale Crater, with the outpost in the background" },
+        { image: "assets/marsivity_hub.png", alt: "The astronaut inside the outpost's domed command hub" },
       ],
       log: [],
     },
@@ -147,42 +142,48 @@ const SITE = {
       type: "gallery",
       slug: "prints",
       title: "3D-printed parts",
-      hook: "parts I've designed and printed, and what each one is for", // DRAFT
+      hook: "A collection of parts I've designed, printed and tested.",
       status: "ongoing",
       image: "",
-      // Each item: a photo (optional), a name and what it's for.
+      // Add a photo, part name and a short description for each item.
       items: [
-        { image: "", alt: "", caption: "[Part name]", purpose: "[What it does / why you made it]" },
-        { image: "", alt: "", caption: "[Part name]", purpose: "[What it does / why you made it]" },
+        { image: "", alt: "", caption: "[Part name]", purpose: "[What it does and what you made it for]" },
+        { image: "", alt: "", caption: "[Part name]", purpose: "[What it does and what you made it for]" },
       ],
       log: [],
     },
   ],
 
-  /* ---------------------------------------------------------------- Teams
-     Student design teams. Optional images: same shape as a build's images. */
+  /* ------------------------------------------------------------- Teams
+     Student design teams and what I've worked on with them. */
   team: [
     {
       name: "Waterloo Underwater Technology Team",
-      role: "mechanical team member, 2026 – present",
+      role: "Mechanical team member, 2026 – present",
       points: [
-        "Cut and finished aluminum extrusion on a bandsaw and helped assemble the frame of our MATE ROV.",
-        "Designed a two-part cable-management clamp in Onshape that mounts to the frame and keeps wiring secure.",
-        "In progress: a modular Onshape enclosure for a vertical-profiling float.",
+        "Cut and finished aluminum extrusion using a bandsaw and helped assemble the frame for our MATE ROV.",
+        "Designed a two-piece cable-management clamp in Onshape to attach to the frame and keep wiring in place.",
+        "Currently designing a modular enclosure in Onshape for a vertical-profiling float.",
       ],
     },
     {
       name: "Sustainable Physical AI Society",
-      role: "systems engineer, 2026 – present",
+      role: "Systems engineer, 2026 – present",
       points: [
-        "Early design of a modular farm robot: all-terrain base, robotic arm and sensors.",
-        "Interviewed a local farmer on-site and turned their problems into requirements.",
+        "Working on early concepts for a modular agricultural robot, combining an all-terrain base, robotic arm and sensors.",
+        "Visited a local strawberry farm to speak with a farmer and better understand the challenges our robot could address.",
       ],
     },
   ],
 
-  /* ------------------------------------------------------------- Software
-     Hidden while empty. Example:
-     { title: "Line-follower sim", hook: "PID line follower in Python", url: "https://github.com/..." }, */
+  /* ---------------------------------------------------------- Software
+     Additional software projects. Hidden while empty.
+
+     Example:
+     {
+       title: "Line-follower simulation",
+       hook: "A PID line follower built in Python",
+       url: "https://github.com/..."
+     } */
   software: [],
 };
