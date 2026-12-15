@@ -22,9 +22,9 @@ const SITE = {
      DRAFT. A few short paragraphs, in your own voice. The first one is what
      a recruiter reads first, so it says who you are and what you're after. */
   bio: [
-    "I'm a first-year Systems Design Engineering student at [Waterloo](https://uwaterloo.ca), looking for a Summer 2027 co-op in mechanical design, manufacturing or robotics.",
-    "I'm on the mechanical team at the Waterloo Underwater Technology Team, where we're building an ROV for the MATE competition, and I'm a systems engineer at SPAIS, where we're designing an agricultural robot around problems a local farmer told us about.",
-    "Outside of engineering I'm training for a triathlon, I do Muay Thai and BJJ, and I bake, play chess and read a lot of fiction and philosophy.",
+    "I'm a first-year Systems Design Engineering student at [Waterloo](https://uwaterloo.ca), looking for a Summer 2027 co-op in robotics.",
+    "I'm on the mechanical team at the Waterloo Underwater Technology Team, where we're building an ROV for the MATE competition, and I'm a systems engineer at SPAIS, where we're designing an agricultural robot.",
+    "Outside of engineering, I'm training for a triathlon and doing Muay Thai and BJJ. I also bake and read a lot of fiction and philosophy.",
   ],
 
   links: {
