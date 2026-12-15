@@ -161,7 +161,7 @@ const SITE = {
       name: "Waterloo Underwater Technology Team",
       role: "Mechanical team member, 2026 – present",
       points: [
-        "Cut and finished aluminum extrusion using a bandsaw and helped assemble the frame for our MATE ROV.",
+        "Cut and finished aluminum extrusion using a bandsaw and helped assemble the frame for the MATE ROV competition.",
         "Designed a two-piece cable-management clamp in Onshape to attach to the frame and keep wiring in place.",
         "Currently designing a modular enclosure in Onshape for a vertical-profiling float.",
       ],
