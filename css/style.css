@@ -640,7 +640,7 @@ a.item-name { text-decoration: none; }
    a first visit the page settles in once. Reduced motion: none of it. */
 
 /* Names hug their text so the hover underline is as long as the name. */
-.item-name { align-self: flex-start; }
+.item-name { align-self: flex-start; justify-self: start; }
 
 .item-link .item-name {
   background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.2em) / 0 1px no-repeat;
