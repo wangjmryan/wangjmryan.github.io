@@ -22,7 +22,7 @@ const SITE = {
      you're interested in. Keep it conversational. */
   bio: [
     "I'm a first-year Systems Design Engineering student at [Waterloo](https://uwaterloo.ca), interested in robotics and looking for a Summer 2027 co-op.",
-    "I'm part of the mechanical team at Waterloo Underwater Technology Team, where I'm working on an ROV for the MATE competition. I'm also a systems engineer at SPAIS, where we're exploring ways to use robotics in agriculture.",
+    "I'm part of the mechanical team at Waterloo Underwater Technology Team, where I'm working on an ROV for the MATE competition. I'm also on the perception and vision team at SPAIS, where we're exploring ways to use robotics in agriculture.",
     "Outside of engineering, I'm training for my first triathlon, practising Muay Thai and BJJ, and usually reading or trying out a new baking recipe.",
   ],
 
@@ -69,9 +69,9 @@ const SITE = {
       image: "",
       goal: "I'm putting together a budget quadcopter that can fly a GPS waypoint mission and release a small payload. I've selected the main components, but haven't started building or flying it yet.",
       facts: [
-        { label: "Frame", value: "F450, 2212 1400KV motors, 40A ESCs, 3S LiPo" },
-        { label: "Flight controller", value: "SpeedyBee F405 Wing Mini running INAV" },
-        { label: "Navigation", value: "M100 GPS/compass, ELRS 2.4 GHz" },
+        { label: "Frame", value: "F450, 930KV motors, 30A BLHeli_S ESCs, 3S 5200mAh LiPo" },
+        { label: "Flight controller", value: "MicoAir743 V2" },
+        { label: "Navigation", value: "GPS module, ELRS 2.4 GHz" },
         { label: "Payload", value: "MG995 servo release" },
       ],
       log: [],
@@ -161,14 +161,14 @@ const SITE = {
       name: "Waterloo Underwater Technology Team",
       role: "Mechanical team member, 2026 – present",
       points: [
-        "Cut and finished aluminum extrusion using a bandsaw and helped assemble the frame for the MATE ROV competition.",
+        "Fabricated all 19 aluminum-extrusion members of our ROV frame for the MATE ROV competition: cutting, finishing and assembly.",
         "Designed a two-piece cable-management clamp in Onshape to attach to the frame and keep wiring in place.",
         "Currently designing a modular enclosure in Onshape for a vertical-profiling float.",
       ],
     },
     {
       name: "Sustainable Physical AI Society",
-      role: "Systems engineer, 2026 – present",
+      role: "Perception and vision, 2026 – present",
       points: [
         "Working on early concepts for a modular agricultural robot, combining an all-terrain base, robotic arm and sensors.",
         "Visited a local strawberry farm to speak with a farmer and better understand the challenges our robot could address.",
