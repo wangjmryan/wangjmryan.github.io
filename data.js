@@ -45,7 +45,7 @@ const SITE = {
     {
       type: "log",
       slug: "garmin",
-      title: "Garmin training dashboard",
+      title: "Baseline: Garmin training dashboard",
       hook: "A dashboard for tracking sleep, recovery, workouts and nutrition.",
       status: "in daily use",
       image: "",
