@@ -62,23 +62,6 @@ const SITE = {
 
     {
       type: "log",
-      slug: "drone",
-      title: "Autonomous quadcopter",
-      hook: "Building an F450 quadcopter for GPS-guided flight and payload release.",
-      status: "sourcing parts",
-      image: "",
-      goal: "I'm putting together a budget quadcopter that can fly a GPS waypoint mission and release a small payload. I've selected the main components, but haven't started building or flying it yet.",
-      facts: [
-        { label: "Frame", value: "F450, 930KV motors, 30A BLHeli_S ESCs, 3S 5200mAh LiPo" },
-        { label: "Flight controller", value: "MicoAir743 V2" },
-        { label: "Navigation", value: "GPS module, ELRS 2.4 GHz" },
-        { label: "Payload", value: "MG995 servo release" },
-      ],
-      log: [],
-    },
-
-    {
-      type: "log",
       slug: "cyberdeck",
       title: "Handheld cyberdeck",
       hook: "A Raspberry Pi Pico handheld with my own version of the Chrome Dino game.",
