@@ -120,21 +120,6 @@ const SITE = {
       ],
       log: [],
     },
-
-    {
-      type: "gallery",
-      slug: "prints",
-      title: "3D-printed parts",
-      hook: "A collection of parts I've designed, printed and tested.",
-      status: "ongoing",
-      image: "",
-      // Add a photo, part name and a short description for each item.
-      items: [
-        { image: "", alt: "", caption: "[Part name]", purpose: "[What it does and what you made it for]" },
-        { image: "", alt: "", caption: "[Part name]", purpose: "[What it does and what you made it for]" },
-      ],
-      log: [],
-    },
   ],
 
   /* ------------------------------------------------------------- Teams
