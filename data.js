@@ -15,7 +15,7 @@
 
 const SITE = {
   name: "Ryan Wang",
-  updated: "2026-12-10",   // Last updated
+  updated: "2026-12-19",   // Last updated
 
   /* ---------------------------------------------------------------- About
      A short introduction. Start with what you're studying and what
