@@ -1,12 +1,11 @@
 /* ==========================================================================
    main.js — builds the page from SITE (defined in data.js).
    --------------------------------------------------------------------------
-   You shouldn't need to edit this to change content. Sections, in order:
-     1. Helpers      — making HTML elements, inline links, dates
-     2. Home view    — bio, links, building / teams / software lists
-     3. Detail view  — a build's own page at #build/<slug>
-     4. Router       — switches between home and detail when the URL changes
-     5. Theme toggle — light / dark
+   You shouldn't need to edit this to change content. In order:
+     1. Helpers   — making HTML elements, inline links, icons
+     2. Home      — header buttons, skill filters, project list
+     3. Popout    — one project, opened over the page at #slug
+     4. Theme     — light / dark
    ========================================================================== */
 
 (function () {
@@ -14,14 +13,17 @@
 
   /* 1. Helpers ------------------------------------------------------------ */
 
+  const $ = (sel) => document.querySelector(sel);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
   // h("p", { class: "x" }, "text", childEl) → <p class="x">text…</p>
-  // Real DOM elements (not innerHTML strings), so text from data.js can never
-  // accidentally break the page.
+  // Real DOM elements, so text from data.js can never break the page.
   function h(tag, attrs, ...children) {
     const el = document.createElement(tag);
     for (const [key, value] of Object.entries(attrs || {})) {
       if (value === null || value === undefined || value === false) continue;
-      el.setAttribute(key, value === true ? "" : value);
+      if (typeof value === "function") el.addEventListener(key.slice(2), value);
+      else el.setAttribute(key, value === true ? "" : value);
     }
     for (const child of children.flat()) {
       if (child === null || child === undefined || child === false || child === "") continue;
@@ -30,304 +32,150 @@
     return el;
   }
 
-  // Turns a string into nodes:
-  //   [the words](https://url)  → a link
-  //   [ANYTHING ELSE]           → a highlighted placeholder, so unfinished
-  //                               content is easy to spot
+  // [the words](https://url) → a link
   function text(str) {
     const frag = document.createDocumentFragment();
-    const pattern = /\[([^\]]+)\]\(([^)\s]+)\)|\[([^\]]+)\]/g;
     let last = 0;
-    let m;
-    while ((m = pattern.exec(str))) {
-      if (m.index > last) frag.append(str.slice(last, m.index));
-      if (m[1]) frag.append(link(m[2], m[1]));
-      else frag.append(h("mark", { class: "ph" }, document.createTextNode("[" + m[3] + "]")));
-      last = pattern.lastIndex;
+    for (const m of str.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
+      frag.append(str.slice(last, m.index), h("a", { href: m[2] }, document.createTextNode(m[1])));
+      last = m.index + m[0].length;
     }
-    if (last < str.length) frag.append(str.slice(last));
+    frag.append(str.slice(last));
     return frag;
   }
 
-  // Links that leave the site open normally (same tab); that's what people expect.
-  function link(href, label) {
-    return h("a", { href: href }, document.createTextNode(label));
-  }
-
-  const $ = (sel) => document.querySelector(sel);
-  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
-  const isPlaceholder = (str) => !str || /\[[^\]]+\](?!\()/.test(str);
-
-  // "2026-11-18" → "18 November 2026"
-  const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
-    "August", "September", "October", "November", "December"];
-  function formatDate(iso) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
-    if (!m) return iso || "";
-    return Number(m[3]) + " " + MONTHS[Number(m[2]) - 1] + " " + m[1];
-  }
-  const time = (iso) => h("time", { datetime: iso }, formatDate(iso));
-
-  function formatMoney(n) {
-    return "$" + (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0);
-  }
-
-  // Statuses that mean "being worked on right now" get the small accent dot.
-  const isActive = (status) => !/^(done|finished|complete|shelved|paused|idea|planning)$/i.test(status || "");
-
-  function status(s) {
-    if (!s) return null;
-    return h("span", { class: "status" + (isActive(s) ? " is-active" : "") }, s);
-  }
-
-  const plainName = () => DATA.name.replace(/\s*\[[^\]]+\]/g, "").trim() || DATA.name;
-
-
-  /* Unfinished content ----------------------------------------------------
-     On your own computer (or with ?preview in the URL), [PLACEHOLDERS] show
-     highlighted so you can see what's left to write. On the published site
-     they're left out: a bracketed note inside a sentence is removed, and a
-     line, part, decision or gallery item that is all placeholder is skipped.
-     A gallery with nothing real in it yet is hidden altogether. */
-
-  // ?published on your own computer shows exactly what the live site will.
-  const PREVIEW = !/[?&]published\b/.test(location.search) && (
-    location.protocol === "file:" ||
-    /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ||
-    /[?&]preview\b/.test(location.search));
-
-  const HAS_PH = /\[[^\]]+\](?!\()/;          // [words] not followed by (url)
-  const ALL_PH = /\[[^\]]+\](?!\()/g;
-
-  // The string with its placeholders taken out, or null if nothing real is left.
-  function clean(str) {
-    if (typeof str !== "string" || !HAS_PH.test(str)) return str;
-    const s = str.replace(ALL_PH, "")
-      .replace(/\s+([.,;:!?])/g, "$1")      // "link. ." → "link.."
-      .replace(/:([.!?]?)\s*$/, ".")          // "parts: ." → "parts."
-      .replace(/([.!?])[.]+/g, "$1")          // ".." → "."
-      .replace(/\(\s*\)/g, "")
-      .replace(/\s{2,}/g, " ")
-      .replace(/^[\s,.;:–—-]+/, "")
-      .trim();
-    return (s.match(/[A-Za-z0-9]/g) || []).length >= 3 ? s : null;
-  }
-  const lines = (arr) => (arr || []).map(clean).filter(Boolean);
-
-  function publishable(site) {
-    const s = JSON.parse(JSON.stringify(site));
-    s.bio = lines(s.bio);
-    s.builds = (s.builds || []).map((b) => {
-      b.hook = clean(b.hook);
-      b.goal = clean(b.goal);
-      b.status = clean(b.status);
-      b.facts = (b.facts || []).map((f) => ({ label: clean(f.label), value: clean(f.value) }))
-        .filter((f) => f.label && f.value);
-      ["done", "next", "constraints", "learning"].forEach((k) => { b[k] = lines(b[k]); });
-      b.decisions = (b.decisions || []).map((d) => ({ title: clean(d.title), body: clean(d.body) }))
-        .filter((d) => d.title && d.body);
-      b.parts = (b.parts || []).map((p) => Object.assign(p, { part: clean(p.part), why: clean(p.why) || "" }))
-        .filter((p) => p.part);
-      // A parts list with no prices and no reasons says nothing yet.
-      if (b.parts.every((p) => typeof p.cost !== "number" && !p.why)) b.parts = [];
-      b.items = (b.items || []).map((i) => Object.assign(i, { caption: clean(i.caption), purpose: clean(i.purpose) || "" }))
-        .filter((i) => i.caption);
-      b.log = (b.log || []).map((e) => Object.assign(e, { text: clean(e.text) })).filter((e) => e.text);
-      b.images = (b.images || []).filter((i) => i.image);
-      return b;
-    }).filter((b) => b.title && (b.type !== "gallery" || b.items.length > 0));
-    s.team = (s.team || []).map((t) => Object.assign(t, { name: clean(t.name), role: clean(t.role), points: lines(t.points) }))
-      .filter((t) => t.name);
-    s.software = (s.software || []).map((w) => Object.assign(w, { title: clean(w.title), hook: clean(w.hook) }))
-      .filter((w) => w.title);
-    return s;
-  }
-
-  let DATA = null;   // SITE as shown: as-is in preview, cleaned when published
-
-
-  /* 2. Home view ---------------------------------------------------------- */
-
-  function renderIntro() {
-    $("[data-bio]").replaceChildren(...DATA.bio.map((p) => h("p", null, p)));
-
-    const L = DATA.links;
-    const items = [
-      L.resume && ["résumé", L.resume],
-      L.email && ["email", "mailto:" + L.email],
-      L.linkedin && ["linkedin", L.linkedin],
-      L.github && ["github", L.github],
-    ].filter(Boolean);
-    $("[data-links]").replaceChildren(...items.map(([label, href]) => {
-      if (isPlaceholder(href)) return h("li", null, h("span", null, label));
-      const a = link(href, label);
-      // Tell screen readers it's a PDF. It opens in the browser's viewer,
-      // which is what recruiters expect.
-      if (/\.pdf$/i.test(href)) {
-        a.append(h("span", { class: "sr-only" }, " (PDF)"));
-        a.setAttribute("type", "application/pdf");
-      }
-      return h("li", null, a);
-    }));
-  }
-
-  function renderBuilds() {
-    $("[data-builds]").replaceChildren(...DATA.builds.map((b) => h("li", { class: "item" },
-      h("a", { class: "item-link", href: "#build/" + b.slug },
-        b.image && h("img", { class: "item-thumb", src: b.image, alt: "", width: 96, height: 96, loading: "lazy", decoding: "async" }),
-        h("span", { class: "item-text" },
-          h("span", { class: "item-name" }, b.title),
-          // Commas only screen readers hear, so the parts don't run together.
-          b.hook && h("span", { class: "sr-only" }, ", "),
-          b.hook && h("span", { class: "item-desc" }, b.hook)),
-        b.status && h("span", { class: "sr-only" }, ", "),
-        status(b.status))
-    )));
-  }
-
-  // One h1 per view: the name is the page's h1 on the lists, and becomes a
-  // plain paragraph on a build page, where the build's title is the h1.
-  function setNameLevel(level) {
-    const el = $(".name");
-    if (el.tagName.toLowerCase() === level) return;
-    const swap = document.createElement(level);
-    swap.className = el.className;
-    swap.append(...el.childNodes);
-    el.replaceWith(swap);
-  }
-
-  function renderTeams() {
-    const team = DATA.team || [];
-    $("[data-teams-section]").hidden = team.length === 0;
-    $("[data-teams]").replaceChildren(...team.map((t) => h("li", { class: "item" },
-      h("div", { class: "item-row" },
-        h("span", { class: "item-text" },
-          t.url ? h("a", { class: "item-name", href: t.url }, t.name) : h("span", { class: "item-name" }, t.name),
-          t.role && h("span", { class: "item-desc" }, t.role))),
-      t.points && t.points.length > 0 && h("ul", { class: "item-notes" }, t.points.map((p) => h("li", null, p))),
-      teamPhotos(t.images)
-    )));
-  }
-
-  // A team's pictures, tucked behind a "2 photos" line that opens and closes.
-  function teamPhotos(images) {
-    const pics = figures(images, true);
-    if (!pics) return null;
-    const n = pics.children.length;
-    return h("details", { class: "photos" },
-      h("summary", null, n + (n === 1 ? " photo" : " photos")), pics);
-  }
-
-  function renderSoftware() {
-    const list = DATA.software || [];
-    $("[data-software-section]").hidden = list.length === 0;
-    $("[data-software]").replaceChildren(...list.map((s) => h("li", { class: "item" },
-      h(s.url ? "a" : "div", { class: s.url ? "item-link" : "item-row", href: s.url || null },
-        h("span", { class: "item-text" },
-          h("span", { class: "item-name" }, s.title),
-          s.hook && h("span", { class: "item-desc" }, s.hook)))
-    )));
-  }
-
-  function renderFooter() {
-    $("[data-updated]").replaceChildren("Last updated ", time(DATA.updated), ".");
+  // Icons are drawn in the text colour. GitHub and LinkedIn marks: Simple Icons (CC0).
+  const ICONS = {
+    github: '<path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>',
+    linkedin: '<path fill="currentColor" stroke="none" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>',
+    email: '<rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m2.5 6.5 9.5 7 9.5-7"/>',
+    theme: '<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g>' +
+      '<path class="moon" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>',
+    prev: '<path d="M15 5l-7 7 7 7"/>',
+    next: '<path d="m9 5 7 7-7 7"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  };
+  // The label is read aloud by screen readers and shown on hover.
+  function iconButton(icon, label, attrs) {
+    const el = h(attrs.href ? "a" : "button", { class: "icon", "aria-label": label, title: label, ...attrs });
+    el.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">' + ICONS[icon] + "</svg>";
+    return el;
   }
 
 
-  /* 3. Detail view -------------------------------------------------------- */
+  /* 2. Home --------------------------------------------------------------- */
 
-  const bullets = (items) => h("ul", { class: "bullets" }, items.map((i) => h("li", null, i)));
+  function actions() {
+    const L = SITE.links;
+    return h("nav", { class: "actions", "aria-label": "Résumé and contact" },
+      h("a", { class: "button", href: L.resume }, "Résumé", h("span", { class: "sr-only" }, " (PDF)")),
+      iconButton("email", "Email " + L.email, { href: "mailto:" + L.email }),
+      iconButton("linkedin", "LinkedIn", { href: L.linkedin }),
+      iconButton("github", "GitHub", { href: L.github }),
+      iconButton("theme", "Switch between light and dark", { onclick: switchTheme }));
+  }
 
-  function renderDetail(b) {
-    const section = (title, ...body) => h("section", { class: "d-section" }, h("h2", null, title), ...body);
-    const parts = [];
+  let skill = null;   // the chosen filter, or null for all
+  const visible = () => SITE.projects.filter((p) => !skill || p.skills.includes(skill));
 
-    if (b.type === "gallery") {
-      parts.push(renderGallery(b));
-    } else {
-      if (b.goal) parts.push(h("p", { class: "d-goal" }, b.goal));
-      if (b.facts && b.facts.length) parts.push(h("dl", { class: "facts" },
-        b.facts.flatMap((f) => [h("dt", null, f.label), h("dd", null, f.value)])));
-      const pics = () => figures(b.images, true);   // built only when needed, so a working model skips the download
-      const shown = b.model ? modelViewer(b.model, b.title, pics) : pics();
-      if (shown) parts.push(h("div", { class: "gallery-wrap" }, shown));
-      if ((b.done && b.done.length) || (b.next && b.next.length)) parts.push(h("div", { class: "d-pair" },
-        b.done && b.done.length > 0 && section("Done so far", bullets(b.done)),
-        b.next && b.next.length > 0 && section("Next", bullets(b.next))));
-      if (b.constraints && b.constraints.length) parts.push(section("Constraints", bullets(b.constraints)));
-      if (b.decisions && b.decisions.length) parts.push(section("Decisions",
-        h("div", { class: "decisions" }, b.decisions.map((d) => h("div", { class: "decision" },
-          h("h3", null, d.title), h("p", null, d.body))))));
-      if (b.parts && b.parts.length) parts.push(section("Parts", renderParts(b)));
-      if (b.learning && b.learning.length) parts.push(section("What I'm learning", bullets(b.learning)));
+  function renderFilters() {
+    const skills = [null, ...new Set(SITE.projects.flatMap((p) => p.skills))];
+    $("[data-filters]").replaceChildren(...skills.map((s) => h("button", {
+      "aria-pressed": String(s === skill),
+      onclick: (e) => {
+        skill = s;
+        for (const b of $("[data-filters]").children) b.setAttribute("aria-pressed", String(b === e.currentTarget));
+        renderList();
+      },
+    }, s || "All", h("span", null, " " + SITE.projects.filter((p) => !s || p.skills.includes(s)).length))));
+  }
+
+  function renderList() {
+    $("[data-projects]").replaceChildren(...visible().map((p) => h("li", null,
+      h("a", { class: "item", href: "#" + p.slug },
+        h("b", null, p.title),
+        h("span", null, p.hook),
+        p.media && h("img", { src: p.media[0].image, alt: "", width: 80, height: 60, class: p.media[0].fit })))));
+  }
+
+
+  /* 3. Popout --------------------------------------------------------------
+     Each project has its own address (#slug), so it can be linked to, and
+     the back button closes it. */
+
+  const pop = $("#pop");
+  let openedHere = false;   // opened from the list, so closing can simply go back
+
+  // Addresses from the previous version of the site still work.
+  const OLD = { garmin: "baseline" };
+  function current() {
+    const slug = location.hash.replace(/^#(build\/)?/, "");
+    return SITE.projects.find((p) => p.slug === (OLD[slug] || slug));
+  }
+
+  function close() {
+    if (openedHere) { openedHere = false; history.back(); return; }
+    history.replaceState(null, "", location.pathname + location.search);
+    sync();
+  }
+
+  function sync() {
+    const p = current();
+    if (!p) {
+      if (pop.open) pop.close();
+      pop.replaceChildren();
+      document.title = SITE.name;
+      return;
     }
-
-    if (b.log && b.log.length) parts.push(section("Log",
-      h("ol", { class: "log" }, b.log.map((e) => h("li", null, time(e.date), h("p", null, e.text))))));
-
-    $("#detail-view").replaceChildren(
-      h("p", { class: "back" }, h("a", { href: "#", "data-home": "" }, "back to all projects")),
-      h("header", { class: "d-head" },
-        h("h1", { class: "d-title", tabindex: "-1" }, b.title),
-        h("p", { class: "d-meta" },
-          b.hook && h("span", { class: "item-desc" }, b.hook),
-          status(b.status))),
-      ...parts
-    );
-    document.title = b.title + " — " + plainName();
+    const list = visible().includes(p) ? visible() : SITE.projects;
+    const i = list.indexOf(p);
+    const step = (icon, word, by) => {
+      const to = list[(i + by + list.length) % list.length];
+      return list.length > 1 && iconButton(icon, word + ": " + to.title, { onclick: () => location.replace("#" + to.slug) });
+    };
+    const title = h("h2", { id: "pop-title", tabindex: "-1" }, p.title);
+    pop.replaceChildren(h("div", { class: "pop" },
+      h("header", null, title,
+        h("div", { class: "pop-buttons" }, step("prev", "Previous", -1), step("next", "Next", 1), iconButton("close", "Close", { onclick: close }))),
+      h("p", { class: "hook" }, p.hook),
+      h("div", { class: "body" + (p.media ? "" : " no-media") }, media(p),
+        h("div", null, p.text && h("p", null, p.text),
+          p.points && h("ul", { class: "points" }, p.points.map((t) => h("li", null, t))),
+          facts(p)))));
+    if (!pop.open) pop.showModal();
+    pop.scrollTop = 0;
+    title.focus({ preventScroll: true });
+    document.title = p.title + " — " + SITE.name;
   }
 
-  // Items with a photo become figures; items without one become plain rows,
-  // so a gallery with no photos yet doesn't fill the page with empty boxes.
-  function renderGallery(b) {
-    const withImage = b.items.filter((i) => i.image);
-    const textOnly = b.items.filter((i) => !i.image);
-    return h("div", { class: "gallery-wrap" },
-      figures(withImage),
-      textOnly.length > 0 && h("ul", { class: "items" }, textOnly.map((item) => h("li", { class: "item" },
-        h("div", { class: "item-row" }, h("span", { class: "item-text" },
-          h("span", { class: "item-name" }, item.caption),
-          h("span", { class: "item-desc" }, item.purpose))))))
-    );
+  function facts(p) {
+    const rows = [["Status", p.status], ["Team", p.team], ["Role", p.role], ["Tools", p.tools], ["Skills", p.skills.join(", ")],
+      ["Code", p.code && "[GitHub](" + p.code + ")"]].filter((r) => r[1]);
+    return h("dl", { class: "facts" }, rows.map(([k, v]) => h("div", null, h("dt", null, k), h("dd", null, v))));
   }
 
-  // Pictures as captioned figures. A picture whose file isn't there (yet)
-  // removes itself instead of showing a broken image.
-  // natural: keep each picture's own shape (screenshots) instead of the 4:3
-  // crop the prints gallery uses.
-  function figures(images, natural) {
-    const list = (images || []).filter((i) => i.image);
-    if (!list.length) return null;
-    return h("div", { class: "gallery" + (natural ? " is-natural" : "") }, list.map((item) => {
-      // Natural-size pictures have no height until loaded, so lazy loading would never start them.
-      const img = h("img", { src: item.image, alt: item.alt || "", loading: natural ? null : "lazy", decoding: "async",
-        width: natural ? null : 800, height: natural ? null : 600 });
-      // A video shows its picture as the still frame, and downloads only when played.
-      const media = item.video
-        ? h("video", { src: item.video, poster: item.image, "aria-label": item.alt, controls: true, playsinline: true, preload: "none" })
-        : h("a", { href: item.image }, img);   // tap for full size
-      const fig = h("figure", null, media,
-        (item.caption || item.purpose) && h("figcaption", null,
-          item.caption && h("span", { class: "item-name" }, item.caption), " ",
-          item.purpose && h("span", { class: "item-desc" }, item.purpose)));
-      img.addEventListener("error", () => {
-        if (PREVIEW) { fig.replaceChildren(text("[missing " + item.image + "]")); return; }
-        const grid = fig.parentElement;
-        fig.remove();
-        if (!grid || grid.children.length) return;
-        const wrap = grid.parentElement;
-        grid.remove();
-        if (wrap && wrap.classList.contains("gallery-wrap") && !wrap.children.length) wrap.remove();
-      });
-      return fig;
-    }));
+  // The first picture shows; any others wait behind a line that opens.
+  function media(p) {
+    if (!p.media) return null;
+    const [first, ...rest] = p.media;
+    return h("div", { class: "media" }, figure(first, p), rest.length > 0 && h("details", null,
+      h("summary", null, rest.length + " more photo" + (rest.length > 1 ? "s" : "")), rest.map((m) => figure(m, p))));
+  }
+
+  function figure(m, p) {
+    const img = () => h("a", { href: m.image, class: "full" }, h("img", { src: m.image, alt: m.alt || "", class: m.fit }));   // tap for full size
+    return h("figure", null,
+      m.model ? modelViewer(m.model, p.title, img)
+        : m.video ? h("video", { src: m.video, poster: m.image, "aria-label": m.alt, controls: true, playsinline: true, preload: "none" })   // downloads only when played
+          : img(),
+      m.caption && h("figcaption", null, m.caption));
   }
 
   // A binary STL drawn with plain WebGL in the page's grey, turning slowly;
   // drag to turn it. No WebGL or no file: show the fallback pictures instead.
   function modelViewer(url, title, fallback) {
     const canvas = h("canvas", { class: "model", role: "img", tabindex: "0", "aria-label": "3D model of the " + title + ". Drag, or use the arrow keys, to turn it." });
-    const fig = h("figure", null, canvas);
+    const fig = h("div", null, canvas);
     const gl = canvas.getContext("webgl");
     if (!gl) return fallback();
     const giveUp = () => { const pics = fallback(); if (pics) fig.replaceWith(pics); else fig.remove(); };
@@ -384,7 +232,7 @@
       });
 
       function frame(now) {
-        if (!canvas.isConnected) return;              // left the build page
+        if (!canvas.isConnected) return;              // the popout closed or changed
         if (dragX === null && !reduceMotion.matches) yaw += Math.min(now - last, 50) * 0.0003;
         last = now;
         const dpr = window.devicePixelRatio || 1;
@@ -402,8 +250,8 @@
           0, 0, -3.2, 1]);
         const f = 1 / Math.tan(0.3), a = w / ht;
         gl.uniformMatrix4fv(u("pr"), false, [f / a, 0, 0, 0, 0, f, 0, 0, 0, 0, -1.06, -1, 0, 0, -0.62, 0]);
-        const hex = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim();
-        gl.uniform3f(u("col"), ...[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255));
+        const grey = getComputedStyle(canvas).color.match(/[\d.]+/g);   // .model's colour, light or dark
+        gl.uniform3f(u("col"), ...grey.slice(0, 3).map((v) => v / 255));
         gl.drawArrays(gl.TRIANGLES, 0, n * 3);
         requestAnimationFrame(frame);
       }
@@ -412,240 +260,38 @@
     return fig;
   }
 
-  // Parts table with a running total of the parts whose cost is known.
-  function renderParts(b) {
-    const known = b.parts.filter((p) => typeof p.cost === "number");
-    const total = known.reduce((sum, p) => sum + p.cost * (p.qty || 1), 0);
-    const budget = (b.facts || []).find((f) => /budget/i.test(f.label));
-    const note = known.length < b.parts.length ? known.length + " of " + b.parts.length + " priced" : "";
-    return h("div", { class: "table-scroll", tabindex: "0", role: "region", "aria-label": "Parts list" },
-      h("table", { class: "parts" },
-        h("thead", null, h("tr", null,
-          h("th", { scope: "col" }, "Part"), h("th", { scope: "col", class: "num" }, "Qty"),
-          h("th", { scope: "col", class: "num" }, "Cost"), h("th", { scope: "col", class: "why-col" }, "Why"))),
-        h("tbody", null, b.parts.map((p) => h("tr", null,
-          h("td", null, p.part),
-          h("td", { class: "num" }, String(p.qty)),
-          h("td", { class: "num" }, typeof p.cost === "number" ? formatMoney(p.cost * (p.qty || 1)) : "–"),
-          h("td", { class: "why" }, p.why)))),
-        h("tfoot", null, h("tr", null,
-          h("td", null, "Total so far", note && h("span", { class: "item-desc" }, " (" + note + ")")),
-          h("td", null),
-          h("td", { class: "num" }, known.length ? formatMoney(total) : "–"),
-          h("td", { class: "why" }, budget ? "budget " + budget.value : "")))
-      ));
-  }
 
-
-  /* 4. Router ---------------------------------------------------------------
-     #build/<slug> shows that build's page; anything else shows the lists. */
-
-  let homeTitle = document.title;
-  let homeScroll = 0;      // where you were on the list before opening a build
-
-  // On wide screens the home page is two panels that scroll on their own
-  // (style.css "Split panels"); the lists' panel is <main>. Elsewhere the
-  // window scrolls. These read and set whichever is in use.
-  const split = () => window.matchMedia("(min-width: 60rem)").matches;
-  const listScroll = () => (split() ? $("main").scrollTop : window.scrollY);
-  function setListScroll(y) {
-    if (split()) $("main").scrollTop = y; else window.scrollTo(0, y);
-  }
-  let inDetail = false;
-
-  let shown = null;        // slug of the build on screen, or null for the lists
-
-  function route() {
-    const match = location.hash.match(/^#build\/([\w-]+)$/);
-    const build = match && DATA.builds.find((b) => b.slug === match[1]);
-    const next = build ? build.slug : null;
-    if (next === shown) return;            // hashchange and popstate can both fire
-    if (build && !shown) homeScroll = listScroll();   // to restore on the way back
-    shown = next;
-    if (build) showDetail(build); else showHome();
-  }
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  // Used for the theme switch's crossfade.
-  function canTransition() {
-    return typeof document.startViewTransition === "function" && !document.hidden;
-  }
-
-  function showDetail(build) {
-    const home = $("#home-view");
-    const detail = $("#detail-view");
-    renderDetail(build);
-    setNameLevel("p");
-    home.hidden = true;
-    detail.hidden = false;
-    inDetail = true;
-    // Build pages use a compact one-line header (see .is-detail in
-    // style.css), so the page simply starts at the top.
-    document.documentElement.classList.add("is-detail");
-    window.scrollTo(0, 0);
-    detail.querySelector("h1").focus({ preventScroll: true });
-    setupReveal($("main"));
-    syncToTop();
-  }
-
-  function showHome() {
-    const home = $("#home-view");
-    const detail = $("#detail-view");
-    if (!inDetail) return;
-    document.documentElement.classList.remove("settle");   // never replay the first-visit settle
-    detail.hidden = true;
-    detail.replaceChildren();
-    setNameLevel("h1");
-    document.documentElement.classList.remove("is-detail");
-    syncToTop();
-    home.hidden = false;
-    inDetail = false;
-    document.title = homeTitle;
-    setListScroll(homeScroll);
-    $(".name a").focus({ preventScroll: true });
-  }
-
-  // The name and the "all projects" link go home. Clear the hash with
-  // pushState so the URL doesn't keep a stray "#".
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest("[data-home]");
-    if (!a) return;
-    e.preventDefault();
-    if (location.hash) history.pushState(null, "", location.pathname + location.search);
-    if (inDetail) route(); else { setListScroll(0); $(".intro").scrollTop = 0; }
-  });
-
-
-  /* 5. Theme toggle --------------------------------------------------------
+  /* 4. Theme --------------------------------------------------------------
      No saved choice → follow the operating system. Clicking saves a choice. */
 
-  function setupTheme() {
-    const btn = $(".theme-toggle");
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const current = () => document.documentElement.dataset.theme || (media.matches ? "dark" : "light");
+  const root = document.documentElement;
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
-    function sync() {
-      const dark = current() === "dark";
-      btn.setAttribute("aria-pressed", String(dark));
-      btn.title = dark ? "Switch to light mode" : "Switch to dark mode";
-      // Keep the phone's browser bar the same colour as the page.
-      const paper = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
-      $$('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", paper));
-    }
-
-    btn.addEventListener("click", () => {
-      const next = current() === "dark" ? "light" : "dark";
-      const apply = () => {
-        document.documentElement.dataset.theme = next;
-        try { localStorage.setItem("theme", next); } catch (e) { /* private mode: fine */ }
-        sync();
-      };
-      if (!canTransition()) { apply(); return; }
-
-      // A soft crossfade between the two themes (timing in style.css).
-      const html = document.documentElement;
-      html.classList.add("theme-swap");
-      const vt = document.startViewTransition(apply);
-      vt.ready.catch(() => {});
-      vt.finished.catch(() => {}).finally(() => html.classList.remove("theme-swap"));
-    });
-    media.addEventListener("change", sync);
-    sync();
+  function syncTheme() {   // keep the phone's browser bar the same colour as the page
+    $('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
+  }
+  function switchTheme() {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : systemDark.matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) { /* private mode: fine */ }
+    syncTheme();
   }
 
 
-  /* 6. Scroll reveal ---------------------------------------------------------
-     Blocks that start below the window wait slightly lowered and blurred,
-     then rise into place as they scroll into view. Blocks already on screen
-     are never hidden. Several arriving together go one after another. */
+  /* Start ----------------------------------------------------------------- */
 
-  const REVEAL = ".group-title, .items > .item, .foot, .d-goal, .facts, .d-section > h2, " +
-    ".bullets li, .decision, .parts tbody tr, .log li, .gallery:not(.is-natural) figure";   // natural pictures have no height to watch until they load
+  $("[data-intro]").replaceChildren(text(SITE.intro));
+  $("[data-actions]").replaceChildren(actions());
+  $("[data-about]").replaceChildren(text(SITE.about));
+  $("[data-updated]").replaceChildren("Last updated ", SITE.updated);
+  renderFilters();
+  renderList();
+  syncTheme();
+  systemDark.addEventListener("change", syncTheme);
 
-  const revealer = ("IntersectionObserver" in window) && new IntersectionObserver((entries) => {
-    let n = 0;
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      const el = e.target;
-      revealer.unobserve(el);
-      el.style.setProperty("--reveal-delay", Math.min(n++, 5) * 70 + "ms");
-      el.classList.add("is-revealing");
-      el.classList.remove("is-pending");
-      el.addEventListener("transitionend", () => {
-        el.classList.remove("is-revealing");
-        el.style.removeProperty("--reveal-delay");
-      }, { once: true });
-    });
-  }, { rootMargin: "0px 0px -6% 0px" });
-
-  function setupReveal(scope) {
-    if (!revealer || reduceMotion.matches || !scope) return;
-    const fold = window.innerHeight;
-    scope.querySelectorAll(REVEAL).forEach((el) => {
-      if (el.getBoundingClientRect().top < fold) return;   // already visible: leave it be
-      el.classList.add("is-pending");
-      revealer.observe(el);
-    });
-  }
-
-
-  /* 7. Back to top ----------------------------------------------------------
-     On a build page, a small round button in the bottom-right corner
-     appears once you've scrolled down a little, and takes you back up. */
-
-  let syncToTop = () => {};   // set by setupToTop; called when the view changes
-
-  function setupToTop() {
-    const btn = h("button", { class: "to-top", type: "button", "aria-label": "Back to top", tabindex: "-1" });
-    btn.innerHTML = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" ' +
-      'stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
-      '<path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg>';
-    document.body.append(btn);
-
-    let shownNow = false;
-    function update() {
-      const show = inDetail && window.scrollY > Math.min(400, window.innerHeight * 0.5);
-      if (show === shownNow) return;
-      shownNow = show;
-      btn.classList.toggle("is-shown", show);
-      btn.tabIndex = show ? 0 : -1;          // only reachable by keyboard while visible
-      btn.setAttribute("aria-hidden", String(!show));
-    }
-    window.addEventListener("scroll", update, { passive: true });
-    syncToTop = update;
-
-    btn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
-      const title = $("#detail-view h1");
-      if (title) title.focus({ preventScroll: true });   // keyboard users land at the top too
-    });
-  }
-
-
-  /* Start ------------------------------------------------------------------ */
-  if (typeof SITE === "undefined") {
-    console.error("data.js didn't load, or has a syntax error. Check for a missing comma or quote.");
-    return;
-  }
-  DATA = PREVIEW ? SITE : publishable(SITE);
-  homeTitle = document.title = plainName();
-  renderIntro();
-  renderBuilds();
-  renderTeams();
-  renderSoftware();
-  renderFooter();
-  setupTheme();
-  setupToTop();
-  window.addEventListener("hashchange", route);
-  window.addEventListener("popstate", route);
-
-  // First visit: the intro, then the list rows, settle into place once.
-  // Removed afterwards so coming back from a build page doesn't replay it.
-  if (!location.hash.startsWith("#build/") && !reduceMotion.matches) {
-    $$(".items > .item").forEach((el, i) => el.style.setProperty("--i", Math.min(i, 8)));
-    document.documentElement.classList.add("settle");
-    setTimeout(() => document.documentElement.classList.remove("settle"), 1200);
-  }
-  route();
-  if (!inDetail) setupReveal($("main"));
+  $("[data-projects]").addEventListener("click", (e) => { if (e.target.closest(".item") && !e.ctrlKey && !e.metaKey && !e.shiftKey) openedHere = true; });
+  pop.addEventListener("cancel", (e) => { e.preventDefault(); close(); });        // Esc
+  pop.addEventListener("click", (e) => { if (e.target === pop) close(); });        // outside the popout
+  window.addEventListener("hashchange", sync);
+  sync();
 })();

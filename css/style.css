@@ -1,874 +1,229 @@
 /* ==========================================================================
    style.css
    --------------------------------------------------------------------------
-   One serif (Literata), one ink, one grey, one brick-red accent. Hairline
-   rules between list rows and nothing else. Sections:
-     1. Fonts
-     2. Colours (light + dark)
-     3. Base: page, text, links, selection, focus
-     4. Layout: intro column + main column
-     5. Intro: name, bio, links, theme toggle
-     6. Lists: building, teams, software
-     7. Build page
-     8. Motion: scroll reveals, reading progress, row hover, first-visit settle
-     9. Small things: placeholders, skip link, reduced motion, print
+   One typeface (Familjen Grotesk), one ink, one grey, one orange-red accent.
+     1. Font and colours (light + dark)
+     2. Base
+     3. Buttons and icons
+     4. Home: header, filters, project list
+     5. Popout
+     6. Reduced motion
    ========================================================================== */
 
 
-/* 1. Fonts ---------------------------------------------------------------- */
+/* 1. Font and colours ----------------------------------------------------- */
 
 @font-face {
-  font-family: "Literata";
-  src: url("../fonts/literata-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
+  font-family: "Familjen Grotesk";
+  src: url("../fonts/familjen-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
   font-display: swap;
 }
-@font-face {
-  font-family: "Literata";
-  src: url("../fonts/literata-latin-400-italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Literata";
-  src: url("../fonts/literata-latin-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-
-/* 2. Colours -------------------------------------------------------------- */
 
 :root {
   color-scheme: light;
-  --paper:   #FAFAF8;
-  --ink:     #211D19;   /* warm near-black */
-  --muted:   #6A635B;   /* secondary text: 5.7:1 on paper */
-  --rule:    #E3DFD8;   /* hairlines */
-  --accent:  #A6402A;   /* brick: link hover + the in-progress dot */
-  --mark:    #F3E3D9;   /* placeholder highlight */
-  --select:  #EBD3C7;
-
-  --serif: "Literata", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --bg:     #EEF0EE;
+  --raised: #F8F9F8;   /* the popout */
+  --ink:    #141716;
+  --muted:  #59605D;   /* secondary text */
+  --rule:   #C9CECB;   /* thin lines */
+  --accent: #B8310E;   /* hover and focus only */
 }
-
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper:  #1B1916;  /* warm charcoal */
-    --ink:    #ECE6DD;
-    --muted:  #A69D92;
-    --rule:   #34302A;
-    --accent: #E08A70;
-    --mark:   #43302A;
-    --select: #5A3A30;
+    --bg: #151716; --raised: #212423; --ink: #ECEEEC; --muted: #A1A8A5; --rule: #373C3A; --accent: #FF8A63;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper:  #1B1916;
-  --ink:    #ECE6DD;
-  --muted:  #A69D92;
-  --rule:   #34302A;
-  --accent: #E08A70;
-  --mark:   #43302A;
-  --select: #5A3A30;
+  --bg: #151716; --raised: #212423; --ink: #ECEEEC; --muted: #A1A8A5; --rule: #373C3A; --accent: #FF8A63;
 }
 
 
-/* 3. Base ----------------------------------------------------------------- */
+/* 2. Base ----------------------------------------------------------------- */
 
-*, *::before, *::after { box-sizing: border-box; }
-
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  scrollbar-color: var(--rule) var(--paper);
-}
-/* Big monitors: everything (type, spacing, column widths, all in rem)
-   grows gently so the page fills the screen instead of staying laptop-sized:
-   16px at 1440px wide, 18px at 1920px, at most 20px. */
-@media (min-width: 90rem) {
-  html { font-size: clamp(100%, 0.4167vw + 10px, 125%); }
-}
-
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter: stable; }
+html:has(dialog[open]) { overflow: hidden; }   /* the page behind the popout stays put */
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.0625rem;          /* 17px */
-  line-height: 1.65;
-  font-variant-numeric: oldstyle-nums proportional-nums;
-  font-kerning: normal;
+  font: 1.0625rem/1.55 "Familjen Grotesk", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
 }
-
-p, ul, ol, dl, dd, h1, h2, h3, figure { margin: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3, b { font-weight: 600; }
 ul, ol { padding: 0; list-style: none; }
-img { display: block; max-width: 100%; height: auto; }
-
-a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
-  text-underline-offset: 0.22em;
-  transition: color 160ms var(--ease), text-decoration-color 160ms var(--ease);
-}
-a:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
-}
-
-::selection { background: var(--select); color: var(--ink); }
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
+img, video { display: block; max-width: 100%; height: auto; }
+p, .item span { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a:hover, button:hover, summary:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 [tabindex="-1"]:focus { outline: none; }
 
-[hidden] { display: none !important; }
-
-.sr-only {
-  position: absolute;
-  width: 1px; height: 1px;
-  margin: -1px; padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-
-/* 4. Layout ---------------------------------------------------------------
-   Phones: one column, intro first. Wide screens (home page): two panels
-   that each scroll on their own, the intro on the left and the lists on
-   the right (see "Split panels" below). Build pages: one column. */
-
-.page {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 3rem 1.25rem 4rem;
-}
-
-main { outline: none; }
-
-@media (min-width: 40rem) {
-  .page { padding: 5rem 2.5rem 5rem; }
-}
-
-@media (min-width: 60rem) {
-  .page {
-    display: grid;
-    grid-template-columns: 22.5rem minmax(0, 1fr);
-    column-gap: clamp(4rem, 8vw, 7.5rem);
-    align-items: start;
-    padding-top: 6rem;
-  }
-}
-/* Split panels (home page, wide screens). The window itself doesn't scroll;
-   the intro and the lists are two full-height panels that each scroll on
-   their own. The panels run to the edges of the window (so the lists'
-   scrollbar sits at the far right), while their content lines up with the
-   centred 72rem column: --g is the side margin, --gap the space between. */
-@media (min-width: 60rem) {
-  html:not(.is-detail),
-  html:not(.is-detail) body { height: 100%; overflow: hidden; }
-
-  html:not(.is-detail) .page {
-    --g: max(2.5rem, (100vw - 72rem) / 2 + 2.5rem);
-    --gap: clamp(4rem, 8vw, 7.5rem);
-    max-width: none;
-    height: 100vh;
-    height: 100dvh;
-    padding: 0;
-    grid-template-columns: calc(var(--g) + 22.5rem + var(--gap) / 2) minmax(0, 1fr);
-    column-gap: 0;
-    align-items: stretch;
-  }
-  html:not(.is-detail) .intro,
-  html:not(.is-detail) main {
-    height: 100%;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--rule) transparent;
-  }
-  html:not(.is-detail) .intro { padding: 6rem calc(var(--gap) / 2) 4rem var(--g); }
-  /* The intro still scrolls (wheel, trackpad, keyboard) but shows no bar. */
-  html:not(.is-detail) .intro { scrollbar-width: none; }
-  html:not(.is-detail) .intro::-webkit-scrollbar { display: none; }
-  html:not(.is-detail) main   { padding: 6.5rem var(--g) 5rem calc(var(--gap) / 2); }
-  html:not(.is-detail) #main  { margin-top: 0; }
-}
-
-
-/* 5. Intro ---------------------------------------------------------------- */
-
-.name {
-  font-size: clamp(2.125rem, 1.6rem + 1.6vw, 2.5rem);   /* 34 → 40px */
-  line-height: 1.1;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-.name a { text-decoration: none; }
-.name a:hover { color: inherit; }
-
-.bio {
-  margin-top: 1.5rem;
-  max-width: 34rem;
-}
-.bio p + p { margin-top: 1em; }
-
-.links {
-  margin-top: 1.75rem;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-}
-.links ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-}
-.links a {
-  display: inline-block;
-  padding-block: 0.375rem;      /* a bigger tap target without looking bigger */
-}
-
-/* Phones: the résumé/email links come right after the first paragraph (the
-   co-op ask), so they're on screen without scrolling. */
-@media (max-width: 40rem) {
-  .intro { display: flex; flex-direction: column; }
-  .bio { display: contents; }
-  .bio p:first-child { order: 1; margin-top: 1.25rem; }
-  .links { order: 2; margin-top: 1rem; }
-  .bio p:not(:first-child) { order: 3; margin-top: 1em; }
-  .bio p:nth-child(2) { margin-top: 1.75rem; }
-}
-
-.theme-toggle {
-  display: inline-grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-left: -0.5rem;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: var(--muted);
-  cursor: pointer;
-  transition: color 160ms var(--ease);
-}
-.theme-toggle:hover { color: var(--accent); }
-/* One icon that morphs: in light mode a sun; switching to dark, its rays
-   pull in and it turns away while a crescent moon draws itself in; and the
-   reverse. (Reduced motion: it simply swaps.) */
-.theme-icon { overflow: visible; }
-.theme-icon .sun,
-.theme-icon .rays { transform-origin: 10px 10px; }
-.theme-icon .sun {
-  transition: transform 520ms var(--ease) 140ms, opacity 240ms ease 140ms;
-}
-.theme-icon .rays {
-  transition: transform 520ms var(--ease) 180ms, opacity 240ms ease 180ms;
-}
-.theme-icon .moon {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  opacity: 0;
-  transition: stroke-dashoffset 360ms var(--ease), opacity 120ms ease 240ms;
-}
-.theme-toggle[aria-pressed="true"] .theme-icon .sun {
-  transform: rotate(-70deg) scale(0.4);
-  opacity: 0;
-  transition: transform 420ms var(--ease), opacity 200ms ease 120ms;
-}
-.theme-toggle[aria-pressed="true"] .theme-icon .rays {
-  transform: rotate(-45deg) scale(0.5);
-  opacity: 0;
-  transition: transform 360ms var(--ease), opacity 180ms ease;
-}
-.theme-toggle[aria-pressed="true"] .theme-icon .moon {
-  stroke-dashoffset: 0;
-  opacity: 1;
-  transition: stroke-dashoffset 620ms var(--ease) 180ms, opacity 120ms ease 180ms;
-}
-
-
-/* 6. Lists ---------------------------------------------------------------- */
-
-#main { margin-top: 4rem; }
-@media (min-width: 60rem) {
-  #main { margin-top: 0.5rem; }   /* line up with the name's cap height */
-}
-
-.group + .group { margin-top: 3.5rem; }
-
-.group-title {
-  font-size: 1rem;
-  line-height: 1.5;
-  font-weight: 400;
-  font-style: italic;
-  color: var(--muted);
-  margin-bottom: 0.75rem;
-}
-
-.items { border-bottom: 1px solid var(--rule); }
-.item { border-top: 1px solid var(--rule); }
-
-.item-link,
-.item-row {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem 1.5rem;
-  padding: 1rem 0;
-}
-.item-link {
-  text-decoration: none;
-  color: inherit;
-}
-.item-link:hover { color: inherit; }
-.item-link:hover .item-name { color: var(--accent); }
-
-.item-text {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  row-gap: 0.125rem;
-}
-.item-name, .item-desc { text-wrap: pretty; }
-.item-name {
-  font-weight: 600;
-  transition: color 160ms var(--ease);
-}
-a.item-name { text-decoration: none; }
-.item-desc {
-  font-style: italic;
-  color: var(--muted);
-}
-
-.item-thumb {
-  flex: none;
-  align-self: center;
-  width: 3rem;
-  height: 3rem;
-  object-fit: cover;
-  border-radius: 3px;
-}
-
-.status {
-  flex: none;
-  font-size: 0.9375rem;
-  font-style: italic;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.status.is-active::before {
-  content: "";
-  display: inline-block;
-  width: 0.4375rem;
-  height: 0.4375rem;
-  margin-right: 0.5rem;
-  border-radius: 50%;
-  background: var(--accent);
-  vertical-align: 0.12em;
-}
-
-.item-notes {
-  padding: 0 0 1.125rem;
-  margin-top: -0.375rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  max-width: 40rem;
-}
-.item-notes li + li { margin-top: 0.375rem; }
-
-/* Phones: status drops under the title so long names don't squeeze. */
-@media (max-width: 34rem) {
-  .item-link { flex-wrap: wrap; }
-  .item-text { flex-basis: 100%; }
-  .item-link .status { margin-top: -0.5rem; }
-}
-/* Wider screens: status sits beside the title only, so the line under it can use the full width. */
-@media (min-width: 34.01rem) {
-  .item-link { display: grid; grid-template-columns: 1fr auto; row-gap: 0.125rem; }
-  .item-link .item-text { display: contents; }
-  .item-link .status { grid-column: 2; grid-row: 1; }
-  .item-link .item-desc { grid-column: 1 / -1; }
-}
-
-.foot {
-  margin-top: 4rem;
-  font-size: 0.9375rem;
-  font-style: italic;
-  color: var(--muted);
-}
-
-
-/* 7. Build page ----------------------------------------------------------- */
-
-/* On a build page the intro shrinks to one quiet line: the name (a link
-   home) with the links and theme toggle beside it. The bio and the
-   two-column layout belong to the home page only. */
-.is-detail .page { display: block; }
-.is-detail .intro {
-  position: static;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.25rem 1.5rem;
-  margin-bottom: 3rem;
-}
-.is-detail .name {
-  font-size: 1.1875rem;
-  line-height: 1.4;
-  letter-spacing: 0;
-}
-.is-detail .bio,
-.is-detail .intro noscript { display: none; }
-.is-detail .links { margin-top: 0; order: 0; }
-.is-detail #main { margin-top: 0; }
-@media (min-width: 40rem) {
-  .is-detail .page { padding-top: 3rem; }
-}
-
-#detail-view { max-width: 42rem; }
-
-/* Wide screens: the build page uses the full width. The story runs in the
-   main column; the facts (budget, firmware, frame…) sit in a column on the
-   right and stay in view while you read. */
-@media (min-width: 60rem) {
-  #detail-view {
-    max-width: none;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 19rem;
-    column-gap: clamp(3rem, 6vw, 6rem);
-    align-items: start;
-  }
-  #detail-view > * { grid-column: 1; }
-  #detail-view > .facts {
-    grid-column: 2;
-    grid-row: 2 / span 40;          /* level with the title */
-    position: sticky;
-    top: 3rem;
-    margin-top: 0.5rem;
-    grid-template-columns: 1fr;     /* label above value in the narrow column */
-  }
-  #detail-view > .facts dt { padding-bottom: 0; border-bottom: 0; }
-  #detail-view > .facts dd { padding-top: 0.125rem; }
-  #detail-view > :not(.facts) { max-width: 44rem; }
-}
-@keyframes arrive {
-  from { opacity: 0; transform: translateY(0.5rem); filter: blur(2px); }
-  to   { opacity: 1; transform: none; filter: none; }
-}
-
-.back {
-  font-style: italic;
-  margin-bottom: 1.5rem;
-}
-.back a { color: var(--muted); }
-.back a:hover { color: var(--accent); }
-
-.d-title {
-  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.125rem);
-  line-height: 1.15;
-  font-weight: 600;
-  letter-spacing: -0.012em;
-  text-wrap: balance;
-}
-.d-meta {
-  margin-top: 0.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  align-items: baseline;
-}
-
-.d-goal {
-  margin-top: 2rem;
-  font-size: 1.1875rem;
-  line-height: 1.6;
-  max-width: 38rem;
-}
-
-.facts {
-  margin-top: 2rem;
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  border-top: 1px solid var(--rule);
-}
-.facts dt, .facts dd {
-  padding: 0.625rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-/* Phones: label above value, so long values aren't squeezed into a narrow column. */
-@media (max-width: 34rem) {
-  .facts { grid-template-columns: 1fr; }
-  .facts dt { padding-bottom: 0; border-bottom: 0; }
-  .facts dd { padding-top: 0.125rem; }
-}
-.facts dt {
-  padding-right: 2rem;
-  font-style: italic;
-  color: var(--muted);
-}
-
-.d-section { margin-top: 3rem; }
-.d-section h2 {
-  font-size: 1.1875rem;
-  line-height: 1.4;
-  font-weight: 600;
-  margin-bottom: 0.875rem;
-}
-
-.d-pair { display: grid; gap: 0 3rem; }
-@media (min-width: 40rem) {
-  .d-pair { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }   /* one column when there's no "Next" */
-}
-
-.bullets li {
-  position: relative;
-  padding-left: 1.25rem;
-}
-.bullets li + li { margin-top: 0.5rem; }
-.bullets li::before {
-  content: "";
-  position: absolute;
-  left: 0.125rem;
-  top: 0.8em;
-  width: 0.5rem;
-  border-top: 1px solid var(--muted);
-}
-
-.decision + .decision { margin-top: 1.5rem; }
-.decision h3 {
-  font-size: 1.0625rem;
-  font-weight: 400;
-  font-style: italic;
-  margin-bottom: 0.25rem;
-}
-
-.table-scroll { overflow-x: auto; }
-.parts {
-  width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: lining-nums tabular-nums;
-  font-size: 0.9375rem;
-}
-.parts th {
-  text-align: left;
-  font-weight: 400;
-  font-style: italic;
-  color: var(--muted);
-}
-.parts th, .parts td {
-  padding: 0.5rem 1rem 0.5rem 0;
-  border-bottom: 1px solid var(--rule);
-  vertical-align: baseline;
-}
-.parts th:last-child, .parts td:last-child { padding-right: 0; }
-.parts .num { text-align: right; padding-right: 1.5rem; white-space: nowrap; }
-.parts .why { color: var(--muted); }
-.parts tfoot td { font-weight: 600; border-bottom: 0; }
-
-/* Phones: four columns don't fit, so "why" moves under the part name. */
-@media (max-width: 34rem) {
-  .parts thead .why-col { display: none; }
-  .parts tbody tr, .parts tfoot tr { display: grid; grid-template-columns: 1fr auto auto; column-gap: 1rem; border-bottom: 1px solid var(--rule); padding: 0.5rem 0; }
-  .parts thead tr { display: grid; grid-template-columns: 1fr auto auto; column-gap: 1rem; border-bottom: 1px solid var(--rule); }
-  .parts th, .parts td { border-bottom: 0; padding: 0; }
-  .parts thead th { padding-bottom: 0.5rem; }
-  .parts .num { padding-right: 0; min-width: 2.5rem; }
-  .parts td.why { grid-column: 1 / -1; grid-row: 2; padding-top: 0.125rem; font-style: italic; }
-  .parts td.why:empty { display: none; }
-  .parts tfoot tr { border-bottom: 0; }
-}
-.parts tfoot .item-desc, .parts tfoot .why { font-weight: 400; }
-
-.log li {
-  display: grid;
-  gap: 0.125rem 1.5rem;
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--rule);
-}
-.log li:last-child { border-bottom: 1px solid var(--rule); }
-.log time {
-  font-style: italic;
-  color: var(--muted);
-  white-space: nowrap;
-}
-@media (min-width: 40rem) {
-  .log li { grid-template-columns: 10rem 1fr; }
-}
-
-.gallery-wrap { margin-top: 2rem; }
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: 2rem 1.5rem;
-  margin-bottom: 2rem;
-}
-.gallery img {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 3px;
-  background: var(--rule);
-}
-.gallery figcaption { margin-top: 0.375rem; font-size: 0.8125rem; line-height: 1.5; }
-
-
-/* 8. Motion -------------------------------------------------------------
-   The page moves with your scroll: rows, sections and log entries ease up
-   into place as they come into view, and a build page shows how far through
-   it you are. Rows answer hover with an underline drawn under the name. On
-   a first visit the page settles in once. Reduced motion: none of it. */
-
-/* Names hug their text so the hover underline is as long as the name. */
-.item-name { align-self: flex-start; justify-self: start; }
-
-.item-link .item-name {
-  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.2em) / 0 1px no-repeat;
-  transition: color 160ms var(--ease), background-size 360ms var(--ease);
-}
-.item-link:hover .item-name,
-.item-link:focus-visible .item-name { background-size: 100% 1px; }
-
-/* Scroll reveal: blocks below the fold wait slightly lowered, scaled and
-   blurred (.is-pending, set by main.js), and rise into place as they come
-   into view (.is-pending removed). It always finishes, even for the last
-   thing on the page. Without the script, nothing is ever hidden. */
-@media (prefers-reduced-motion: no-preference) {
-  .is-pending {
-    opacity: 0;
-    transform: translateY(1.75rem) scale(0.985);
-    filter: blur(4px);
-  }
-  .is-revealing {
-    transition: opacity 700ms var(--ease), transform 900ms var(--ease), filter 600ms var(--ease);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-}
-
-/* Build pages: a line along the top fills with brick as you read. Tied to
-   the scroll position itself; browsers without scroll timelines skip it. */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    body:has(#detail-view:not([hidden]))::before {
-      content: "";
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 5;
-      height: 2px;
-      background: var(--accent);
-      transform-origin: 0 50%;
-      animation: read-progress linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
-}
-@keyframes read-progress {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
-}
-
-/* Opening a build page: a gentle arrival. */
-@media (prefers-reduced-motion: no-preference) {
-  #detail-view:not([hidden]) { animation: arrive 420ms var(--ease) both; }
-}
-
-/* Theme switch: old and new crossfade on one clock and add up (plus-lighter),
-   so nothing dims mid-way. */
-.theme-swap::view-transition-old(root),
-.theme-swap::view-transition-new(root) { mix-blend-mode: plus-lighter; }
-.theme-swap::view-transition-old(root) { animation: vt-fade-out 280ms ease both; }
-.theme-swap::view-transition-new(root) { animation: vt-fade-in 280ms ease both; }
-@media (prefers-reduced-motion: reduce) {
-  .theme-swap::view-transition-old(root) { animation: vt-fade-out 150ms ease both; }
-  .theme-swap::view-transition-new(root) { animation: vt-fade-in 150ms ease both; }
-}
-@keyframes vt-fade-out { to { opacity: 0; } }
-@keyframes vt-fade-in { from { opacity: 0; } }
-
-/* First visit: intro, then each list, settle in (about 1s; removed after). */
-@media (prefers-reduced-motion: no-preference) {
-  .settle .name,
-  .settle .bio p,
-  .settle .links,
-  .settle .group-title,
-  .settle .items > .item,
-  .settle .foot { animation: settle 600ms var(--ease) both; }
-  .settle .bio p:nth-child(1) { animation-delay: 50ms; }
-  .settle .bio p:nth-child(2) { animation-delay: 90ms; }
-  .settle .bio p:nth-child(3) { animation-delay: 130ms; }
-  .settle .links { animation-delay: 170ms; }
-  .settle .group-title { animation-delay: 200ms; }
-  .settle .items > .item { animation-delay: calc(230ms + var(--i, 0) * 35ms); }
-  .settle .foot { animation-delay: 480ms; }
-}
-@keyframes settle {
-  from { opacity: 0; transform: translateY(0.375rem); filter: blur(3px); }
-  to   { opacity: 1; transform: none; filter: none; }
-}
-
-
-/* Back to top (build pages): a quiet round button in the bottom-right
-   corner, paper-coloured with a hairline ring so it reads over text. It
-   slides up into view once you've scrolled down. */
-.to-top {
-  position: fixed;
-  right: max(1.25rem, env(safe-area-inset-right));
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
-  z-index: 6;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--paper);
-  box-shadow: inset 0 0 0 1px var(--rule);
-  color: var(--muted);
-  cursor: pointer;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(0.75rem);
-  transition: opacity 240ms var(--ease), transform 360ms var(--ease),
-              visibility 0s linear 360ms, color 160ms var(--ease), box-shadow 160ms var(--ease);
-}
-.to-top.is-shown {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition-delay: 0s;
-}
-.to-top:hover { color: var(--accent); box-shadow: inset 0 0 0 1px currentColor; }
-.to-top svg { transition: transform 240ms var(--ease); }
-.to-top:hover svg { transform: translateY(-2px); }
-@media (min-width: 60rem) {
-  .to-top { right: 2rem; bottom: 2rem; }
-}
-
-
-/* 9. Small things --------------------------------------------------------- */
-
-/* [PLACEHOLDER] text from data.js, highlighted until it's replaced. */
-mark.ph {
-  background: var(--mark);
-  color: inherit;
-  padding: 0 0.15em;
-  border-radius: 2px;
-  font-style: normal;
-}
-
-.skip-link {
-  position: absolute;
-  left: 1rem;
-  top: -4rem;
-  z-index: 10;
-  padding: 0.5rem 0.875rem;
-  background: var(--ink);
-  color: var(--paper);
-  text-decoration: none;
-  border-radius: 3px;
-}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 10; padding: 0.5rem 0.875rem; background: var(--ink); color: var(--bg); }
 .skip-link:focus { top: 1rem; }
-.skip-link:hover { color: var(--paper); }
 
-.noscript { margin-top: 1.5rem; max-width: 34rem; }
-.noscript p + p { margin-top: 1em; }
+.page { max-width: 76rem; margin: 0 auto; padding: 2.25rem 1.25rem 3rem; }
+@media (min-width: 48rem) { .page { padding: 3.5rem 2.5rem 4rem; } }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation: none !important;
-  }
-}
 
-@media print {
-  /* Paper is white whatever the screen theme was, so use the light colours. */
-  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
-    color-scheme: light;
-    --paper: #FFFFFF; --ink: #000000; --muted: #5E5850; --rule: #D9D4CC;
-    --accent: #A6402A; --mark: #F3E3D9; --select: #EBD3C7;
-  }
-  .theme-toggle, .skip-link, .back, .to-top { display: none; }
-  html, body, .page, .intro, main { height: auto !important; overflow: visible !important; }
-  .page { display: block; padding: 0 !important; }
-  .intro, main { padding: 0 !important; }
-  .intro { position: static; margin-bottom: 2rem; }
-  a { text-decoration: none; }
-}
+/* 3. Buttons and icons ---------------------------------------------------- */
 
-/* Pictures under a design team's notes, closed until the line is clicked. */
-.photos { margin: -0.5rem 0 0.75rem; max-width: 40rem; }
-.photos summary {
+.actions, .pop-buttons { display: flex; align-items: center; gap: 0.25rem; }
+.button {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.375rem 0;
-  font-size: 0.9375rem;
-  font-style: italic;
-  color: var(--muted);
-  cursor: pointer;
-  list-style: none;
-  transition: color 160ms var(--ease);
+  height: 2.75rem;
+  margin-right: 0.5rem;
+  padding: 0 1.25rem;
+  border-radius: 1.375rem;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 160ms;
 }
-.photos summary::-webkit-details-marker { display: none; }
-.photos summary::after {          /* a small chevron: down when closed, up when open */
-  content: "";
-  width: 0.4375rem;
-  height: 0.4375rem;
-  border: solid currentColor;
-  border-width: 0 1.4px 1.4px 0;
-  transform: translateY(-0.125rem) rotate(45deg);
-  transition: transform 240ms var(--ease);
+.button:hover { background: var(--accent); color: var(--bg); }
+.icon {                      /* 44px: comfortable to tap */
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  transition: background 160ms, color 160ms;
 }
-.photos[open] summary::after { transform: translateY(0.125rem) rotate(225deg); }
-.photos summary:hover { color: var(--accent); }
-.photos .gallery { margin: 0.5rem 0 0.5rem; }
+.icon:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.button:focus-visible, .icon:focus-visible { outline-offset: 2px; border-radius: 1.375rem; }
+.icon svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Build and team pictures keep their own shape: screenshots aren't 4:3.
-   Capped in height so a tall one doesn't fill the screen. */
-.gallery.is-natural { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }   /* a lone picture takes the full width */
-.gallery.is-natural img,
-.gallery.is-natural video {
-  aspect-ratio: auto;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 28rem;
-  object-fit: contain;
-  border-radius: 3px;
-  display: block;
+/* The theme icon shows what you'd switch to: a moon by day, a sun by night. */
+.sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sun { display: inline; }
+  :root:not([data-theme="light"]) .moon { display: none; }
+}
+:root[data-theme="dark"] .sun { display: inline; }
+:root[data-theme="dark"] .moon { display: none; }
+
+
+/* 4. Home ----------------------------------------------------------------- */
+
+.top { display: grid; gap: 1.25rem 4rem; }
+.top h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 0.95; letter-spacing: -0.04em; }
+.top p { max-width: 33rem; font-size: 1.125rem; }
+.actions { margin: 1rem 0 0; }
+@media (min-width: 56rem) { .top { grid-template-columns: 1fr 1fr; align-items: end; } }
+
+.filters { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: clamp(1.75rem, 5vw, 4rem) 0 0.75rem; }
+.filters button { padding: 0.6rem 0; color: var(--muted); }
+.filters button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1.5px; }
+.filters button:hover { color: var(--accent); }
+.filters span { font-size: 0.8em; }
+@media (max-width: 34rem) { .filters { gap: 0 0.9rem; font-size: 0.9375rem; } }
+
+.items { border-bottom: 1px solid var(--rule); }
+.items li { border-top: 1px solid var(--rule); }
+.item {
+  display: grid;
+  grid-template-columns: 1fr 5rem;
+  gap: 0.15rem 1.25rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  text-decoration: none;
+}
+.item b { align-self: end; font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.15; letter-spacing: -0.02em; }
+.item span { grid-column: 1; align-self: start; color: var(--muted); line-height: 1.4; }
+.item img { grid-column: 2; grid-row: 1 / 3; width: 5rem; height: 3.75rem; object-fit: cover; border-radius: 2px; }
+.item b, .item span { transition: color 160ms; }
+.item:hover b { color: var(--accent); }
+.contain { object-fit: contain !important; background: #FFF; }
+@media (min-width: 56rem) {     /* name, line and picture side by side; the line starts level with the intro */
+  .item { grid-template-columns: 1fr calc(50% - 8.5rem) 5rem; gap: 0 1.5rem; min-height: 5rem; }
+  .item b, .item span { align-self: center; grid-row: 1; }
+  .item span { grid-column: 2; }
+  .item img { grid-column: 3; grid-row: 1; }
 }
 
-/* The 3D model on a build page. Vertical drags still scroll the page. */
-.model {
-  display: block;
-  width: 100%;
-  max-width: 28rem;
-  aspect-ratio: 1;
-  cursor: grab;
-  touch-action: pan-y;
+.foot { display: grid; gap: 1.25rem; margin-top: 3.5rem; }
+.foot p:first-child { max-width: 33rem; }
+.foot [data-updated] { color: var(--muted); font-size: 0.875rem; }
+
+
+/* 5. Popout --------------------------------------------------------------- */
+
+dialog {
+  width: min(70rem, 100vw - 4rem);
+  max-width: none;
+  max-height: min(52rem, 100dvh - 4rem);
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--raised);
+  color: var(--ink);
 }
+dialog::backdrop { background: rgb(10 12 11 / 0.6); }
+.pop { padding: 0 2.25rem 2.25rem; }
+.pop header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  padding: 1.5rem 0 0.5rem;
+  background: var(--raised);
+}
+.pop h2 { font-size: clamp(1.6rem, 3.2vw, 2.5rem); line-height: 1.08; letter-spacing: -0.03em; }
+.pop-buttons { flex: none; margin: -0.25rem -0.75rem 0 0; }
+.hook { max-width: 40rem; color: var(--muted); }
+.body { display: grid; gap: 1.75rem 3rem; margin-top: 1.25rem; }
+@media (min-width: 56rem) {
+  .body { grid-template-columns: 1.1fr 1fr; }
+  .body.no-media { grid-template-columns: minmax(0, 38rem); }
+}
+@media (max-width: 55.99rem) {      /* phones and tablets: the popout is the whole screen */
+  dialog { width: 100vw; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
+  .pop { padding: 0 1.25rem 2rem; }
+  .pop header { padding: 1rem 0 0.5rem; }
+}
+
+.media img, .media video { width: 100%; border-radius: 2px; }
+.media img { max-height: 32rem; object-fit: cover; }
+.media .full { display: block; }
+figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; }
+.media details { margin-top: 0.75rem; }
+.media details figure { margin-top: 0.5rem; }
+.media details figure + figure { margin-top: 1.25rem; }
+summary { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; color: var(--muted); font-size: 0.9375rem; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: 0.42rem; height: 0.42rem; border: solid currentColor; border-width: 0 1.4px 1.4px 0; transform: translateY(-0.12rem) rotate(45deg); }
+details[open] > summary::after { transform: translateY(0.12rem) rotate(225deg); }
+.model { display: block; width: 100%; aspect-ratio: 1; max-height: 32rem; color: var(--muted); cursor: grab; touch-action: pan-y; }   /* vertical drags still scroll */
 .model:active { cursor: grabbing; }
 
-/* No lone last word in prose, the goal line or fact values. */
-.bio p, .d-goal, .facts dd { text-wrap: pretty; }
+.points { margin-top: 1.25rem; }
+.points li { position: relative; padding-left: 1.25rem; }
+.points li + li { margin-top: 0.5rem; }
+.points li::before { content: ""; position: absolute; left: 0.1rem; top: 0.75em; width: 0.5rem; border-top: 1px solid var(--muted); }
+.facts { margin-top: 1.5rem; font-size: 0.9375rem; }
+.facts div { display: grid; grid-template-columns: 4.5rem 1fr; padding: 0.2rem 0; }
+.facts dt { color: var(--muted); }
+
+/* 6. Reduced motion ----------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: rise 280ms cubic-bezier(0.16, 1, 0.3, 1); }
+  dialog[open]::backdrop { animation: fade 200ms; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(0.75rem); } }
+@keyframes fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
