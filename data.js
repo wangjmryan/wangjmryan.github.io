@@ -57,7 +57,7 @@ const SITE = {
         { label: "From WATonomous", value: "Starter code, simulation, robot model and the robot's exact position" },
       ],
       images: [
-        { video: "assets/robot_navigation.mp4", image: "assets/robot_navigation.webp", alt: "Top-down view of the simulated robot following a green path around obstacles, which glow pink and purple where the map marks them as costly to go near", caption: "The robot driving to its goals.", purpose: "Played at 4x speed. Green is the planned path; pink and purple are areas to avoid." },
+        { video: "assets/robot_navigation.mp4", image: "assets/robot_navigation.webp", alt: "Top-down view of the simulated robot following a green path around obstacles, which glow pink and purple where the map marks them as costly to go near", purpose: "4x speed. Green is the planned path; pink and purple are areas to avoid." },
       ],
       done: [
         "Costmap: turns each lidar scan into a grid of what's around the robot, with extra cost near obstacles.",
