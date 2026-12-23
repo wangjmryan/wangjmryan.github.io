@@ -15,7 +15,7 @@
 
 const SITE = {
   name: "Ryan Wang",
-  updated: "2026-12-19",   // Last updated
+  updated: "2026-12-22",   // Last updated
 
   /* ---------------------------------------------------------------- About
      A short introduction. Start with what you're studying and what
@@ -39,9 +39,36 @@ const SITE = {
 
      status: Current state of the project.
      image:  Optional thumbnail for the project list.
-     images: Optional photos on the project page.
+     images: Optional photos on the project page. For a video, add
+             video: "assets/clip.mp4"; image is then its still frame.
      type:   "log" for a build log or "gallery" for a collection. */
   builds: [
+    {
+      type: "log",
+      slug: "robot-navigation",
+      title: "Robot navigation in simulation",
+      hook: "A simulated robot that maps its surroundings with lidar and drives to a goal.",
+      status: "done",
+      image: "",
+      goal: "I did this for WATonomous's autonomous software bootcamp. You click a goal on the map, and the robot plans a path around the obstacles and drives there. I built it together with AI, starting from WATonomous's training repo and following their guide.",
+      facts: [
+        { label: "Code", value: "[GitHub](https://github.com/wangjmryan/wato_asd_training)" },
+        { label: "Stack", value: "ROS 2, C++, Docker, Gazebo, Foxglove" },
+        { label: "From WATonomous", value: "Starter code, simulation, robot model and the robot's exact position" },
+      ],
+      images: [
+        { video: "assets/robot_navigation.mp4", image: "assets/robot_navigation.webp", alt: "Top-down view of the simulated robot following a green path around obstacles, which glow pink and purple where the map marks them as costly to go near", caption: "The robot driving to its goals.", purpose: "Played at 4x speed. Green is the planned path; pink and purple are areas to avoid." },
+      ],
+      done: [
+        "Costmap: turns each lidar scan into a grid of what's around the robot, with extra cost near obstacles.",
+        "Map memory: adds those grids to one map as the robot moves. It never forgets, so an obstacle that moved would leave a \"ghost wall\" behind.",
+        "Planner: uses A* search to find a path to the goal, and keeps replanning on the way.",
+        "Control: steers towards a point a little further along the path (pure pursuit).",
+        "The robot kept clipping walls, so I tuned the planner to keep it further away from them.",
+      ],
+      log: [],
+    },
+
     {
       type: "log",
       slug: "garmin",
@@ -109,7 +136,7 @@ const SITE = {
       hook: "A Mars survival game built with NASA data for the NASA Space Apps Challenge.",
       status: "done",
       image: "",
-      goal: "Our team built a Unity game for the Junior Astronaut Mission Trainer challenge. I worked on the home screen, expedition tools, base camp and survey sites. I also helped build an Arduino knob controller intended to interact with the game.",
+      goal: "Our team built a Unity game for the Junior Astronaut Mission Trainer challenge. I made most of the in-game tools and their UI, and helped with the rest of the game. I also wrote the Arduino firmware for a control panel with knobs and LEDs and helped wire it. The panel worked, but we left it out of the final submission to focus on the software.",
       facts: [
         { label: "Code", value: "[GitHub](https://github.com/aren-gg/NASA-SpaceAppsChallenge2026)" },
         { label: "Stack", value: "Unity, C#, Arduino Uno" },
@@ -132,6 +159,10 @@ const SITE = {
         "Fabricated all 19 aluminum-extrusion members of our ROV frame for the MATE ROV competition: cutting, finishing and assembly.",
         "Designed a two-piece cable-management clamp in Onshape to attach to the frame and keep wiring in place.",
         "Currently designing a modular enclosure in Onshape for a vertical-profiling float.",
+      ],
+      images: [
+        { image: "assets/wutt_rov_frame.webp", alt: "The ROV on a workshop floor: an aluminum-extrusion frame around a clear electronics tube, with thrusters at the corners", caption: "The ROV during assembly.", purpose: "I made the frame members; the thrusters are from Blue Robotics." },
+        { image: "assets/wutt_rov_wiring.webp", alt: "The end of the ROV's electronics tube, with black and red cables running out through the aluminum frame", caption: "The electronics tube and its wiring." },
       ],
     },
     {

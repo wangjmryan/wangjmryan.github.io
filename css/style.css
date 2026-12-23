@@ -822,7 +822,8 @@ mark.ph {
 /* Build and team pictures keep their own shape: screenshots aren't 4:3.
    Capped in height so a tall one doesn't fill the screen. */
 .gallery.is-natural { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }   /* a lone picture takes the full width */
-.gallery.is-natural img {
+.gallery.is-natural img,
+.gallery.is-natural video {
   aspect-ratio: auto;
   width: auto;
   max-width: 100%;
