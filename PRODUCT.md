@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML, CSS and vanilla JS. No framework, no build step, no npm. Must work by opening `index.html` and deploy as-is to GitHub Pages (`wangjmryan.github.io`). Content lives in `data.js` and the page renders from it (from the original brief; the owner is a first-year who maintains it himself).
+Static HTML, CSS and vanilla JS. No framework, no build step, no npm. Must work by opening `index.html` and deploy as-is to GitHub Pages (`wangjmryan.github.io`). Content lives in `data.js` and the page renders from it; the name, bio and links are in `index.html` (from the original brief; the owner is a first-year who maintains it himself).
 
 ## Users
 

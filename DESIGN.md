@@ -10,12 +10,16 @@ else stays quiet. Chosen by Ryan in December 2026.
   dark twin.
 - **Lines**: thin rules between rows. No shadows or badges. Only About me uses tiles and tags.
 - **Home**: name, short bio, buttons, three tabs (Projects, Experience, About me), then one row per item:
-  name, one line, small picture.
+  name, one line, small picture. The tabs stay in reach at the top while the list scrolls.
 - **Buttons**: the résumé is the only filled button, because it's what recruiters
   want most. Everything else is a 44px icon with a label that shows on hover and
   is read out by screen readers.
 - **Popout**: a project opens over the page (full screen on phones) with its
-  picture beside the text. One picture shows; the rest fold away. It has its own
-  address, and Esc, the back button or a click outside closes it.
-- **Motion**: the popout rises in once. Nothing else moves, and nothing moves
-  with reduced motion on.
+  picture beside the text. One picture shows; the rest fold away. Videos wait
+  behind a play button. It has its own address; the arrow keys step through the
+  projects, and Esc, the back button or a click outside closes it.
+- **Links**: one arrow means another page, which opens in a new tab. Two arrows
+  mean a popout here.
+- **Motion**: the popout rises in, the tab highlight slides and new content fades
+  in, all in under 300ms. Sisyphus, hidden on the triathlon bars, is the one
+  exception. Nothing moves with reduced motion on.
