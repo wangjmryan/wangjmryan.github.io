@@ -41,6 +41,7 @@ or quote in `data.js`. Press F12 → Console: it shows the line number.
 | `css/style.css` | All styling. Colours are at the top, light and dark |
 | `js/main.js` | Turns `data.js` into the page |
 | `index.html` | Your name, bio and links, plus the title and link-preview text |
+| `js/count.js` | GoatCounter's visit counter (their file, unchanged). Your site code is in `index.html` |
 | `404.html` | "Page not found", self-contained |
 | `assets/` | Résumé, photos, videos, icon, link-preview image |
 | `fonts/` | Familjen Grotesk, self-hosted (SIL Open Font License) |
