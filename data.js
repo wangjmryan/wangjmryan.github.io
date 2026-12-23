@@ -27,7 +27,8 @@
     },
 
    - Projects show in the order they're listed: strongest first.
-   - Links inside text: [the words](https://the-url).
+   - Links work in text, points, team and captions: [the words](https://the-url).
+     Not in the hook, since the whole row is already a link.
    - Keep a comma after every item in a list.
    ========================================================================== */
 
@@ -51,7 +52,7 @@ const SITE = {
       hook: "The frame, cable clamp and float enclosure for a competition ROV.",
       team: "Waterloo Underwater Technology Team", role: "Mechanical team member, 2026 – present",
       skills: ["Mechanical", "Robotics"], tools: "Aluminum extrusion, bandsaw, Onshape",
-      text: "I'm part of the mechanical team at Waterloo Underwater Technology Team, where I'm working on an ROV for the MATE competition.",
+      text: "I'm part of the mechanical team at Waterloo Underwater Technology Team, where I'm working on an ROV for the [MATE ROV Competition](https://materovcompetition.org).",
       points: [
         "Fabricated all 19 aluminum-extrusion members of our ROV frame: cutting, finishing and assembly.",
         "Designed a two-piece cable-management clamp in Onshape to attach to the frame and keep wiring in place.",
@@ -59,6 +60,7 @@ const SITE = {
       ],
       media: [
         { image: "assets/wutt_rov_frame.webp", alt: "The ROV on a workshop floor: an aluminum-extrusion frame around a clear electronics tube, with Blue Robotics thrusters at the corners", caption: "ROV during assembly" },
+        { image: "assets/wutt_clamp_cad.webp", alt: "CAD render of the two-piece cable clamp: a block with a rounded channel for the cable and slots through its sides, on a lower piece shaped to sit in the frame's channel", caption: "My cable clamp in CAD" },
         { image: "assets/wutt_rov_wiring.webp", alt: "The end of the ROV's electronics tube, with black and red cables running out through the aluminum frame", caption: "Electronics tube" },
       ],
     },
@@ -67,7 +69,7 @@ const SITE = {
       hook: "A simulated robot that maps its surroundings with lidar and drives to a goal.",
       skills: ["Robotics", "Software"], tools: "ROS 2, C++, Docker, Gazebo, Foxglove",
       code: "https://github.com/wangjmryan/wato_asd_training",
-      text: "I did this for WATonomous's autonomous software bootcamp. You click a goal on the map, and the robot plans a path around the obstacles and drives there. I built it together with AI, starting from WATonomous's training repo and following their guide.",
+      text: "I did this for [WATonomous](https://www.watonomous.ca)'s autonomous software bootcamp. You click a goal on the map, and the robot plans a path around the obstacles and drives there. I built it together with AI, starting from WATonomous's [training repo](https://github.com/WATonomous/wato_asd_training) and following their guide.",
       points: [
         "Costmap: turns each lidar scan into a grid of what's around the robot, with extra cost near obstacles.",
         "Map memory: adds those grids to one map as the robot moves. It never forgets, so an obstacle that moved would leave a \"ghost wall\" behind.",
@@ -81,7 +83,7 @@ const SITE = {
       slug: "cyberdeck", title: "Handheld cyberdeck",
       hook: "A Raspberry Pi Pico handheld with my own version of the Chrome Dino game.",
       skills: ["Electronics", "Software"], tools: "Raspberry Pi Pico, OLED (I2C), C++, Arduino IDE",
-      text: "I started this at a PRISM Collective cyberdeck workshop and continued working on it afterwards. I wired the components, wrote the game in C++, and tested and debugged it directly on the device.",
+      text: "I started this at a [PRISM Collective](https://prismcollective.ca) cyberdeck workshop and continued working on it afterwards. I wired the components, wrote the game in C++, and tested and debugged it directly on the device.",
       points: [
         "Added a startup self-test and support for two common OLED controllers.",
         "Built a runner game that runs at 30 FPS and saves high scores.",
@@ -92,12 +94,12 @@ const SITE = {
     {
       slug: "farm-robot", title: "Farm robot", status: "In progress",
       hook: "Early concepts for a modular agricultural robot.",
-      team: "Sustainable Physical AI Society", role: "Perception and vision, 2026 – present",
+      team: "[Sustainable Physical AI Society](https://uwspais.ca)", role: "Perception and vision, 2026 – present",
       skills: ["Robotics"],
       text: "We're exploring ways to use robotics in agriculture, with a modular robot that combines an all-terrain base, robotic arm and sensors.",
       points: ["Visited a local strawberry farm to speak with a farmer and better understand the challenges our robot could address."],
       media: [
-        { image: "assets/farm_robot_husky.webp", alt: "A yellow and black Clearpath Husky, a four-wheeled robot, on a harvested field at dusk with a laptop open on top", caption: "Clearpath Husky in the field" },
+        { image: "assets/farm_robot_husky.webp", alt: "A yellow and black Clearpath Husky, a four-wheeled robot, on a harvested field at dusk with a laptop open on top", caption: "[Clearpath Husky](https://uwaterloo.ca/robohub/profiles/husky) in the field" },
         { video: "assets/farm_robot_walkaround.mp4", image: "assets/farm_robot_walkaround.webp", alt: "Walking around the parked Clearpath Husky beside rows of plants covered in straw", caption: "Walkaround" },
       ],
     },
@@ -114,10 +116,11 @@ const SITE = {
       hook: "A Mars survival game built with NASA data for the NASA Space Apps Challenge.",
       skills: ["Software", "Electronics"], tools: "Unity, C#, Arduino Uno",
       code: "https://github.com/aren-gg/NASA-SpaceAppsChallenge2026",
-      text: "Our team built a Unity game for the Junior Astronaut Mission Trainer challenge. I made most of the in-game tools and their UI, and helped with the rest of the game. I also wrote the Arduino firmware for a control panel with knobs and LEDs and helped wire it. The panel worked, but we left it out of the final submission to focus on the software.",
+      text: "Our team built a Unity game for the [Junior Astronaut Mission Trainer](https://www.spaceappschallenge.org/2026/challenges/junior-astronaut-mission-trainer/) challenge at [NASA Space Apps](https://www.spaceappschallenge.org). I made most of the in-game tools and their UI, and helped with the rest of the game. I also wrote the Arduino firmware for a control panel with knobs and LEDs and helped wire it, and designed knobs in CAD to fit its different potentiometers, plus a gauge, though we didn't end up using those. The panel worked, but we left it out of the final submission to focus on the software.",
       media: [
         { image: "assets/marsivity_hub.webp", alt: "The astronaut inside the outpost's domed command hub", caption: "Command hub" },
         { image: "assets/marsivity_terrain_tracks.webp", alt: "Astronaut beside the rover and its tracks, with the outpost in the background", caption: "Gale Crater" },
+        { image: "assets/marsivity_knobs_cad.webp", alt: "CAD render of a half-circle gauge with a needle and three knobs, two of them turned over to show different shaft holes", caption: "Knobs and gauge for the control panel, not used in the end" },
       ],
     },
     {
