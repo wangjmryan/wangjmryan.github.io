@@ -262,17 +262,15 @@
 
 
   /* 4. Theme --------------------------------------------------------------
-     No saved choice → follow the operating system. Clicking saves a choice. */
+     Light unless the visitor switches; their choice is saved. */
 
   const root = document.documentElement;
-  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
   function syncTheme() {   // keep the phone's browser bar the same colour as the page
     $('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
   }
   function switchTheme() {
-    const dark = root.dataset.theme ? root.dataset.theme === "dark" : systemDark.matches;
-    root.dataset.theme = dark ? "light" : "dark";
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) { /* private mode: fine */ }
     syncTheme();
   }
@@ -287,7 +285,6 @@
   renderFilters();
   renderList();
   syncTheme();
-  systemDark.addEventListener("change", syncTheme);
 
   $("[data-projects]").addEventListener("click", (e) => { if (e.target.closest(".item") && !e.ctrlKey && !e.metaKey && !e.shiftKey) openedHere = true; });
   pop.addEventListener("cancel", (e) => { e.preventDefault(); close(); });        // Esc
