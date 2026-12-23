@@ -354,6 +354,7 @@
     pop.scrollTop = 0;
     title.focus({ preventScroll: true });
     document.title = p.title + " — " + home;
+    try { window.goatcounter?.count({ path: p.slug, title: p.title, event: true }); } catch { /* storage blocked: skip the count */ }
   }
 
   function facts(p) {
