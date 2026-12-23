@@ -293,7 +293,11 @@
       // Natural-size pictures have no height until loaded, so lazy loading would never start them.
       const img = h("img", { src: item.image, alt: item.alt || "", loading: natural ? null : "lazy", decoding: "async",
         width: natural ? null : 800, height: natural ? null : 600 });
-      const fig = h("figure", null, h("a", { href: item.image }, img),   // tap for full size
+      // A video shows its picture as the still frame, and downloads only when played.
+      const media = item.video
+        ? h("video", { src: item.video, poster: item.image, "aria-label": item.alt, controls: true, playsinline: true, preload: "none" })
+        : h("a", { href: item.image }, img);   // tap for full size
+      const fig = h("figure", null, media,
         (item.caption || item.purpose) && h("figcaption", null,
           item.caption && h("span", { class: "item-name" }, item.caption), " ",
           item.purpose && h("span", { class: "item-desc" }, item.purpose)));
