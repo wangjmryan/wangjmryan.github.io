@@ -13,17 +13,14 @@
   <!-- Use the light/dark choice saved by the main site's toggle. -->
   <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <style>
-    @font-face { font-family: "Literata"; src: url("/fonts/literata-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-    @font-face { font-family: "Literata"; src: url("/fonts/literata-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-    @font-face { font-family: "Literata"; src: url("/fonts/literata-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-    :root { color-scheme: light; --paper: #FAFAF8; --ink: #211D19; --muted: #6A635B; --accent: #A6402A; }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --paper: #1B1916; --ink: #ECE6DD; --muted: #A69D92; --accent: #E08A70; } }
-    :root[data-theme="dark"] { color-scheme: dark; --paper: #1B1916; --ink: #ECE6DD; --muted: #A69D92; --accent: #E08A70; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 "Literata", Georgia, serif; -webkit-font-smoothing: antialiased; }
+    @font-face { font-family: "Familjen Grotesk"; src: url("/fonts/familjen-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+    :root { color-scheme: light; --bg: #EEF0EE; --ink: #141716; --muted: #59605D; --accent: #B8310E; }
+    :root[data-theme="dark"] { color-scheme: dark; --bg: #151716; --ink: #ECEEEC; --muted: #A1A8A5; --accent: #FF8A63; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 "Familjen Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
     main { max-width: 34rem; margin: 0 auto; padding: 6rem 1.25rem; }
-    h1 { margin: 0; font-size: 2.125rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.012em; }
+    h1 { margin: 0; font-size: 2.5rem; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; }
     p { margin: 1rem 0 0; }
-    .muted { font-style: italic; color: var(--muted); }
+    .muted { color: var(--muted); }
     a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
     a:hover { color: var(--accent); }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }

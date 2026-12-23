@@ -1,85 +1,53 @@
 # ryan wang — personal site
 
 Plain HTML, CSS and JavaScript. No build step, no npm. Open `index.html` in a
-browser to see it; upload the folder to GitHub Pages to publish it.
+browser to see it; merging to `main` publishes it.
 
-## Where things are
+## Add a project
 
-| File | What it's for | How often you'll touch it |
-|---|---|---|
-| `data.js` | **All content**: bio, links, builds, log entries, teams | Often |
-| `css/style.css` | All styling. Colours are at the top, light and dark | Rarely |
-| `js/main.js` | Turns `data.js` into the page; build pages; theme toggle | Rarely |
-| `index.html` | Page skeleton + the `<head>` (title, link-preview tags) | Rarely |
-| `404.html` | "Page not found", self-contained | Rarely |
-| `assets/` | Résumé, favicon, link-preview image, photos (`assets/prints/`) | When adding photos |
-| `fonts/` | Literata, self-hosted (SIL Open Font License) | Never |
-| `tools/` | Templates for the link-preview image and home-screen icon | When your headline changes |
+1. Open `data.js`. The comment at the top has a blank project block: copy it
+   into the `projects` list. Projects show in the order they're listed, so put
+   your strongest first.
+2. Fill it in. Only `title`, `slug`, `hook` and `skills` are required. Delete
+   what you don't need.
+3. Put its photos in `assets/`, about 1600px wide at most (phones take huge
+   photos), and list them under `media`. The first one becomes the thumbnail.
+   The rest fold away behind "Show 2 more".
 
-Anything in `[SQUARE BRACKETS]` in `data.js` is a placeholder. The one
-exception is a link: `[the words](https://the-url)` becomes a link instead.
+That's all. The home page row, the popout, its link and the filters follow by
+themselves.
 
-- **On your own computer** (opening `index.html`, or `localhost`),
-  placeholders show **highlighted** so you can see what's unfinished.
-- **On the published site** they're left out, so visitors never see brackets.
-  A bracketed note inside a sentence is removed. A line, part, decision or
-  gallery item that is all placeholder is skipped. A section with nothing
-  real left disappears, and so does a gallery with no real items (that's why
-  "3D-printed parts" isn't on the live site yet).
-- To see exactly what the live site will show, add `?published` to the
-  address on your computer, e.g. `index.html?published`.
+- **Its link** is `https://wangjmryan.github.io/#<slug>`, so you can send
+  someone straight to one project. Don't change a slug after sharing it.
+- **Skills** make the filters. Reuse the same words so projects group
+  together. A new word adds a new filter with its own count.
+- **A video** goes in `media` as `video: "assets/clip.mp4"`, with `image` as the
+  still frame shown before someone presses play. Keep clips to a few MB.
+- **A 3D model** goes in `media` as `model: "assets/part.stl"` (binary STL),
+  with `image` as the picture used where 3D doesn't work.
 
-## Common edits (all in `data.js`)
-
-**Add a log entry** — add a line at the *top* of that build's `log` list:
-
-```js
-log: [
-  { date: "2026-12-02", text: "Motors arrived. Bench-tested one with the ESC." },
-  { date: "2026-11-18", text: "Started this log. ..." },
-],
-```
-
-**Change a status** — write it the way you'd say it: `"planning"`,
-`"sourcing parts"`, `"in progress"`, `"done"`. Anything except planning, done,
-paused, shelved or idea gets the small red dot that means "working on it now".
-
-**Add a part with its price** — `cost` is a plain number for one unit
-(`{ part: "2212 920KV motor", qty: 4, cost: 9.5, why: "..." }`). The table
-multiplies by `qty` and totals what's priced.
-
-**Add a project** — copy the whole `{ type: "log", ... }` block, paste it after
-the last one, and change `slug` (lowercase, no spaces; it becomes the URL
-`#build/<slug>`) and the text. Set `image` to a photo path to show a small
-thumbnail in the list.
-
-**Add 3D-print photos**: items without a photo show as a plain text row;
-add one and it becomes a figure. Put the image in `assets/prints/` (resize to
-about 1600px wide first; phones take huge photos), then set `image:
-"assets/prints/bracket.jpg"` and write `alt` text describing what the photo
-shows.
-
-**Add a video**: in a project's or team's `images`, add
-`{ video: "assets/clip.mp4", image: "assets/clip.webp", alt: "...", purpose: "..." }`.
-`purpose` is the small caption, and `image` is the still frame shown before someone presses play. Keep clips to a
-few MB; they download only when played.
-
-**Add or edit design-team work**: edit the `team` list (`name`, `role`,
-`points`, and optionally `url` and `images`). A team's photos sit behind a
-"2 photos" line that opens and closes.
-
-**Add software projects** — add items to `software: []`. The section appears
-automatically once the list isn't empty.
+To check for typos and missing photos, run `node tools/check.js`.
 
 If the page goes blank after an edit, you almost certainly have a missing comma
 or quote in `data.js`. Press F12 → Console: it shows the line number.
 
-## Things that live in `index.html`, not `data.js`
+## Where things are
 
-Link previews (what shows when you paste the URL into LinkedIn, Discord,
-iMessage) are read by bots that **don't run JavaScript**, so the `<title>`,
-`description` and `og:*` tags in `index.html` are written out by hand. If you
-change your headline, update them too.
+| File | What it's for |
+|---|---|
+| `data.js` | **All content**: intro, links, projects |
+| `css/style.css` | All styling. Colours are at the top, light and dark |
+| `js/main.js` | Turns `data.js` into the page |
+| `index.html` | Page skeleton, plus the title and link-preview text |
+| `404.html` | "Page not found", self-contained |
+| `assets/` | Résumé, photos, videos, icon, link-preview image |
+| `fonts/` | Familjen Grotesk, self-hosted (SIL Open Font License) |
+| `tools/` | A check for `data.js`, and templates for the link-preview image and home-screen icon |
+
+Link previews (what shows when you paste the URL into LinkedIn or Discord) are
+read by bots that **don't run JavaScript**, so the `<title>`, `description` and
+`og:*` tags in `index.html` are written by hand. If you change your headline,
+update them, the intro in `index.html`, and `tools/og-image.html` too.
 
 ## Publishing on GitHub Pages
 
@@ -105,14 +73,4 @@ Edit the text in `tools/og-image.html`, then from a terminal in this folder run
 The home-screen icon works the same way with `tools/touch-icon.html`,
 `--window-size=180,180` and `assets\apple-touch-icon.png`.
 
-## Design rules (so additions stay consistent)
-
-- **One typeface**: Literata. Regular for sentences, *italic* for short
-  descriptions, dates and statuses, **semibold** only for names (yours, projects,
-  teams) and headings.
-- **Colour**: ink, one grey (`--muted`) for secondary text, and one brick red
-  (`--accent`) used only for link hover and the "working on it" dot. No other
-  colours.
-- **Lines**: thin rules between list rows, nothing else. No boxes, cards,
-  shadows or badges.
-- **Motion**: almost none. A build page fades in; that's it.
+See `DESIGN.md` for the look, so additions stay consistent.

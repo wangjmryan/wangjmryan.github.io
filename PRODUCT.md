@@ -31,8 +31,8 @@ A 1A Systems Design Engineering student at Waterloo who documents early, unfinis
 
 ## Capabilities and Constraints
 
-- Single page with anchor navigation, plus a per-project detail view (`#build/<slug>`).
-- Projects: autonomous quadcopter (~$150, INAV, F450 frame, SpeedyBee F405 Wing Mini, servo payload release; sourcing parts), 3D-printed parts (gallery; no photos yet), design teams WUTT (Mechanical Engineer, WATonomous) and SPAIS (Systems Engineer). Software projects: none yet; section hides when empty.
+- Single page. Each project opens in a popout with its own address (`#<slug>`), and projects can be filtered by skill.
+- Projects and team work share one list in `data.js`. The quadcopter was dropped.
 - Must be fast (Lighthouse 95+), accessible (semantic HTML, AA contrast, keyboard, reduced motion), responsive mobile-first, light and dark modes.
 - Résumé hosted at `assets/resume.pdf`. Phone number deliberately not shown on the page.
 
@@ -42,12 +42,12 @@ A 1A Systems Design Engineering student at Waterloo who documents early, unfinis
 - Voice: plain, specific, a little dry; short sentences; concrete details over adjectives. No buzzwords ("passionate", "innovative", "leveraging").
 - Must not feel: like a template or AI-generated; like it is trying too hard to look like an engineer (costume spec sheets, mono labels, grid paper); stiff or cold; busy.
 - Rejected: the previous "engineering drawing / spec sheet" direction, and the Archivo + IBM Plex Mono type pairing.
-- Standing preference (chosen by Ryan, 2026-11-18): the category standard played straight. A clean, plain, well-made personal site; no themed world or metaphor. Craft and typography carry it, not a concept.
+- Current look (chosen by Ryan, December 2026): see `DESIGN.md`.
 
 ## Evidence on Hand
 
 - Résumé: `assets/resume.pdf`.
-- No photos yet of builds, prints, team hardware, or Ryan. Do not fabricate photos, specs, prices, or results; drone decisions, parts, and costs are still placeholders for Ryan to fill.
+- Do not fabricate photos, specs, prices, or results.
 - Team work facts come only from the résumé.
 
 ## Product Principles
