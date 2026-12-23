@@ -5,9 +5,8 @@
 
    To add a project, copy the block below into the projects list, fill it in,
    and put its photos in assets/. Everything else follows by itself: the row
-   on the home page, the popout, its link (yoursite/#slug), and the skill
-   filters with their counts. Only slug, title, hook and skills are
-   required; delete the lines you don't need.
+   on the home page, the popout and its link (yoursite/#slug). Only slug,
+   title, hook and skills are required; delete the lines you don't need.
 
     {
       slug: "power-board",               // lowercase, no spaces; the project's link
@@ -15,7 +14,7 @@
       hook: "One line on what it is.",
       status: "In progress",             // leave out when it's finished
       team: "...", role: "...",          // for team projects
-      skills: ["Electronics"],           // reuse the same words so filters group; a new word adds a filter
+      skills: ["Electronics"],           // shown in the popout
       tools: "Altium, soldering iron",
       code: "https://github.com/...",
       text: "Why you made it and what you did.",
@@ -131,5 +130,41 @@ const SITE = {
       text: "I built this to get a better picture of how I'm recovering and training for my first sprint triathlon. It syncs Garmin data into SQLite and uses Gemini to log meals from photos.",
       media: [{ image: "assets/garmin_today.webp", alt: "Today tab showing sleep, recovery, bedtime and a suggested workout using sample data", caption: "Today tab, sample data" }],
     },
+  ],
+
+  // Newest first. Links work in text.
+  experience: [
+    {
+      title: "Waterloo Underwater Technology Team", dates: "Sep 2026 – now", role: "Mechanical team.",
+      text: "Made the frame of our [underwater ROV](#rov) and its cable clamp. Now designing an enclosure for a float.",
+    },
+    {
+      title: "Sustainable Physical AI Society", dates: "Nov 2026 – now", role: "Perception and vision.",
+      text: "Interviewed a strawberry farmer on their farm and wrote the requirements for our [farm robot](#farm-robot).",
+    },
+    {
+      title: "CUTC 2027", dates: "Nov 2026 – now", role: "Operations team.",
+      text: "Listed 100+ potential speakers for the Canadian Undergraduate Technology Conference.",
+    },
+    {
+      title: "Lifeguard and swim instructor", dates: "Jul 2025 – Nov 2026", role: "Town of Newmarket and Champion Swimming.",
+      text: "Guarded two public pools and taught 60+ young people to swim.",
+    },
+    {
+      title: "Central York Leadership Group", dates: "Nov 2023 – Jun 2026", role: "Co-president.",
+      text: "Led about 20 students through 15+ community events that reached 900+ people.",
+    },
+    {
+      title: "Coins & Connections", dates: "Nov 2023 – 2026", role: "Co-founder.",
+      text: "Ran free money workshops for 100+ young people, with $2,000+ in grants.",
+    },
+  ],
+
+  // image and alt are optional.
+  fun: [
+    { title: "Triathlon", text: "I've been swimming since I was six. Now I'm adding the bike and the run for my first sprint triathlon in 2027, and I built [a dashboard](#baseline) to keep my training on track." },
+    { title: "Muay Thai and BJJ", text: "Started in summer 2025. I train about six hours a week." },
+    { title: "Baking", text: "Usually trying out a new recipe." },
+    { title: "Reading and philosophy", text: "I once wrote 4,000 words on existentialism." },
   ],
 };

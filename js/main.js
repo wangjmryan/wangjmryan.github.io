@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    You shouldn't need to edit this to change content. In order:
      1. Helpers   — making HTML elements, inline links, icons
-     2. Home      — header buttons, skill filters, project list
+     2. Home      — header buttons, tabs, the list under them
      3. Popout    — one project, opened over the page at #slug
      4. Theme     — light / dark
    ========================================================================== */
@@ -75,27 +75,25 @@
       iconButton("theme", "Switch between light and dark", { onclick: switchTheme }));
   }
 
-  let skill = null;   // the chosen filter, or null for all
-  const visible = () => SITE.projects.filter((p) => !skill || p.skills.includes(skill));
+  // Each tab has its own address too: #experience, #fun. No address means projects.
+  const TABS = {
+    projects: ["Projects", () => SITE.projects.map((p) => h("a", { class: "item", href: "#" + p.slug },
+      h("b", null, p.title), h("span", null, p.hook),
+      p.media && h("img", { src: p.media[0].image, alt: "", width: 80, height: 60 })))],
+    experience: ["Experience", () => SITE.experience.map((e) => h("div", { class: "item" },
+      h("b", null, e.title), h("span", null, h("em", null, e.role), " ", e.text), h("small", null, e.dates)))],
+    fun: ["For fun", () => SITE.fun.map((f) => h("div", { class: "item" },
+      h("b", null, f.title), h("span", null, f.text),
+      f.image && h("img", { src: f.image, alt: f.alt, width: 80, height: 60 })))],
+  };
+  let tab = null;
 
-  function renderFilters() {
-    const skills = [null, ...new Set(SITE.projects.flatMap((p) => p.skills))];
-    $("[data-filters]").replaceChildren(...skills.map((s) => h("button", {
-      "aria-pressed": String(s === skill),
-      onclick: (e) => {
-        skill = s;
-        for (const b of $("[data-filters]").children) b.setAttribute("aria-pressed", String(b === e.currentTarget));
-        renderList();
-      },
-    }, s || "All", h("span", null, " " + SITE.projects.filter((p) => !s || p.skills.includes(s)).length))));
-  }
-
-  function renderList() {
-    $("[data-projects]").replaceChildren(...visible().map((p) => h("li", null,
-      h("a", { class: "item", href: "#" + p.slug },
-        h("b", null, p.title),
-        h("span", null, p.hook),
-        p.media && h("img", { src: p.media[0].image, alt: "", width: 80, height: 60 })))));
+  function showTab(name) {
+    if (name === tab) return;
+    tab = name;
+    for (const a of $("[data-tabs]").children) a.setAttribute("aria-current", String(a.hash === "#" + name));
+    $("[data-heading]").textContent = TABS[name][0];
+    $("[data-items]").replaceChildren(...TABS[name][1]().map((row) => h("li", null, row)));
   }
 
 
@@ -115,24 +113,24 @@
 
   function close() {
     if (openedHere) { openedHere = false; history.back(); return; }
-    history.replaceState(null, "", location.pathname + location.search);
+    history.replaceState(null, "", "#" + tab);
     sync();
   }
 
   function sync() {
     zoom.close();
-    const p = current();
+    const p = current(), name = location.hash.slice(1);
+    showTab(p ? tab || "projects" : Object.hasOwn(TABS, name) ? name : "projects");
     if (!p) {
       if (pop.open) pop.close();
       pop.replaceChildren();
       document.title = SITE.name;
       return;
     }
-    const list = visible().includes(p) ? visible() : SITE.projects;
-    const i = list.indexOf(p);
+    const list = SITE.projects, i = list.indexOf(p);
     const step = (icon, word, by) => {
       const to = list[(i + by + list.length) % list.length];
-      return list.length > 1 && iconButton(icon, word + ": " + to.title, { onclick: () => location.replace("#" + to.slug) });
+      return iconButton(icon, word + ": " + to.title, { onclick: () => location.replace("#" + to.slug) });
     };
     const title = h("h2", { id: "pop-title", tabindex: "-1" }, p.title);
     pop.replaceChildren(h("div", { class: "pop" },
@@ -308,11 +306,10 @@
   $("[data-actions]").replaceChildren(actions());
   $("[data-about]").replaceChildren(text(SITE.about));
   $("[data-updated]").replaceChildren("Last updated ", SITE.updated);
-  renderFilters();
-  renderList();
+  $("[data-tabs]").replaceChildren(...Object.entries(TABS).map(([name, [label]]) => h("a", { href: "#" + name }, label)));
   syncTheme();
 
-  $("[data-projects]").addEventListener("click", (e) => { if (e.target.closest(".item") && !e.ctrlKey && !e.metaKey && !e.shiftKey) openedHere = true; });
+  $("[data-items]").addEventListener("click", (e) => { if (e.target.closest('a[href^="#"]') && !e.ctrlKey && !e.metaKey && !e.shiftKey) openedHere = true; });
   pop.addEventListener("cancel", (e) => { e.preventDefault(); close(); });        // Esc
   pop.addEventListener("click", (e) => { if (e.target === pop) close(); });        // outside the popout
   zoom.addEventListener("click", () => zoom.close());

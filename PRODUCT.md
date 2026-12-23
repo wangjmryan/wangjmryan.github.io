@@ -31,7 +31,7 @@ A 1A Systems Design Engineering student at Waterloo who documents early, unfinis
 
 ## Capabilities and Constraints
 
-- Single page. Each project opens in a popout with its own address (`#<slug>`), and projects can be filtered by skill.
+- Single page. Each project opens in a popout with its own address (`#<slug>`); the Projects, Experience and For fun tabs have addresses too.
 - Projects and team work share one list in `data.js`. The quadcopter was dropped.
 - Must be fast (Lighthouse 95+), accessible (semantic HTML, AA contrast, keyboard, reduced motion), responsive mobile-first, light and dark modes.
 - Résumé hosted at `assets/resume.pdf`. Phone number deliberately not shown on the page.
