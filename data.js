@@ -5,9 +5,8 @@
 
    To add a project, copy the block below into the projects list, fill it in,
    and put its photos in assets/. Everything else follows by itself: the row
-   on the home page, the popout, its link (yoursite/#slug), and the skill
-   filters with their counts. Only slug, title, hook and skills are
-   required; delete the lines you don't need.
+   on the home page, the popout and its link (yoursite/#slug). Only slug,
+   title, hook and skills are required; delete the lines you don't need.
 
     {
       slug: "power-board",               // lowercase, no spaces; the project's link
@@ -15,11 +14,12 @@
       hook: "One line on what it is.",
       status: "In progress",             // leave out when it's finished
       team: "...", role: "...",          // for team projects
-      skills: ["Electronics"],           // reuse the same words so filters group; a new word adds a filter
+      skills: ["Electronics"],           // shown in the popout
       tools: "Altium, soldering iron",
       code: "https://github.com/...",
       text: "Why you made it and what you did.",
       points: ["Specific things you did."],
+      pair: true,                        // show the first two photos side by side
       media: [                           // the first one is the thumbnail; the rest fold away
         { image: "assets/board.webp", alt: "What the photo shows", caption: "A few words" },
         { video: "assets/test.mp4", image: "assets/test-still.webp", alt: "...", caption: "..." },
@@ -37,7 +37,7 @@ const SITE = {
   updated: "22 December 2026",   // shown at the bottom of the page
 
   intro: "I'm a first-year Systems Design Engineering student at [Waterloo](https://uwaterloo.ca), interested in robotics and looking for a Summer 2027 co-op.",
-  about: "Outside of engineering, I'm training for my first triathlon, practising Muay Thai and BJJ, and usually reading or trying out a new baking recipe.",
+  about: "[Outside of engineering](#about), I'm training for my first triathlon, practising Muay Thai and BJJ, reading, or trying out a new baking recipe!",
 
   links: {
     resume:   "assets/resume.pdf",
@@ -58,10 +58,11 @@ const SITE = {
         "Designed a two-piece cable-management clamp in Onshape to attach to the frame and keep wiring in place.",
         "Currently designing a modular enclosure in Onshape for a vertical-profiling float.",
       ],
+      pair: true,
       media: [
-        { image: "assets/wutt_rov_frame.webp", alt: "The ROV on a workshop floor: an aluminum-extrusion frame around a clear electronics tube, with Blue Robotics thrusters at the corners", caption: "ROV during assembly" },
+        { image: "assets/wutt_rov_frame.webp", alt: "The ROV on a workshop floor: an aluminum-extrusion frame around a clear electronics tube, with Blue Robotics thrusters at the corners", caption: "ROV during assembly", ratio: "575 / 620" },
+        { image: "assets/wutt_rov_cad.webp", alt: "CAD model of the whole ROV: an aluminum-extrusion frame with pink foam on top, blue thrusters, a clear electronics tube and a gripper at the front", caption: "The team's CAD of the full ROV", ratio: "640 / 451" },
         { image: "assets/wutt_clamp_cad.webp", alt: "CAD render of the two-piece cable clamp: a block with a rounded channel for the cable and slots through its sides, on a lower piece shaped to sit in the frame's channel", caption: "My cable clamp in CAD" },
-        { image: "assets/wutt_rov_wiring.webp", alt: "The end of the ROV's electronics tube, with black and red cables running out through the aluminum frame", caption: "Electronics tube" },
       ],
     },
     {
@@ -98,7 +99,9 @@ const SITE = {
       skills: ["Robotics"],
       text: "We're exploring ways to use robotics in agriculture, with a modular robot that combines an all-terrain base, robotic arm and sensors.",
       points: ["Visited a local strawberry farm to speak with a farmer and better understand the challenges our robot could address."],
+      pair: true,
       media: [
+        { image: "assets/farm_visit.webp", alt: "Two people seen from behind, walking along a gravel lane towards farm fields at sunset", caption: "Visiting the farm" },
         { image: "assets/farm_robot_husky.webp", alt: "A yellow and black Clearpath Husky, a four-wheeled robot, on a harvested field at dusk with a laptop open on top", caption: "[Clearpath Husky](https://uwaterloo.ca/robohub/profiles/husky) in the field" },
         { video: "assets/farm_robot_walkaround.mp4", image: "assets/farm_robot_walkaround.webp", alt: "Walking around the parked Clearpath Husky beside rows of plants covered in straw", caption: "Walkaround" },
       ],
@@ -131,5 +134,83 @@ const SITE = {
       text: "I built this to get a better picture of how I'm recovering and training for my first sprint triathlon. It syncs Garmin data into SQLite and uses Gemini to log meals from photos.",
       media: [{ image: "assets/garmin_today.webp", alt: "Today tab showing sleep, recovery, bedtime and a suggested workout using sample data", caption: "Today tab, sample data" }],
     },
+  ],
+
+  // Newest first. Links work in title, role and text. logo is a picture with a
+  // see-through background; oneColour lets it turn white in dark mode.
+  experience: [
+    {
+      title: "Waterloo Underwater Technology Team", dates: "Sep 2026 – now", role: "Mechanical team.",
+      logo: "assets/logos/wutt.webp",
+      text: "Made the frame of our [underwater ROV](#rov) and its cable clamp. Now designing an enclosure for a float.",
+    },
+    {
+      title: "[Sustainable Physical AI Society](https://uwspais.ca)", dates: "Nov 2026 – now", role: "Perception and vision.",
+      logo: "assets/logos/spais.webp", oneColour: true,
+      text: "Interviewed a strawberry farmer on their farm and wrote the requirements for our [farm robot](#farm-robot).",
+    },
+    {
+      title: "[CUTC 2027](https://www.cutc.ca)", dates: "Nov 2026 – now", role: "Operations team.",
+      logo: "assets/logos/cutc.webp",
+      text: "Listed 100+ potential speakers for the Canadian Undergraduate Technology Conference.",
+    },
+    {
+      title: "[Lifeguard and swim instructor](https://www.newmarket.ca/swimming)", dates: "Jul 2025 – Nov 2026", role: "Town of Newmarket and Champion Swimming.",
+      logo: "assets/logos/newmarket.webp", oneColour: true,
+      text: "Guarded two public pools and taught 60+ young people to swim.",
+    },
+    {
+      title: "[Central York Leadership Group](https://www.newmarkettoday.ca/local-news/youth-group-hosting-career-carnival-saturday-in-newmarket-8617735)", dates: "Nov 2023 – Jun 2026", role: "Co-president.",
+      logo: "assets/logos/cylg.webp",
+      text: "Led about 20 students through 15+ community events that reached 900+ people.",
+    },
+    {
+      title: "[Coins & Connections](https://sites.google.com/view/coins-and-connections)", dates: "Nov 2023 – 2026", role: "Co-founder.",
+      logo: "assets/logos/coins-and-connections.webp",
+      text: "Ran free money workshops for 100+ young people, with $2,000+ in grants. [The Auroran](https://www.newspapers-online.com/auroran/williams-students-working-to-spread-financial-literacy-through-coins-connections/) wrote about it.",
+    },
+  ],
+
+  // The tiles. Each has a big line (title or numbers), a quote if you like, and a small one (text).
+  // href makes the whole tile a link; poem shows a poem's first lines and opens it;
+  // tags is a list of words, each in a rounded outline; image, alt and caption make a photo.
+  aboutMe: [
+    { poem: "lachrymose", text: "Lachrymose, a poem on human emotion" },
+    { image: "assets/photo_tetons.webp", alt: "Ryan from behind, sitting on a rock and facing the Teton mountains", caption: "I love exploring the great outdoors!" },
+    { numbers: [["750 m", "swim", 0.75], ["20 km", "bike", 20], ["5 km", "run", 5]],   // the last value sets the line's length
+      text: "My first sprint triathlon: [Supertri Toronto](https://supertri.com/toronto-triathlon/sprint/), July 2027. I built [a dashboard](#baseline) to keep my training on track." },
+    { title: "Faith or revolt?", quote: "Ignoring these questions is to drift through life without truly living.", text: "From my 3,700-word essay on Kierkegaard, Camus and meaninglessness", href: "assets/existentialism_essay.pdf" },
+    { title: "Interests", tags: ["Triathlon", "Mixed Martial Arts", "Baking", "Reading", "Poetry", "Guitar", "Philosophy"] },
+  ],
+
+  // Each opens in a popout at #slug. Line breaks are kept; *stars* make italics.
+  poems: [
+    { slug: "lachrymose", title: "Lachrymose", poem: `Why do we cry?
+Our body is a
+Machine
+With its tell-tale signs.
+Sweat weeps of exertion,
+and blood wells up from a wound.
+Predictable,
+For each has its function.
+But tears?
+Something is
+Wrong.
+Why do we cry?
+Do we cry to wash our eyes
+In hopes of seeing something new?
+To dilute the pain?
+Your tears are but a feeble cry
+A vain attempt to challenge fate.
+But these tears are of sweat from a toil impalpable.
+These tears, are of blood from a wound unseen.
+Something so futile yet so…
+Human.
+So why do we cry?
+Sweat, blood, and tears
+Are a reminder,
+Perhaps,
+That we still hurt.
+That we still *live*.` },
   ],
 };

@@ -14,13 +14,13 @@ browser to see it; merging to `main` publishes it.
    photos), and list them under `media`. The first one becomes the thumbnail.
    The rest fold away behind "Show 2 more".
 
-That's all. The home page row, the popout, its link and the filters follow by
+That's all. The home page row, the popout and its link follow by
 themselves.
 
 - **Its link** is `https://wangjmryan.github.io/#<slug>`, so you can send
   someone straight to one project. Don't change a slug after sharing it.
-- **Skills** make the filters. Reuse the same words so projects group
-  together. A new word adds a new filter with its own count.
+- **Experience and About me** come after the projects in `data.js`. About me is made of
+  tiles and photos.
 - **A video** goes in `media` as `video: "assets/clip.mp4"`, with `image` as the
   still frame shown before someone presses play. Keep clips to a few MB.
 - **A 3D model** goes in `media` as `model: "assets/part.stl"` (binary STL),

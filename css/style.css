@@ -5,7 +5,7 @@
      1. Font and colours (light + dark)
      2. Base
      3. Buttons and icons
-     4. Home: header, filters, project list
+     4. Home: header, tabs, the list
      5. Popout
      6. Reduced motion
    ========================================================================== */
@@ -28,10 +28,11 @@
   --muted:  #59605D;   /* secondary text */
   --rule:   #C9CECB;   /* thin lines */
   --accent: #B8310E;   /* hover and focus only */
+  --accent-on-ink: #FF8A63;   /* the same, on the poem's inverted tile */
 }
 :root[data-mode="dark"] {
   color-scheme: dark;
-  --bg: #151716; --raised: #212423; --ink: #ECEEEC; --muted: #A1A8A5; --rule: #373C3A; --accent: #FF8A63;
+  --bg: #151716; --raised: #212423; --ink: #ECEEEC; --muted: #A1A8A5; --rule: #373C3A; --accent: #FF8A63; --accent-on-ink: #B8310E;
 }
 
 
@@ -71,6 +72,7 @@ a:hover, button:hover, summary:hover { color: var(--accent); }
 .actions, .pop-buttons { display: flex; align-items: center; gap: 0.25rem; }
 .button {
   display: inline-flex;
+  flex: none;
   align-items: center;
   height: 2.75rem;
   margin-right: 0.5rem;
@@ -115,12 +117,11 @@ a:hover, button:hover, summary:hover { color: var(--accent); }
   .top h1 { margin: -0.13em 0 0 -0.05em; font-size: min(10vw - 1rem, 5.7rem); }
 }
 
-.filters { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: clamp(1.75rem, 4vw, 3rem) 0 0.75rem; }
-.filters button { padding: 0.6rem 0; color: var(--muted); }
-.filters button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1.5px; }
-.filters button:hover { color: var(--accent); }
-.filters span { font-size: 0.8em; }
-@media (max-width: 34rem) { .filters { gap: 0 0.9rem; font-size: 0.9375rem; } }
+.tabs { display: inline-flex; gap: 0.125rem; margin: clamp(1.75rem, 4vw, 3rem) 0 1.25rem; padding: 0.25rem; border: 1px solid var(--rule); border-radius: 1.5rem; }
+.tabs a { display: flex; align-items: center; height: 2.5rem; padding: 0 clamp(0.7rem, 3.5vw, 1rem); border-radius: 1.25rem; white-space: nowrap; color: var(--muted); text-decoration: none; transition: background 160ms, color 160ms; }
+.tabs a:hover { color: var(--accent); }
+.tabs a[aria-current="true"] { background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); }
+.tabs a:focus-visible { outline-offset: 0; border-radius: 1.25rem; }
 
 .items { border-bottom: 1px solid var(--rule); }
 .items li { border-top: 1px solid var(--rule); }
@@ -135,13 +136,92 @@ a:hover, button:hover, summary:hover { color: var(--accent); }
 .item b { align-self: end; font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.15; letter-spacing: -0.02em; }
 .item span { grid-column: 1; align-self: start; color: var(--muted); line-height: 1.4; }
 .item img { grid-column: 2; grid-row: 1 / 3; width: 5rem; height: 3.75rem; object-fit: cover; border-radius: 2px; }
-.item b, .item span { transition: color 160ms; }
-.item:hover b { color: var(--accent); }
+.item small { display: block; margin: 0.15rem 0; color: var(--muted); font-size: 0.8125rem; font-weight: 400; line-height: 1.4; letter-spacing: 0; }
+.item:not(:has(img)) { grid-template-columns: 1fr; }   /* no picture: text takes the full width */
+.item em { color: var(--ink); font-style: normal; }
+.item b { transition: color 160ms; }
+a.item:hover b { color: var(--accent); }
 @media (min-width: 56rem) {     /* name, line and picture side by side; the line starts level with the intro */
-  .item { grid-template-columns: 1fr calc(50% - 8.5rem) 5rem; gap: 0 1.5rem; min-height: 5rem; }
+  .item, .item:not(:has(img)) { grid-template-columns: 1fr calc(50% - 8.5rem) 5rem; gap: 0 1.5rem; min-height: 5rem; }
   .item b, .item span { align-self: center; grid-row: 1; }
   .item span { grid-column: 2; }
   .item img { grid-column: 3; grid-row: 1; }
+}
+
+/* Experience: the logo comes first */
+.item.job { grid-template-columns: 3.5rem 1fr; gap: 0 1.25rem; }
+.job img { grid-column: 1; align-self: center; width: 3.5rem; height: 3rem; object-fit: contain; border-radius: 0; }
+.job b, .job span { grid-column: 2; }
+.job b a { text-decoration: none; }
+[data-mode="dark"] .one-colour { filter: brightness(0) invert(1); }
+@media (min-width: 56rem) {
+  .item.job { grid-template-columns: 3.5rem 1fr calc(50% - 2rem); gap: 0 1.5rem; }
+  .job img { grid-column: 1; }
+  .job span { grid-column: 3; }
+}
+
+/* One arrow goes to another page. Two arrows open a popout here. */
+.job b a, a.item b { padding-right: 1.1em; }
+.job b a { display: inline-block; }
+.job b a::after, a.item b::after, a.tile::after {
+  content: "";
+  position: absolute;     /* out of the line, so it never wraps away from the last word */
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: calc((1.15em - 1.125rem) / 2 + 0.05em) 0 0 0.3em;   /* centred on the last line */
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M8 6h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.55;
+}
+a.item b::after, a.tile[href^="#"]::after {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 5H19v4.5M19 5l-5.5 5.5M9.5 19H5v-4.5M5 19l5.5-5.5'/%3E%3C/svg%3E");
+  opacity: 0.45;
+}
+a.tile { position: relative; }
+a.tile::after { right: 1.2rem; bottom: 1.3rem; margin: 0; }
+a.tile small { padding-right: 1.75rem; }
+
+.tiles { display: grid; gap: 1rem; }
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 1.25rem 1.4rem;
+  border-radius: 6px;
+  background: var(--raised);
+  text-decoration: none;
+}
+.tile b, .tile dt { font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; }
+.tile q { display: block; font-style: italic; margin-top: 0.6rem; color: var(--muted); line-height: 1.45; text-wrap: balance; }
+.tile b { transition: color 160ms; }
+a.tile:hover b { color: var(--accent); }
+.tile small, .tile dd { color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
+.tile dl { display: flex; gap: clamp(0.9rem, 2vw, 1.5rem); margin: 0; }   /* longer legs get longer lines, never shorter than their number */
+.tile dl div { flex-basis: 0; min-width: max-content; }
+.tile dl div::after { content: ""; display: block; height: 4px; margin-top: 0.9rem; border-radius: 2px; background: var(--ink); }
+.tile dd { margin: 0; }
+.verse, .verse:hover { background: var(--ink); color: var(--bg); }
+.verse small, .verse::after { transition: 160ms; }
+.verse:hover small { color: var(--accent-on-ink); opacity: 1; }
+.verse:hover::after { background: var(--accent-on-ink); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tags span { padding: 0.2rem 0.7rem; border: 1px solid var(--rule); border-radius: 1rem; font-size: 0.9375rem; line-height: 1.4; transition: color 160ms, border-color 160ms; }
+.tags span:hover { border-color: currentColor; color: var(--accent); }
+.verse span { font-size: 1.1875rem; line-height: 1.6; white-space: pre-line; mask-image: linear-gradient(#000 50%, transparent); }
+.verse small { margin-top: auto; color: inherit; opacity: 0.75; }
+.tiles figure { display: flex; flex-direction: column; height: 100%; }
+.tiles .full { position: relative; flex: 1 0 auto; width: 100%; max-height: 34rem; aspect-ratio: 3 / 4; cursor: zoom-in; }
+.tiles .full img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 6px; object-fit: cover; }
+@media (min-width: 56rem) {
+  .tiles { grid-template-columns: 1fr 1.25fr 1fr 1fr; }
+  .tiles li:nth-child(-n + 2) { grid-row: span 2; }   /* the poem and the photo stand tall */
+  .verse span { flex: 1 1 0; overflow: hidden; }      /* as much of the poem as fits beside the photo */
+  .tiles { margin-bottom: 3rem; }
+  .tiles figure { position: relative; }
+  .tiles .full { max-height: none; }
+  .tiles figcaption { position: absolute; top: 100%; }   /* hangs below, so the photo ends level with the tiles */
+  .tiles li:nth-child(3) { grid-column: span 2; }     /* the race runs wide */
 }
 
 .foot { margin-top: 2rem; color: var(--muted); font-size: 0.875rem; }
@@ -177,13 +257,15 @@ dialog::backdrop { background: rgb(10 12 11 / 0.6); }
 .pop h2 { font-size: clamp(1.6rem, 3.2vw, 2.5rem); line-height: 1.08; letter-spacing: -0.03em; }
 .pop-buttons { flex: none; margin: -0.25rem -0.75rem 0 0; }
 .hook { max-width: 40rem; color: var(--muted); }
+dialog:has(.poem) { width: min(34rem, 100vw - 4rem); }
+.poem { margin-top: 1.5rem; white-space: pre-line; line-height: 1.7; }
 .body { display: grid; gap: 1.75rem 3rem; margin-top: 1.25rem; }
 @media (min-width: 56rem) {
   .body { grid-template-columns: 1.1fr 1fr; }
   .body.no-media { grid-template-columns: minmax(0, 38rem); }
 }
 @media (max-width: 55.99rem) {      /* phones and tablets: the popout is the whole screen */
-  dialog { width: 100vw; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
+  dialog, dialog:has(.poem) { width: 100vw; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
   .pop { padding: 0 1.25rem 2rem; }
   .pop header { padding: 1rem 0 0.5rem; }
 }
@@ -195,9 +277,14 @@ dialog::backdrop { background: rgb(10 12 11 / 0.6); }
 #zoom img { width: 100%; height: 100%; padding: 1.25rem; object-fit: contain; }
 #zoom .icon { position: fixed; top: 0.75rem; right: 0.75rem; background: rgb(10 12 11 / 0.6); }
 figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; }
+.pair { display: flex; gap: 0.75rem; --ratio: 4 / 3; }   /* side by side at one height; a photo of another shape needs its ratio */
+.pair figure { flex: calc(var(--ratio)) 1 0; }
+.pair figure:only-child { flex: 0 1 calc(50% - 0.375rem); }   /* alone, it keeps to half the width */
+.pair img { aspect-ratio: var(--ratio); }
 .media details { margin-top: 0.75rem; }
 .media details figure { margin-top: 0.5rem; }
-.media details figure + figure { margin-top: 1.25rem; }
+.media details div:not(.pair) > figure + figure { margin-top: 1.25rem; }
+@media (max-width: 34rem) { details .pair { flex-direction: column; } }
 summary { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; color: var(--muted); font-size: 0.9375rem; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; width: 0.42rem; height: 0.42rem; border: solid currentColor; border-width: 0 1.4px 1.4px 0; transform: translateY(-0.12rem) rotate(45deg); }

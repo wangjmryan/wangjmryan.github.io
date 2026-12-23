@@ -8,8 +8,8 @@ else stays quiet. Chosen by Ryan in December 2026.
 - **Colour**: ink on a pale grey, one grey (`--muted`) for secondary text, and
   one orange-red (`--accent`) for hover and focus only. Every colour has a
   dark twin.
-- **Lines**: thin rules between rows. No boxes, cards, shadows or badges.
-- **Home**: name, short bio, buttons, filters, then one row per project:
+- **Lines**: thin rules between rows. No shadows or badges. Only About me uses tiles and tags.
+- **Home**: name, short bio, buttons, three tabs (Projects, Experience, About me), then one row per item:
   name, one line, small picture.
 - **Buttons**: the résumé is the only filled button, because it's what recruiters
   want most. Everything else is a 44px icon with a label that shows on hover and
