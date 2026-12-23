@@ -95,7 +95,7 @@
       h("a", { class: "item", href: "#" + p.slug },
         h("b", null, p.title),
         h("span", null, p.hook),
-        p.media && h("img", { src: p.media[0].image, alt: "", width: 80, height: 60, class: p.media[0].fit })))));
+        p.media && h("img", { src: p.media[0].image, alt: "", width: 80, height: 60 })))));
   }
 
 
@@ -163,7 +163,7 @@
   }
 
   function figure(m, p) {
-    const img = () => h("a", { href: m.image, class: "full" }, h("img", { src: m.image, alt: m.alt || "", class: m.fit }));   // tap for full size
+    const img = () => h("a", { href: m.image, class: "full" }, h("img", { src: m.image, alt: m.alt || "" }));   // tap for full size
     return h("figure", null,
       m.model ? modelViewer(m.model, p.title, img)
         : m.video ? h("video", { src: m.video, poster: m.image, "aria-label": m.alt, controls: true, playsinline: true, preload: "none" })   // downloads only when played
@@ -171,7 +171,7 @@
       m.caption && h("figcaption", null, m.caption));
   }
 
-  // A binary STL drawn with plain WebGL in the page's grey, turning slowly;
+  // A binary STL drawn with plain WebGL in light grey with thin outlines, turning slowly;
   // drag to turn it. No WebGL or no file: show the fallback pictures instead.
   function modelViewer(url, title, fallback) {
     const canvas = h("canvas", { class: "model", role: "img", tabindex: "0", "aria-label": "3D model of the " + title + ". Drag, or use the arrow keys, to turn it." });
@@ -197,7 +197,22 @@
         const ax = pos[t + 3] - pos[t], ay = pos[t + 4] - pos[t + 1], az = pos[t + 5] - pos[t + 2];
         const bx = pos[t + 6] - pos[t], by = pos[t + 7] - pos[t + 1], bz = pos[t + 8] - pos[t + 2];
         const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
-        for (let k = 0; k < 9; k += 3) { nor[t + k] = nx; nor[t + k + 1] = ny; nor[t + k + 2] = nz; }
+        const len = Math.hypot(nx, ny, nz) || 1;
+        for (let k = 0; k < 9; k += 3) { nor[t + k] = nx / len; nor[t + k + 1] = ny / len; nor[t + k + 2] = nz / len; }
+      }
+
+      // Outline every edge where two faces meet at more than 30°.
+      const lines = [], open = new Map();
+      const key = (i) => pos[i].toFixed(4) + "," + pos[i + 1].toFixed(4) + "," + pos[i + 2].toFixed(4);
+      for (let t = 0; t < n * 9; t += 9) {
+        for (let k = 0; k < 9; k += 3) {
+          const a = t + k, b = t + (k + 3) % 9, ka = key(a), kb = key(b);
+          const id = ka < kb ? ka + "|" + kb : kb + "|" + ka, other = open.get(id);
+          if (other === undefined) { open.set(id, t); continue; }
+          open.delete(id);
+          if (nor[t] * nor[other] + nor[t + 1] * nor[other + 1] + nor[t + 2] * nor[other + 2] < 0.866)
+            lines.push(pos[a], pos[a + 1], pos[a + 2], pos[b], pos[b + 1], pos[b + 2]);
+        }
       }
 
       const shader = (type, src) => { const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); return sh; };
@@ -206,19 +221,18 @@
         "attribute vec3 p,n;uniform mat4 mv,pr;varying vec3 vn;" +
         "void main(){vn=mat3(mv)*n;gl_Position=pr*mv*vec4(p,1.);}"));
       gl.attachShader(prog, shader(gl.FRAGMENT_SHADER,
-        "precision mediump float;uniform vec3 col;varying vec3 vn;" +
-        "void main(){float d=abs(dot(normalize(vn),normalize(vec3(.4,.7,.6))));gl_FragColor=vec4(col*(.4+.6*d),1.);}"));
+        "precision mediump float;uniform float line;varying vec3 vn;" +
+        "void main(){float d=max(dot(normalize(vn),normalize(vec3(-.45,.75,.5))),0.);" +
+        "gl_FragColor=vec4(line>.5?vec3(.25,.27,.26):vec3(.87,.89,.875)*(.66+.36*d),1.);}"));
       gl.linkProgram(prog);
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return giveUp();
       gl.useProgram(prog);
-      [["p", pos], ["n", nor]].forEach(([name, data]) => {
-        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-        const loc = gl.getAttribLocation(prog, name);
-        gl.enableVertexAttribArray(loc);
-        gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
-      });
+      const buffer = (data) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b; };
+      const posB = buffer(pos), norB = buffer(nor), lineB = buffer(new Float32Array(lines));
+      const use = (name, b) => { const loc = gl.getAttribLocation(prog, name); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0); };
       gl.enable(gl.DEPTH_TEST);
+      gl.enable(gl.POLYGON_OFFSET_FILL);   // push faces back a hair so the outlines sit on top
+      gl.polygonOffset(1, 1);
       const u = (name) => gl.getUniformLocation(prog, name);
 
       let yaw = 0.6, last = 0, dragX = null;
@@ -250,9 +264,12 @@
           0, 0, -3.2, 1]);
         const f = 1 / Math.tan(0.3), a = w / ht;
         gl.uniformMatrix4fv(u("pr"), false, [f / a, 0, 0, 0, 0, f, 0, 0, 0, 0, -1.06, -1, 0, 0, -0.62, 0]);
-        const grey = getComputedStyle(canvas).color.match(/[\d.]+/g);   // .model's colour, light or dark
-        gl.uniform3f(u("col"), ...grey.slice(0, 3).map((v) => v / 255));
+        use("p", posB); use("n", norB);
+        gl.uniform1f(u("line"), 0);
         gl.drawArrays(gl.TRIANGLES, 0, n * 3);
+        use("p", lineB); gl.disableVertexAttribArray(gl.getAttribLocation(prog, "n"));
+        gl.uniform1f(u("line"), 1);
+        gl.drawArrays(gl.LINES, 0, lines.length / 3);
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
