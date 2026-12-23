@@ -91,11 +91,217 @@
     const href = poem ? "#" + t.poem : t.href;
     return h(href ? "a" : "div", { class: "tile" + (poem ? " verse" : ""), href },
       poem && h("span", null, poem.split("\n").slice(0, 12).join("\n")),
-      t.numbers && h("dl", null, t.numbers.map(([n, what, size]) =>
-        h("div", { style: "flex-grow: " + size }, h("dt", null, n), h("dd", null, what)))),
+      t.numbers && sisyphus(h("dl", null, t.numbers.map(([n, what, size]) =>
+        h("div", { style: "flex-grow: " + size }, h("dt", null, n), h("dd", null, what))))),
       t.title && h("div", null, h("b", null, t.title), t.quote && h("q", null, t.quote)),
       t.tags && h("p", { class: "tags" }, t.tags.map((tag) => h("span", null, tag))),
       t.text && h("small", null, t.text));
+  }
+
+  // Easter egg: hover over the bars and Sisyphus struggles uphill with a boulder that paints them.
+  // Each click makes him brace and push hard, and without them his feet keep slipping. Each finished leg earns a trophy, and at the end it all rolls back down.
+  function sisyphus(dl) {
+    const track = h("div", { class: "track", "aria-hidden": "true" });
+    track.innerHTML = '<svg viewBox="-151 -112 206 112">' + "<path/>".repeat(7) + "</svg>";
+    const svg = track.firstChild, [rock, back, ...limbs] = svg.children, head = limbs.pop();
+    const LUMPS = [51, 45, 50, 53, 44, 49, 52, 46, 53, 48, 44];     // the boulder's radius, all the way round
+
+    let mood = "", hovering = false, tapped = false;
+    const HOME = 34, OFFSTAGE = -44;              // where it rolls back to, and out of sight past the edge of the tile
+    let x = 0, speed = 0, wait = 0, last = 0, began = 0;     // x is where the boulder touches the bar, in px
+    let asks = 0, shove = Infinity, tired = 0;    // clicks waiting, and how long he's been on the current one
+    let slip = Infinity, footing = 0, idle = 0;   // how long he's been slipping, how long until he does, and since the last click
+    const pose = [40, 26, 0, 0], sway = [0, 0, 0, 0];     // lean, reach, how far his head is thrown back, crouch, and how fast each is changing
+    const feet = [{}, {}];      // x, the spot it is heading for, its lift, and t, how far through a step it is (1 is on the ground)
+
+    // Each line is redrawn slightly differently a few times a second, as if by hand.
+    let redraw = 0, seed = 0;
+    const shaky = ([px, py]) => `${(px + 0.6 * Math.sin(++seed * 12.9 + redraw * 7.3)).toFixed(1)} ${(-py + 0.6 * Math.sin(seed * 4.1 + redraw * 5.7)).toFixed(1)}`;
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    function loop(points) {
+      const ends = points.map((p, i) => shaky(mid(p, points[(i + 1) % points.length])));
+      return "M" + ends.at(-1) + points.map((p, i) => "Q" + shaky(p) + " " + ends[i]).join("") + "Z";
+    }
+    // An arm or leg from a to b, bent at a soft joint. Each half is `half` long.
+    function limb(a, b, half, bend) {
+      const [dx, dy] = [b[0] - a[0], b[1] - a[1]], length = Math.hypot(dx, dy), [mx, my] = mid(a, b);
+      const out = bend * Math.sqrt(Math.max(0, half * half - length * length / 4)) / length;
+      const joint = [mx - dy * out, my + dx * out];
+      return `M${shaky(a)}L${shaky(mid(a, joint))}Q${shaky(joint)} ${shaky(mid(joint, b))}L${shaky(b)}`;
+    }
+
+    function draw(now) {
+      const [lean, reach, recoil, crouch] = pose;
+      const scale = svg.clientHeight / 112, walked = x / scale;
+      redraw = Math.floor(now / 170);
+      seed = 0;
+
+      const turn = walked / 48;
+      const outline = LUMPS.map((r, i) => {
+        const angle = i / LUMPS.length * 2 * Math.PI - turn;
+        return [r * Math.cos(angle), r * Math.sin(angle)];
+      });
+      const centre = 4 - Math.min(...outline.map((p) => p[1])) - 1.5;       // it bobs as it rolls over its lumps
+      rock.setAttribute("d", loop(outline.map(([px, py]) => [px, py + centre])));
+
+      // His hands stay on the surface, so its lumps push him around too.
+      const hands = [3.03, 3.33].map((angle) => {
+        const place = (((angle + turn) / (2 * Math.PI) % 1) + 1) % 1 * LUMPS.length, i = Math.floor(place), part = place - i;
+        const radius = LUMPS[i] * (1 - part) + LUMPS[(i + 1) % LUMPS.length] * part + 3;
+        return [radius * Math.cos(angle), radius * Math.sin(angle) + centre];
+      });
+      const shoulder = [hands[1][0] - reach, 51 - lean / 14 - crouch], angle = lean * Math.PI / 180;
+      const hip = [shoulder[0] - 27 * Math.sin(angle), shoulder[1] - 27 * Math.cos(angle)];
+      back.setAttribute("d", limb(hip, shoulder, 13.6, 1));
+      const nod = angle * 0.6 - recoil * 0.5, face = [shoulder[0] + 18.5 * Math.sin(nod), shoulder[1] + 18.5 * Math.cos(nod)];
+      head.setAttribute("d", loop([0, 1, 2, 3, 4, 5].map((i) => [face[0] + 11.5 * Math.cos(i * 1.047), face[1] + 11.5 * Math.sin(i * 1.047)])));
+      limbs.forEach((path, i) => {
+        if (i < 2) return path.setAttribute("d", limb(shoulder, hands[i], 16.5, -1));
+        const foot = feet[i - 2], leg = [foot.x - walked - hip[0], 4 + foot.lift - hip[1]], short = Math.min(1, 39.5 / Math.hypot(...leg));     // at full stretch his heel comes up
+        path.setAttribute("d", limb(hip, [hip[0] + leg[0] * short, hip[1] + leg[1] * short], 20, Math.max(0.35, Math.min(1, 0.75 + leg[0] / 45))));     // the leg behind him bends less, or his shin would lie flat
+      });
+
+      svg.style.transform = `translateX(${x - 151 * scale}px)`;
+      for (const bar of dl.children) {
+        const painted = (x * Math.min(1, (now - began) / 400) - bar.offsetLeft) / (bar.offsetWidth - 2);
+        bar.style.setProperty("--painted", Math.min(1, Math.max(0, painted)));
+        if (painted >= 1) bar.classList.add("won");
+        else if (mood === "fall") bar.classList.remove("won");       // a small slip doesn't cost him a trophy
+      }
+    }
+
+    // A foot stays where it is on the bar until his body has moved well past it, then swings ahead.
+    function walk(dt, unit, planted, reach) {
+      const hip = x / unit - 100, rear = feet[0].x < feet[1].x ? feet[0] : feet[1];
+      const ease = (rate) => 1 - Math.exp(-rate * dt), sliding = speed < -5;
+      if (!planted && !sliding && feet.every((foot) => foot.t === 1) && rear.x < hip - reach) {
+        Object.assign(rear, { t: 0, from: rear.x, spot: hip + 13 });
+      }
+      for (const foot of feet) {
+        if (sliding) {            // pushed back, his legs braced behind him
+          foot.t = 1;
+          foot.x += speed * dt / unit;
+          foot.spot = hip + (foot === rear ? -23 : 5);
+        } else if (planted && foot.t < 1) {     // a foot in the air comes straight down, on whichever side is nearer
+          foot.spot = hip + (foot.t < 0.5 ? -22 : 13);
+          foot.t = 1;
+        }
+        if (foot.t < 1) {
+          foot.t = Math.min(1, foot.t + speed * dt / unit / 40);
+          foot.spot += (hip + 13 - foot.spot) * ease(20);
+          foot.x = foot.from + (foot.spot - foot.from) * foot.t * foot.t * (3 - 2 * foot.t);
+        } else {
+          foot.x += (foot.spot - foot.x) * ease(sliding ? 9 : 18);
+        }
+        foot.lift += (10 * Math.sin(foot.t * Math.PI) - foot.lift) * ease(30);
+      }
+    }
+
+    function frame(now) {
+      const dt = Math.min(now - last, 32) / 1000, end = dl.clientWidth, rest = hovering ? HOME : OFFSTAGE;
+      last = now;
+      wait -= dt;
+      idle += dt;
+      tired *= Math.exp(-dt / 3);
+      const heave = -Math.cos(Math.min(feet[0].t, feet[1].t) * 2 * Math.PI);     // he pushes hardest in the middle of a step
+      const drift = Math.sin(now / 710) + Math.sin(now / 1130);     // nobody pushes perfectly evenly
+      let target, planted = true, stiff = 130;
+
+      if (mood === "push") {
+        if (asks && shove > 1) { asks--; shove = 0; tired = Math.min(1, tired + 0.25); }
+        if (shove > 0.45 || speed > -10) shove += dt;
+        slip += dt;
+        // The boulder is heavy: it takes on his speed gradually, and coasts when he stops.
+        let push = 0, grip = 3.5;
+        if (shove < 0.45) {             // brace: a deep lunge with his back straight, winding up
+          grip = 9;
+          stiff = 260;
+          target = [58, 23, 0.4, 8];
+        } else if (shove < 1) {         // and drive, heel to hands in one line
+          push = 62 - 14 * tired;
+          grip = 6;
+          stiff = 200;
+          planted = false;
+          target = [67 + Math.sin(now / 40), 32, 0.2, shove < 0.75 ? 4 : 1];
+        } else if (slip < 0.4) {        // his feet go from under him
+          push = -190 - 90 * x / end;
+          grip = 1;
+          target = [60, 21, 0, 8];
+        } else if (wait > 0 || speed < -3) {
+          grip = 6;
+          target = [44 + 2.5 * Math.sin(now / 230), 24, 0.6, 2];
+        } else {
+          footing -= dt;
+          if (footing < 0) {
+            slip = 0;
+            wait = 1.5;
+            footing = 2 + 1.3 * Math.random();
+            if (tapped && idle > 8) { mood = "fall"; hovering = false; }     // a finger never hovers away
+          }
+          push = 16 * (1.15 - 0.3 * x / end) * (1 + 0.4 * heave + 0.08 * drift - 0.3 * tired);
+          planted = false;
+          target = [52 + 5 * heave + 2 * drift, 27 + 2 * heave, 0, 0];
+        }
+        speed += (push - speed) * grip * dt;
+        if (x > end - 1) { mood = "top"; wait = 1.1; asks = 0; shove = Infinity; }
+      } else if (mood === "top") {
+        speed += (60 * (end + Math.sin(now / 90) - x) - 11 * speed) * dt;     // teetering
+        target = [66 + Math.sin(now / 60), 29, 0, 0];
+        if (wait <= 0) { mood = "fall"; hovering &&= !tapped; }
+      } else {
+        speed = Math.max(speed - 270 * dt, -Math.sqrt(2 * 300 * Math.max(0, x - rest)) - 40, -320);
+        target = [50 + 2 * Math.sin(now / 50), 22, 0.8, 5];
+        if (x <= rest) { mood = hovering ? "push" : ""; wait = 0.8; }     // catches his breath
+      }
+      x += speed * dt;
+      // His body is springy, so each movement builds up and settles.
+      pose.forEach((now, i) => {
+        sway[i] += (stiff * (target[i] - now) - 1.5 * Math.sqrt(stiff) * sway[i]) * dt;
+        pose[i] += sway[i] * dt;
+      });
+      walk(dt, svg.clientHeight / 112, planted, shove < 0.75 ? 34 : 26);
+
+      draw(now);
+      race.classList.toggle("on", mood !== "");
+      if (mood && track.isConnected) requestAnimationFrame(frame);
+    }
+
+    function enter() {
+      hovering = true;
+      if (mood) return;
+      mood = "push";
+      x = HOME;
+      speed = 0;
+      tired = wait = asks = 0;
+      shove = slip = Infinity;
+      footing = 3;
+      feet.forEach((foot, i) => { foot.x = foot.spot = x / svg.clientHeight * 112 - 122 + 26 * i; foot.t = 1; foot.lift = 0; });
+      last = began = performance.now();
+      requestAnimationFrame(frame);
+    }
+    function leave() {
+      hovering = false;
+      if (mood === "push") mood = "fall";
+    }
+
+    // The bars tilt inside the race, which stays still, so the tilt can't slip out from under the mouse.
+    const race = h("div", { class: "race" }, h("div", { class: "hill" }, dl, track));
+    race.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch" && !reduceMotion.matches) enter(); });
+    race.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") leave(); });
+    race.addEventListener("click", (e) => {
+      if (reduceMotion.matches) return;
+      tapped = e.pointerType === "touch";
+      idle = 0;
+      if (!mood) return enter();
+      hovering = true;
+      if (mood === "top") return;
+      mood = "push";             // even on the way down, where he catches it
+      wait = 0;
+      slip = Infinity;
+      footing = Math.max(footing, 2);
+      asks = Math.min(2, asks + 1);
+    });
+    return race;
   }
 
   let tab = null;
