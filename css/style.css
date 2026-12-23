@@ -105,13 +105,13 @@ a:hover, button:hover, summary:hover { color: var(--accent); }
 /* 4. Home ----------------------------------------------------------------- */
 
 .top { display: grid; gap: 1.25rem 4rem; }
-.top h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 0.95; letter-spacing: -0.04em; }
+.top h1 { font-size: min(20vw - 0.8rem, 6.9rem); line-height: 0.95; letter-spacing: -0.04em; }
 .top p { max-width: 33rem; font-size: 1.125rem; }
 .top p + p { margin-top: 0.75rem; }
 .actions { margin: 1rem 0 0; }
 @media (min-width: 56rem) {
-  .top { grid-template-columns: 1fr 1fr; align-items: start; }
-  .top h1 { margin-top: -0.14em; }   /* the tops of the letters line up with the bio */
+  .top { grid-template-columns: 1fr 1fr; align-items: center; }
+  .top h1 { font-size: min(10.5vw - 1rem, 6.9rem); }   /* fills its half */
 }
 
 .filters { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: clamp(1.75rem, 4vw, 3rem) 0 0.75rem; }
