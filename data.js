@@ -166,14 +166,14 @@ const SITE = {
       text: "Guarded two public pools and taught 60+ young people to swim.",
     },
     {
-      title: "[Central York Leadership Group](https://www.newmarkettoday.ca/local-news/youth-group-hosting-career-carnival-saturday-in-newmarket-8617735)", dates: "Nov 2023 – Jun 2026", role: "Co-president.",
+      title: "Central York Leadership Group", dates: "Nov 2023 – Jun 2026", role: "Co-president.",
       logo: "assets/logos/cylg.webp",
       text: "Led about 20 students through 15+ community events that reached 900+ people.",
     },
     {
-      title: "[Coins & Connections](https://sites.google.com/view/coins-and-connections)", dates: "Nov 2023 – 2026", role: "Co-founder.",
+      title: "Coins & Connections", dates: "Nov 2023 – 2026", role: "Co-founder.",
       logo: "assets/logos/coins-and-connections.webp",
-      text: "Ran free money workshops for 100+ young people, with $2,000+ in grants. [The Auroran](https://www.newspapers-online.com/auroran/williams-students-working-to-spread-financial-literacy-through-coins-connections/) wrote about it.",
+      text: "Ran free money workshops for 100+ young people, with $2,000+ in grants. The Auroran wrote about it.",
     },
   ],
 
