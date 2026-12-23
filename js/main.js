@@ -279,7 +279,8 @@
 
 
   /* 4. Theme --------------------------------------------------------------
-     Light unless the visitor switches; their choice is saved. */
+     Light unless the visitor switches; their choice is saved (as "mode", so choices
+     saved by the old site, under "theme", no longer count). */
 
   const root = document.documentElement;
 
@@ -287,8 +288,8 @@
     $('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
   }
   function switchTheme() {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) { /* private mode: fine */ }
+    root.dataset.mode = root.dataset.mode === "dark" ? "light" : "dark";
+    try { localStorage.setItem("mode", root.dataset.mode); } catch (e) { /* private mode: fine */ }
     syncTheme();
   }
 

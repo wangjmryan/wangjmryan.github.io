@@ -29,7 +29,7 @@
   --rule:   #C9CECB;   /* thin lines */
   --accent: #B8310E;   /* hover and focus only */
 }
-:root[data-theme="dark"] {
+:root[data-mode="dark"] {
   color-scheme: dark;
   --bg: #151716; --raised: #212423; --ink: #ECEEEC; --muted: #A1A8A5; --rule: #373C3A; --accent: #FF8A63;
 }
@@ -98,8 +98,8 @@ a:hover, button:hover, summary:hover { color: var(--accent); }
 
 /* The theme icon shows what you'd switch to: a moon in light mode, a sun in dark. */
 .sun { display: none; }
-:root[data-theme="dark"] .sun { display: inline; }
-:root[data-theme="dark"] .moon { display: none; }
+:root[data-mode="dark"] .sun { display: inline; }
+:root[data-mode="dark"] .moon { display: none; }
 
 
 /* 4. Home ----------------------------------------------------------------- */
