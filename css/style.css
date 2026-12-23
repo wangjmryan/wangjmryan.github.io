@@ -817,7 +817,9 @@ mark.ph {
 }
 
 /* Pictures under a design team's notes. */
-.item > .gallery { margin: -0.25rem 0 1.25rem; max-width: 40rem; }
+.item > .gallery { margin: 0.25rem 0 1.25rem; max-width: 40rem; }
+.item > .gallery.is-natural img { width: 100%; max-height: none; }   /* line up with the text above */
+.item > .gallery figcaption { font-size: 0.9375rem; line-height: 1.6; }
 
 /* Build and team pictures keep their own shape: screenshots aren't 4:3.
    Capped in height so a tall one doesn't fill the screen. */
