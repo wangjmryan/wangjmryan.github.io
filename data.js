@@ -96,6 +96,10 @@ const SITE = {
       skills: ["Robotics"],
       text: "We're exploring ways to use robotics in agriculture, with a modular robot that combines an all-terrain base, robotic arm and sensors.",
       points: ["Visited a local strawberry farm to speak with a farmer and better understand the challenges our robot could address."],
+      media: [
+        { image: "assets/farm_robot_husky.webp", alt: "A yellow and black Clearpath Husky, a four-wheeled robot, on a harvested field at dusk with a laptop open on top", caption: "Clearpath Husky in the field" },
+        { video: "assets/farm_robot_walkaround.mp4", image: "assets/farm_robot_walkaround.webp", alt: "Walking around the parked Clearpath Husky beside rows of plants covered in straw", caption: "Walkaround" },
+      ],
     },
     {
       slug: "stirling", title: "Stirling engine CAD",

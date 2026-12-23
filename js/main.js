@@ -159,7 +159,7 @@
     if (!p.media) return null;
     const [first, ...rest] = p.media;
     return h("div", { class: "media" }, figure(first, p), rest.length > 0 && h("details", null,
-      h("summary", null, rest.length + " more photo" + (rest.length > 1 ? "s" : "")), rest.map((m) => figure(m, p))));
+      h("summary", null, "Show " + rest.length + " more"), rest.map((m) => figure(m, p))));
   }
 
   function figure(m, p) {

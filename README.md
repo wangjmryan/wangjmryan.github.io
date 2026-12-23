@@ -12,7 +12,7 @@ browser to see it; merging to `main` publishes it.
    what you don't need.
 3. Put its photos in `assets/`, about 1600px wide at most (phones take huge
    photos), and list them under `media`. The first one becomes the thumbnail.
-   The rest fold away behind "2 more photos".
+   The rest fold away behind "Show 2 more".
 
 That's all. The home page row, the popout, its link and the filters follow by
 themselves.
