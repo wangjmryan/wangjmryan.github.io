@@ -12,6 +12,7 @@ for (const p of [...SITE.projects, ...SITE.poems]) {
   if (p.poem) continue;
   assert(p.title && p.hook && p.skills?.length, `"${p.slug}" needs a title, a hook and at least one skill`);
   assert(!p.media || p.media.length, `"${p.slug}": delete the empty media list`);
+  assert(!p.thumb || fs.existsSync(p.thumb), `"${p.slug}": can't find ${p.thumb}`);
   for (const m of p.media || []) {
     assert(m.image && m.alt, `"${p.slug}": every media item needs image and alt`);
     for (const f of [m.image, m.video, m.model]) assert(!f || fs.existsSync(f), `"${p.slug}": can't find ${f}`);

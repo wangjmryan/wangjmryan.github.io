@@ -11,8 +11,10 @@ browser to see it; merging to `main` publishes it.
 2. Fill it in. Only `title`, `slug`, `hook` and `skills` are required. Delete
    what you don't need.
 3. Put its photos in `assets/`, about 1600px wide at most (phones take huge
-   photos), and list them under `media`. The first one becomes the thumbnail.
-   The rest fold away behind "Show 2 more".
+   photos), and list them under `media`. The first one shows; the rest fold away
+   behind "2 more pictures". Photos are cropped to 4:3 unless you give their `ratio`.
+4. For a sharp little picture on the home page, add a 240x180 crop as `thumb`.
+   Without one, the first photo is used.
 
 That's all. The home page row, the popout and its link follow by
 themselves.
@@ -35,10 +37,10 @@ or quote in `data.js`. Press F12 → Console: it shows the line number.
 
 | File | What it's for |
 |---|---|
-| `data.js` | **All content**: intro, links, projects |
+| `data.js` | **Everything under the tabs**: projects, experience, About me |
 | `css/style.css` | All styling. Colours are at the top, light and dark |
 | `js/main.js` | Turns `data.js` into the page |
-| `index.html` | Page skeleton, plus the title and link-preview text |
+| `index.html` | Your name, bio and links, plus the title and link-preview text |
 | `404.html` | "Page not found", self-contained |
 | `assets/` | Résumé, photos, videos, icon, link-preview image |
 | `fonts/` | Familjen Grotesk, self-hosted (SIL Open Font License) |
@@ -46,8 +48,8 @@ or quote in `data.js`. Press F12 → Console: it shows the line number.
 
 Link previews (what shows when you paste the URL into LinkedIn or Discord) are
 read by bots that **don't run JavaScript**, so the `<title>`, `description` and
-`og:*` tags in `index.html` are written by hand. If you change your headline,
-update them, the intro in `index.html`, and `tools/og-image.html` too.
+`og:*` tags in `index.html` are written by hand. If you change your bio, update
+them and `tools/og-image.html` too.
 
 ## Publishing on GitHub Pages
 

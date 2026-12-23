@@ -1,9 +1,9 @@
 /* ==========================================================================
-   main.js — builds the page from SITE (defined in data.js).
+   main.js — builds the page under the name and bio from SITE (in data.js).
    --------------------------------------------------------------------------
    You shouldn't need to edit this to change content. In order:
      1. Helpers   — making HTML elements, inline links, icons
-     2. Home      — header buttons, tabs, the list under them
+     2. Home      — the tabs and the list under them
      3. Popout    — one project or poem, opened over the page at #slug
      4. Theme     — light / dark
    ========================================================================== */
@@ -32,8 +32,9 @@
     return el;
   }
 
-  // [the words](https://url) → a link, *words* → italics
+  // [the words](https://url) → a link, *words* → italics, and straight quotes → curly ones
   function text(str) {
+    str = str.replace(/(^|[\s(])"/g, "$1“").replace(/"/g, "”").replace(/'/g, "’");
     const frag = document.createDocumentFragment();
     let last = 0;
     for (const m of str.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)|\*([^*]+)\*/g)) {
@@ -44,20 +45,16 @@
     return frag;
   }
 
-  // Icons are drawn in the text colour. GitHub and LinkedIn marks: Simple Icons (CC0).
+  // Icons are drawn in the text colour.
   const ICONS = {
-    github: '<path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>',
-    linkedin: '<path fill="currentColor" stroke="none" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>',
-    email: '<rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m2.5 6.5 9.5 7 9.5-7"/>',
-    theme: '<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g>' +
-      '<path class="moon" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>',
     prev: '<path d="M15 5l-7 7 7 7"/>',
     next: '<path d="m9 5 7 7-7 7"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    play: '<path fill="currentColor" d="M8.5 5.5v13l10-6.5z"/>',
   };
   // The label is read aloud by screen readers and shown on hover.
   function iconButton(icon, label, attrs) {
-    const el = h(attrs.href ? "a" : "button", { class: "icon", "aria-label": label, title: label, ...attrs });
+    const el = h("button", { class: "icon", "aria-label": label, title: label, ...attrs });
     el.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">' + ICONS[icon] + "</svg>";
     return el;
   }
@@ -65,25 +62,15 @@
 
   /* 2. Home --------------------------------------------------------------- */
 
-  function actions() {
-    const L = SITE.links;
-    return h("nav", { class: "actions", "aria-label": "Résumé and contact" },
-      h("a", { class: "button", href: L.resume }, "Résumé", h("span", { class: "sr-only" }, " (PDF)")),
-      iconButton("email", "Email " + L.email, { href: "mailto:" + L.email }),
-      iconButton("linkedin", "LinkedIn", { href: L.linkedin }),
-      iconButton("github", "GitHub", { href: L.github }),
-      iconButton("theme", "Switch between light and dark", { onclick: switchTheme }));
-  }
-
   // Each tab has its own address too: #experience, #about. No address means projects.
   const TABS = {
-    projects: ["Projects", () => SITE.projects.map((p) => h("a", { class: "item", href: "#" + p.slug },
+    projects: () => SITE.projects.map((p) => h("a", { class: "item", href: "#" + p.slug },
       h("b", null, p.title), h("span", null, p.hook),
-      p.media && h("img", { src: p.media[0].image, alt: "", width: 80, height: 60 })))],
-    experience: ["Experience", () => SITE.experience.map((e) => h("div", { class: "item job" },
+      p.media && h("img", { src: p.thumb || p.media[0].image, alt: "", width: 80, height: 60 }))),
+    experience: () => SITE.experience.map((e) => h("div", { class: "item job" },
       e.logo && h("img", { class: e.oneColour && "one-colour", src: e.logo, alt: "" }),
-      h("b", null, e.title, h("small", null, e.dates)), h("span", null, h("em", null, e.role), " ", e.text)))],
-    about: ["About me", () => SITE.aboutMe.map((t) => t.image ? figure(t) : tile(t))],
+      h("b", null, e.title, h("small", null, e.dates)), h("span", null, h("em", null, e.role), " ", e.text))),
+    about: () => SITE.aboutMe.map((t) => t.image ? figure(t) : tile(t)),
   };
 
   function tile(t) {
@@ -309,10 +296,13 @@
   function showTab(name) {
     if (name === tab) return;
     tab = name;
-    for (const a of $("[data-tabs]").children) a.setAttribute("aria-current", String(a.hash === "#" + name));
-    $("[data-heading]").textContent = TABS[name][0];
+    for (const a of document.querySelectorAll(".tabs a")) {
+      a.setAttribute("aria-current", String(a.hash === "#" + name));
+      if (a.hash === "#" + name) $("[data-heading]").textContent = a.textContent;
+    }
     $("[data-items]").className = name === "about" ? "tiles" : "items";
-    $("[data-items]").replaceChildren(...TABS[name][1]().map((row) => h("li", null, row)));
+    $("[data-items]").replaceChildren(...TABS[name]().map((row) => h("li", null, row)));
+    if (main.getBoundingClientRect().top < 0) main.scrollIntoView();     // start the new list from its top
   }
 
 
@@ -320,7 +310,7 @@
      Each project has its own address (#slug), so it can be linked to, and
      the back button closes it. */
 
-  const pop = $("#pop"), zoom = $("#zoom");
+  const main = $("#main"), pop = $("#pop"), zoom = $("#zoom"), home = document.title;
   let openedHere = false;   // opened from the list, so closing can simply go back
 
   // Addresses from the previous version of the site still work.
@@ -338,23 +328,23 @@
 
   function sync() {
     zoom.close();
-    const p = current(), name = location.hash.slice(1);
-    showTab(p ? tab || (p.poem ? "about" : "projects") : Object.hasOwn(TABS, name) ? name : "projects");
+    const p = current(), name = location.hash.slice(1) || "projects";
+    showTab(!p && Object.hasOwn(TABS, name) ? name : tab || (p?.poem ? "about" : "projects"));
+    pop.classList.toggle("leaving", !p);
     if (!p) {
-      if (pop.open) pop.close();
-      pop.replaceChildren();
-      document.title = SITE.name;
+      setTimeout(() => { if (pop.matches(".leaving")) { pop.close(); pop.replaceChildren(); } }, reduceMotion.matches ? 0 : 140);     // once it has faded away
+      document.title = home;
       return;
     }
     const list = SITE.projects, i = list.indexOf(p);
-    const step = (icon, word, by) => {
+    const step = (icon, word, by, key) => {
       const to = list[(i + by + list.length) % list.length];
-      return iconButton(icon, word + ": " + to.title, { onclick: () => location.replace("#" + to.slug) });
+      return iconButton(icon, word + ": " + to.title, { "data-key": key, onclick: () => location.replace("#" + to.slug) });
     };
     const title = h("h2", { id: "pop-title", tabindex: "-1" }, p.title);
     pop.replaceChildren(h("div", { class: "pop" },
       h("header", null, title,
-        h("div", { class: "pop-buttons" }, !p.poem && [step("prev", "Previous", -1), step("next", "Next", 1)], iconButton("close", "Close", { onclick: close }))),
+        h("div", { class: "pop-buttons" }, !p.poem && [step("prev", "Previous", -1, "ArrowLeft"), step("next", "Next", 1, "ArrowRight")], iconButton("close", "Close", { onclick: close }))),
       p.hook && h("p", { class: "hook" }, p.hook),
       p.poem ? h("p", { class: "poem" }, p.poem) : h("div", { class: "body" + (p.media ? "" : " no-media") }, media(p),
         h("div", null, p.text && h("p", null, p.text),
@@ -363,7 +353,7 @@
     if (!pop.open) pop.showModal();
     pop.scrollTop = 0;
     title.focus({ preventScroll: true });
-    document.title = p.title + " — " + SITE.name;
+    document.title = p.title + " — " + home;
   }
 
   function facts(p) {
@@ -378,7 +368,7 @@
     if (!p.media) return null;
     const n = p.pair ? 2 : 1, rest = p.media.slice(n);
     return h("div", { class: "media" }, h("div", { class: p.pair && "pair" }, p.media.slice(0, n).map((m) => figure(m, p))), rest.length > 0 && h("details", null,
-      h("summary", null, "Show " + rest.length + " more"), h("div", { class: p.pair && "pair" }, rest.map((m) => figure(m, p)))));
+      h("summary", null, rest.length + " more " + (rest.every((m) => m.video) ? "video" : "picture") + (rest.length > 1 ? "s" : "")), h("div", { class: p.pair && "pair" }, rest.map((m) => figure(m, p)))));
   }
 
   function figure(m, p) {
@@ -386,9 +376,16 @@
       h("img", { src: m.image, alt: "" }));
     return h("figure", { style: m.ratio && "--ratio: " + m.ratio },
       m.model ? modelViewer(m.model, p.title, img)
-        : m.video ? h("video", { src: m.video, poster: m.image, "aria-label": m.alt, controls: true, playsinline: true, preload: "none" })   // downloads only when played
+        : m.video ? player(m)
           : img(),
       m.caption && h("figcaption", null, m.caption));
+  }
+
+  // A still with a play button. The video downloads, and its controls show, only once it's played.
+  function player(m) {
+    const video = h("video", { src: m.video, poster: m.image, "aria-label": m.alt, playsinline: true, preload: "none" });
+    const play = iconButton("play", "Play video: " + m.alt, { class: "play", onclick: () => { play.remove(); video.controls = true; video.focus(); video.play().catch(() => {}); } });     // it fails if the popout closes first, which is fine
+    return h("div", { class: "player" }, video, play);
   }
 
   // The photo as large as the screen allows, over the popout. A click anywhere or Esc closes it.
@@ -522,17 +519,26 @@
 
   /* Start ----------------------------------------------------------------- */
 
-  $("[data-intro]").replaceChildren(text(SITE.intro));
-  $("[data-actions]").replaceChildren(actions());
-  $("[data-about]").replaceChildren(text(SITE.about));
   $("[data-updated]").replaceChildren("Last updated ", SITE.updated);
-  $("[data-tabs]").replaceChildren(...Object.entries(TABS).map(([name, [label]]) => h("a", { href: "#" + name }, label)));
+  $("#theme").addEventListener("click", switchTheme);
   syncTheme();
 
   $("[data-items]").addEventListener("click", (e) => { if (e.target.closest('a[href^="#"]') && !e.ctrlKey && !e.metaKey && !e.shiftKey) openedHere = true; });
+  // On a phone the lists start below the bio, so its link to About me brings them up.
+  $(".bio").addEventListener("click", (e) => { if (e.target.closest('a[href^="#"]')) main.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth" }); });
+  // Other sites and PDFs open in a new tab, so this one stays open.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (a && (a.pathname.endsWith(".pdf") || (a.protocol.startsWith("http") && a.host !== location.host))) a.target = "_blank";
+  });
   pop.addEventListener("cancel", (e) => { e.preventDefault(); close(); });        // Esc
   pop.addEventListener("click", (e) => { if (e.target === pop) close(); });        // outside the popout
+  pop.addEventListener("keydown", (e) => {        // the arrow keys work like the arrow buttons, except on a video or 3D model
+    if (e.key.startsWith("Arrow") && !e.defaultPrevented && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target.closest("video")) pop.querySelector(`[data-key="${e.key}"]`)?.click();
+  });
   zoom.addEventListener("click", () => zoom.close());
   window.addEventListener("hashchange", sync);
   sync();
+  // The popouts' first pictures, fetched once the page is up, so they're ready when one opens.
+  window.addEventListener("load", () => { for (const p of SITE.projects) for (const m of (p.media || []).slice(0, p.pair ? 2 : 1)) new Image().src = m.image; });
 })();
