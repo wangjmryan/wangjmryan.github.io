@@ -110,8 +110,9 @@ a:hover, button:hover, summary:hover { color: var(--accent); }
 .top p + p { margin-top: 0.75rem; }
 .actions { margin: 1rem 0 0; }
 @media (min-width: 56rem) {
-  .top { grid-template-columns: 1fr 1fr; align-items: center; }
-  .top h1 { font-size: min(10.5vw - 1rem, 6.9rem); }   /* fills its half */
+  .top { grid-template-columns: 1fr 1fr; }
+  /* The name on two lines, level with the bio: Ryan with its first line, Wang with the buttons. */
+  .top h1 { display: flex; flex-direction: column; justify-content: space-between; margin: -0.05rem 0 0.6rem -0.055em; font-size: 7.75rem; line-height: 0.656; }
 }
 
 .filters { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: clamp(1.75rem, 4vw, 3rem) 0 0.75rem; }
