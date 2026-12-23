@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    .p{fill:#EEF0EE}
-    @media (prefers-color-scheme: dark){.p{fill:#151716}}
-  </style>
-  <rect class="p" width="32" height="32" rx="6"/>
-  <circle cx="16" cy="16" r="7" fill="#B8310E"/>
+  <!-- The r of the site's font, Familjen Grotesk Bold, as an outline, and a dot in the accent colour. -->
+  <rect width="32" height="32" rx="7" fill="#EEF0EE"/>
+  <path fill="#141716" d="M7.73 25.00V7.18H12.13V10.45H12.84Q13.02 9.55 13.51 8.77Q14.00 7.98 15.01 7.49Q16.02 7.00 17.71 7.00H18.67V11.34H17.36Q14.83 11.34 13.69 12.61Q12.55 13.89 12.55 16.45V25.00Z"/>
+  <circle cx="23.2" cy="22.6" r="2.7" fill="#B8310E"/>
 </svg>
