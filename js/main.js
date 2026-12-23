@@ -205,8 +205,17 @@
           t.url ? h("a", { class: "item-name", href: t.url }, t.name) : h("span", { class: "item-name" }, t.name),
           t.role && h("span", { class: "item-desc" }, t.role))),
       t.points && t.points.length > 0 && h("ul", { class: "item-notes" }, t.points.map((p) => h("li", null, p))),
-      figures(t.images, true)
+      teamPhotos(t.images)
     )));
+  }
+
+  // A team's pictures, tucked behind a "2 photos" line that opens and closes.
+  function teamPhotos(images) {
+    const pics = figures(images, true);
+    if (!pics) return null;
+    const n = pics.children.length;
+    return h("details", { class: "photos" },
+      h("summary", null, n + (n === 1 ? " photo" : " photos")), pics);
   }
 
   function renderSoftware() {

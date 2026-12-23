@@ -816,10 +816,33 @@ mark.ph {
   a { text-decoration: none; }
 }
 
-/* Pictures under a design team's notes. */
-.item > .gallery { margin: 0.25rem 0 1.25rem; max-width: 40rem; }
-.item > .gallery.is-natural img { width: 100%; max-height: none; }   /* line up with the text above */
-.item > .gallery figcaption { font-size: 0.9375rem; line-height: 1.6; }
+/* Pictures under a design team's notes, closed until the line is clicked. */
+.photos { margin: -0.5rem 0 0.75rem; max-width: 40rem; }
+.photos summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0;
+  font-size: 0.9375rem;
+  font-style: italic;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+  transition: color 160ms var(--ease);
+}
+.photos summary::-webkit-details-marker { display: none; }
+.photos summary::after {          /* a small chevron: down when closed, up when open */
+  content: "";
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border: solid currentColor;
+  border-width: 0 1.4px 1.4px 0;
+  transform: translateY(-0.125rem) rotate(45deg);
+  transition: transform 240ms var(--ease);
+}
+.photos[open] summary::after { transform: translateY(0.125rem) rotate(225deg); }
+.photos summary:hover { color: var(--accent); }
+.photos .gallery { margin: 0.5rem 0 0.5rem; }
 
 /* Build and team pictures keep their own shape: screenshots aren't 4:3.
    Capped in height so a tall one doesn't fill the screen. */

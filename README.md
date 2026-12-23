@@ -65,7 +65,8 @@ shows.
 few MB; they download only when played.
 
 **Add or edit design-team work**: edit the `team` list (`name`, `role`,
-`points`, and optionally `url` and `images`).
+`points`, and optionally `url` and `images`). A team's photos sit behind a
+"2 photos" line that opens and closes.
 
 **Add software projects** — add items to `software: []`. The section appears
 automatically once the list isn't empty.
