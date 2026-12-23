@@ -104,15 +104,15 @@ a:hover, button:hover, summary:hover { color: var(--accent); }
 
 /* 4. Home ----------------------------------------------------------------- */
 
-.top { display: grid; gap: 1.25rem 4rem; }
-.top h1 { font-size: min(20vw - 0.8rem, 6.9rem); line-height: 0.95; letter-spacing: -0.04em; }
-.top p { max-width: 33rem; font-size: 1.125rem; }
-.top p + p { margin-top: 0.75rem; }
-.actions { margin: 1rem 0 0; }
-@media (min-width: 56rem) {
+.top { display: grid; gap: 1.5rem 4rem; }
+.top h1 { font-size: min(20vw - 0.8rem, 5.7rem); line-height: 0.95; letter-spacing: -0.04em; }
+.top .actions { margin-top: 1.25rem; }
+.bio { max-width: 33rem; font-size: 1.125rem; }
+.bio p + p { margin-top: 0.75rem; }
+@media (min-width: 56rem) {     /* the name starts level with the bio, the buttons end level with it */
   .top { grid-template-columns: 1fr 1fr; }
-  /* The name on two lines, level with the bio: Ryan with its first line, Wang with the buttons. */
-  .top h1 { display: flex; flex-direction: column; justify-content: space-between; margin: -0.05rem 0 0.6rem -0.055em; font-size: 7.75rem; line-height: 0.656; }
+  .name { display: flex; flex-direction: column; justify-content: space-between; }
+  .top h1 { margin: -0.13em 0 0 -0.05em; font-size: min(10vw - 1rem, 5.7rem); }
 }
 
 .filters { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: clamp(1.75rem, 4vw, 3rem) 0 0.75rem; }
