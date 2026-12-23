@@ -34,7 +34,7 @@
 
 const SITE = {
   name: "Ryan Wang",
-  updated: "22 December 2026",   // shown at the bottom of the page
+  updated: "23 December 2026",   // shown at the bottom of the page
 
   intro: "I'm a first-year Systems Design Engineering student at [Waterloo](https://uwaterloo.ca), interested in robotics and looking for a Summer 2027 co-op.",
   about: "[Outside of engineering](#about), I'm training for my first triathlon, practising Muay Thai and BJJ, reading, or trying out a new baking recipe!",
@@ -179,7 +179,7 @@ const SITE = {
     { image: "assets/photo_tetons.webp", alt: "Ryan from behind, sitting on a rock and facing the Teton mountains", caption: "I love exploring the great outdoors!" },
     { numbers: [["750 m", "swim", 0.75], ["20 km", "bike", 20], ["5 km", "run", 5]],   // the last value sets the line's length
       text: "My first sprint triathlon: [Supertri Toronto](https://supertri.com/toronto-triathlon/sprint/), July 2027. I built [a dashboard](#baseline) to keep my training on track." },
-    { title: "Faith or revolt?", quote: "Ignoring these questions is to drift through life without truly living.", text: "From my 3,700-word essay on Kierkegaard, Camus and meaninglessness", href: "assets/existentialism_essay.pdf" },
+    { title: "Faith or revolt?", quote: "Ignoring these questions is to drift through life without truly living.", text: "From my 3,700-word essay on Kierkegaard, Camus and finding meaning", href: "assets/existentialism_essay.pdf" },
     { title: "Interests", tags: ["Triathlon", "Mixed Martial Arts", "Baking", "Reading", "Poetry", "Guitar", "Philosophy"] },
   ],
 

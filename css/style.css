@@ -199,7 +199,38 @@ a.tile:hover b { color: var(--accent); }
 .tile small, .tile dd { color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
 .tile dl { display: flex; gap: clamp(0.9rem, 2vw, 1.5rem); margin: 0; }   /* longer legs get longer lines, never shorter than their number */
 .tile dl div { flex-basis: 0; min-width: max-content; }
-.tile dl div::after { content: ""; display: block; height: 4px; margin-top: 0.9rem; border-radius: 2px; background: var(--ink); }
+.tile dl div::after { content: ""; display: block; height: 4px; margin-top: 0.9rem; border-radius: 2px; background: linear-gradient(var(--accent) 0 0) 0 / calc(var(--painted, 0) * 100%) no-repeat var(--ink); }
+.race { margin-top: 0.8rem; cursor: pointer; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.hill { position: relative; transform-origin: 45% 100%; }
+.hill, .hill dt { transition: rotate 500ms cubic-bezier(0.3, 1.3, 0.6, 1); }
+.on .hill { rotate: -3deg; }      /* uphill, so the boulder has somewhere to roll back to */
+.on dt { rotate: 3deg; }          /* the numbers ride up but stay level */
+.hill dt { position: relative; width: max-content; }
+.hill dt::before {     /* a trophy for each finished leg */
+  content: ""; position: absolute; left: calc(50% - 0.55rem); bottom: calc(100% - 0.1rem); width: 1.1rem; height: 1.1rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C98A0A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.6 4.6C3.5 4 2.3 5 2.6 7c.3 2.2 2.300 3.800 5 4M17.400 4.600c3.100-.6 4.300.4 4 2.400-.3 2.2-2.300 3.800-5 4'/%3E%3Cpath fill='%23F5B921' d='M6.500 2.700c3.600.4 7.400.4 11 0 .2 5.800-.9 11.300-5.500 11.500C7.400 14 6.300 8.500 6.500 2.700Z'/%3E%3Cpath fill='%23F5B921' d='M12 14.300v3.900M7.600 21.300c.1-2 1.200-3 4.400-3.100 3.200.1 4.300 1.100 4.400 3.100-3 .3-5.900.3-8.800 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  z-index: -1; transform-origin: 50% 100%; opacity: 0; translate: 0 90%; transition: translate 260ms ease-in, opacity 120ms 140ms;
+}
+.won dt::before { opacity: 1; translate: 0 0; animation: hop 800ms; }
+@keyframes hop {     /* up from behind the number, then it lands and rocks to a stop */
+  0% { translate: 0 90%; opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  12% { opacity: 1; }
+  34% { translate: 0 -28%; rotate: -7deg; scale: 0.97 1.04; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  54% { translate: 0 0; rotate: 3deg; scale: 1.07 0.9; animation-timing-function: ease-out; }
+  68% { translate: 0 -6%; rotate: 4deg; scale: 0.99 1.02; animation-timing-function: ease-in-out; }
+  84% { translate: 0 0; rotate: -2deg; scale: 1; animation-timing-function: ease-in-out; }
+}
+.track { position: absolute; inset: auto -1.4rem -0.5rem; height: 2.25rem; overflow-x: clip; }     /* the bars and just above them, out to the edges of the tile */
+.track svg {
+  position: absolute; left: 1.4rem; bottom: calc(0.5rem + 4px); height: 2.05rem; overflow: visible;
+  fill: none; stroke: currentColor; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round;
+  opacity: 0; transition: opacity 250ms;
+}
+.track path:first-child { fill: var(--accent); stroke: var(--accent); }
+.track path:last-child { fill: var(--raised); }      /* his head hides the arm behind it */
+.on .track svg { opacity: 1; }
+.tile dd { transition: opacity 250ms; }
+.on dd { opacity: 0; }      /* the labels make room for him */
 .tile dd { margin: 0; }
 .verse, .verse:hover { background: var(--ink); color: var(--bg); }
 .verse small, .verse::after { transition: 160ms; }
