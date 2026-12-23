@@ -103,7 +103,7 @@
      Each project has its own address (#slug), so it can be linked to, and
      the back button closes it. */
 
-  const pop = $("#pop");
+  const pop = $("#pop"), zoom = $("#zoom");
   let openedHere = false;   // opened from the list, so closing can simply go back
 
   // Addresses from the previous version of the site still work.
@@ -120,6 +120,7 @@
   }
 
   function sync() {
+    zoom.close();
     const p = current();
     if (!p) {
       if (pop.open) pop.close();
@@ -163,12 +164,19 @@
   }
 
   function figure(m, p) {
-    const img = () => h("a", { href: m.image, class: "full" }, h("img", { src: m.image, alt: m.alt || "" }));   // tap for full size
+    const img = () => h("button", { class: "full", "aria-label": "Enlarge photo: " + m.alt, onclick: () => enlarge(m) },
+      h("img", { src: m.image, alt: "" }));
     return h("figure", null,
       m.model ? modelViewer(m.model, p.title, img)
         : m.video ? h("video", { src: m.video, poster: m.image, "aria-label": m.alt, controls: true, playsinline: true, preload: "none" })   // downloads only when played
           : img(),
       m.caption && h("figcaption", null, m.caption));
+  }
+
+  // The photo as large as the screen allows, over the popout. A click anywhere or Esc closes it.
+  function enlarge(m) {
+    zoom.replaceChildren(iconButton("close", "Close photo", {}), h("img", { src: m.image, alt: m.alt }));
+    zoom.showModal();
   }
 
   // A binary STL drawn with plain WebGL in light grey with thin outlines, turning slowly;
@@ -307,6 +315,7 @@
   $("[data-projects]").addEventListener("click", (e) => { if (e.target.closest(".item") && !e.ctrlKey && !e.metaKey && !e.shiftKey) openedHere = true; });
   pop.addEventListener("cancel", (e) => { e.preventDefault(); close(); });        // Esc
   pop.addEventListener("click", (e) => { if (e.target === pop) close(); });        // outside the popout
+  zoom.addEventListener("click", () => zoom.close());
   window.addEventListener("hashchange", sync);
   sync();
 })();
