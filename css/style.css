@@ -843,6 +843,7 @@ mark.ph {
 .photos[open] summary::after { transform: translateY(0.125rem) rotate(225deg); }
 .photos summary:hover { color: var(--accent); }
 .photos .gallery { margin: 0.5rem 0 0.5rem; }
+.photos figcaption { margin-top: 0.375rem; font-size: 0.8125rem; line-height: 1.5; }
 
 /* Build and team pictures keep their own shape: screenshots aren't 4:3.
    Capped in height so a tall one doesn't fill the screen. */

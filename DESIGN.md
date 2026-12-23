@@ -207,7 +207,7 @@ Ink text with a 1px underline at 35% ink, offset 0.22em. Hover turns text and un
 A baseline-aligned flex row, 1rem vertical padding, with a hairline above each row and one below the list. Left: item name (600) over an italic muted descriptor. Right: an italic muted status. An optional 3rem square thumbnail (3px radius) leads the row when a photo exists. When the row is a link, hover (and keyboard focus) turns the name brick and draws a 1px underline under it from left to right; the row itself never moves.
 
 ### Team photos
-A closed `details` under a team's notes: an italic, 15px, muted line ("2 photos") with a small stroked chevron that turns over when open. Brick on hover.
+A closed `details` under a team's notes: an italic, 15px, muted line ("2 photos") with a small stroked chevron that turns over when open. Brick on hover. Captions are a few words, italic, muted, 13px, never semibold (use `purpose`, not `caption`).
 
 ### Status
 Italic, 15px, muted, no wrap. An in-progress status gets a 7px brick dot before it; finished, shelved, paused, idea and planning statuses do not. It is the only coloured element at rest on the home view.

@@ -161,8 +161,8 @@ const SITE = {
         "Currently designing a modular enclosure in Onshape for a vertical-profiling float.",
       ],
       images: [
-        { image: "assets/wutt_rov_frame.webp", alt: "The ROV on a workshop floor: an aluminum-extrusion frame around a clear electronics tube, with thrusters at the corners", caption: "The ROV during assembly.", purpose: "I made the frame members; the thrusters are from Blue Robotics." },
-        { image: "assets/wutt_rov_wiring.webp", alt: "The end of the ROV's electronics tube, with black and red cables running out through the aluminum frame", caption: "The electronics tube and its wiring." },
+        { image: "assets/wutt_rov_frame.webp", alt: "The ROV on a workshop floor: an aluminum-extrusion frame around a clear electronics tube, with Blue Robotics thrusters at the corners", purpose: "ROV during assembly" },
+        { image: "assets/wutt_rov_wiring.webp", alt: "The end of the ROV's electronics tube, with black and red cables running out through the aluminum frame", purpose: "Electronics tube" },
       ],
     },
     {
