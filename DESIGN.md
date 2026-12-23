@@ -9,7 +9,7 @@ else stays quiet. Chosen by Ryan in December 2026.
   one orange-red (`--accent`) for hover and focus only. Every colour has a
   dark twin.
 - **Lines**: thin rules between rows. No boxes, cards, shadows or badges.
-- **Home**: name, short bio, buttons, three tabs (Projects, Experience, For fun), then one row per item:
+- **Home**: name, short bio, buttons, three tabs (Projects, Experience, About me), then one row per item:
   name, one line, small picture.
 - **Buttons**: the résumé is the only filled button, because it's what recruiters
   want most. Everything else is a 44px icon with a label that shows on hover and

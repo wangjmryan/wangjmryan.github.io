@@ -19,7 +19,7 @@ themselves.
 
 - **Its link** is `https://wangjmryan.github.io/#<slug>`, so you can send
   someone straight to one project. Don't change a slug after sharing it.
-- **Experience and For fun** are the short lists after the projects, at the
+- **Experience and About me** are the short lists after the projects, at the
   bottom of `data.js`.
 - **A video** goes in `media` as `video: "assets/clip.mp4"`, with `image` as the
   still frame shown before someone presses play. Keep clips to a few MB.

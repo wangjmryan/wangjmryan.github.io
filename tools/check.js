@@ -6,7 +6,7 @@ const SITE = new Function(fs.readFileSync("data.js", "utf8") + "; return SITE")(
 const seen = new Set();
 for (const p of SITE.projects) {
   assert.match(p.slug || "", /^[a-z0-9-]+$/, `"${p.title}": slug needs lowercase letters, numbers and dashes only`);
-  assert(!["projects", "experience", "fun"].includes(p.slug), `"${p.slug}" is the address of a tab; pick another slug`);
+  assert(!["projects", "experience", "about"].includes(p.slug), `"${p.slug}" is the address of a tab; pick another slug`);
   assert(!seen.has(p.slug), `two projects use the slug "${p.slug}"`);
   seen.add(p.slug);
   assert(p.title && p.hook && p.skills?.length, `"${p.slug}" needs a title, a hook and at least one skill`);

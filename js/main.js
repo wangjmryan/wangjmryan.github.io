@@ -75,14 +75,14 @@
       iconButton("theme", "Switch between light and dark", { onclick: switchTheme }));
   }
 
-  // Each tab has its own address too: #experience, #fun. No address means projects.
+  // Each tab has its own address too: #experience, #about. No address means projects.
   const TABS = {
     projects: ["Projects", () => SITE.projects.map((p) => h("a", { class: "item", href: "#" + p.slug },
       h("b", null, p.title), h("span", null, p.hook),
       p.media && h("img", { src: p.media[0].image, alt: "", width: 80, height: 60 })))],
     experience: ["Experience", () => SITE.experience.map((e) => h("div", { class: "item" },
       h("b", null, e.title), h("span", null, h("em", null, e.role), " ", e.text), h("small", null, e.dates)))],
-    fun: ["For fun", () => SITE.fun.map((f) => h("div", { class: "item" },
+    about: ["About me", () => SITE.aboutMe.map((f) => h("div", { class: "item" },
       h("b", null, f.title), h("span", null, f.text),
       f.image && h("img", { src: f.image, alt: f.alt, width: 80, height: 60 })))],
   };

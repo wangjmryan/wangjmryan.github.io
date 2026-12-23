@@ -161,7 +161,7 @@ const SITE = {
   ],
 
   // image and alt are optional.
-  fun: [
+  aboutMe: [
     { title: "Triathlon", text: "I've been swimming since I was six. Now I'm adding the bike and the run for my first sprint triathlon in 2027, and I built [a dashboard](#baseline) to keep my training on track." },
     { title: "Muay Thai and BJJ", text: "Started in summer 2025. I train about six hours a week." },
     { title: "Baking", text: "Usually trying out a new recipe." },
