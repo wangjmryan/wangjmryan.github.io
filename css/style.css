@@ -190,7 +190,10 @@ dialog::backdrop { background: rgb(10 12 11 / 0.6); }
 
 .media img, .media video { width: 100%; border-radius: 2px; }
 .media img { max-height: 32rem; object-fit: cover; }
-.media .full { display: block; }
+.media .full { display: block; width: 100%; cursor: zoom-in; }
+#zoom { width: 100vw; height: 100dvh; max-height: none; border-radius: 0; background: rgb(10 12 11 / 0.94); color: #ECEEEC; cursor: zoom-out; }
+#zoom img { width: 100%; height: 100%; padding: 1.25rem; object-fit: contain; }
+#zoom .icon { position: fixed; top: 0.75rem; right: 0.75rem; background: rgb(10 12 11 / 0.6); }
 figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; }
 .media details { margin-top: 0.75rem; }
 .media details figure { margin-top: 0.5rem; }
