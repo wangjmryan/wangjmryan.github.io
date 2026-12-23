@@ -60,12 +60,13 @@ about 1600px wide first; phones take huge photos), then set `image:
 shows.
 
 **Add a video**: in a project's or team's `images`, add
-`{ video: "assets/clip.mp4", image: "assets/clip.webp", alt: "...", caption: "..." }`.
-`image` is the still frame shown before someone presses play. Keep clips to a
+`{ video: "assets/clip.mp4", image: "assets/clip.webp", alt: "...", purpose: "..." }`.
+`purpose` is the small caption, and `image` is the still frame shown before someone presses play. Keep clips to a
 few MB; they download only when played.
 
 **Add or edit design-team work**: edit the `team` list (`name`, `role`,
-`points`, and optionally `url` and `images`).
+`points`, and optionally `url` and `images`). A team's photos sit behind a
+"2 photos" line that opens and closes.
 
 **Add software projects** — add items to `software: []`. The section appears
 automatically once the list isn't empty.

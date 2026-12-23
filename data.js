@@ -57,7 +57,7 @@ const SITE = {
         { label: "From WATonomous", value: "Starter code, simulation, robot model and the robot's exact position" },
       ],
       images: [
-        { video: "assets/robot_navigation.mp4", image: "assets/robot_navigation.webp", alt: "Top-down view of the simulated robot following a green path around obstacles, which glow pink and purple where the map marks them as costly to go near", caption: "The robot driving to its goals.", purpose: "Played at 4x speed. Green is the planned path; pink and purple are areas to avoid." },
+        { video: "assets/robot_navigation.mp4", image: "assets/robot_navigation.webp", alt: "Top-down view of the simulated robot following a green path around obstacles, which glow pink and purple where the map marks them as costly to go near", purpose: "4x speed. Green is the planned path; pink and purple are areas to avoid." },
       ],
       done: [
         "Costmap: turns each lidar scan into a grid of what's around the robot, with extra cost near obstacles.",
@@ -161,8 +161,8 @@ const SITE = {
         "Currently designing a modular enclosure in Onshape for a vertical-profiling float.",
       ],
       images: [
-        { image: "assets/wutt_rov_frame.webp", alt: "The ROV on a workshop floor: an aluminum-extrusion frame around a clear electronics tube, with thrusters at the corners", caption: "The ROV during assembly.", purpose: "I made the frame members; the thrusters are from Blue Robotics." },
-        { image: "assets/wutt_rov_wiring.webp", alt: "The end of the ROV's electronics tube, with black and red cables running out through the aluminum frame", caption: "The electronics tube and its wiring." },
+        { image: "assets/wutt_rov_frame.webp", alt: "The ROV on a workshop floor: an aluminum-extrusion frame around a clear electronics tube, with Blue Robotics thrusters at the corners", purpose: "ROV during assembly" },
+        { image: "assets/wutt_rov_wiring.webp", alt: "The end of the ROV's electronics tube, with black and red cables running out through the aluminum frame", purpose: "Electronics tube" },
       ],
     },
     {
