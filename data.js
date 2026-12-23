@@ -123,8 +123,10 @@ const SITE = {
         "Wrote the Arduino firmware for a control panel with knobs and LEDs, and helped wire it. The panel worked, but we left it out of the final submission to focus on the software.",
         "Designed knobs in CAD to fit the panel's different potentiometers, plus a gauge, though we didn't end up using those.",
       ],
+      pair: true,
       media: [
         { image: "assets/marsivity_hub.webp", alt: "The astronaut inside the outpost's domed command hub", caption: "Command hub", ratio: "16 / 9" },
+        { image: "assets/marsivity_tools.webp", alt: "Four low-poly tools from the game: a survey camera, a core drill, a watering sprayer and a rack of sample canisters", caption: "A few of the in-game tools" },
         { image: "assets/marsivity_terrain_tracks.webp", alt: "Astronaut beside the rover and its tracks, with the outpost in the background", caption: "Gale Crater", ratio: "16 / 9" },
         { image: "assets/marsivity_knobs_cad.webp", alt: "CAD render of a half-circle gauge with a needle and three knobs, two of them turned over to show different shaft holes", caption: "Knobs and gauge for the control panel, not used in the end" },
       ],
