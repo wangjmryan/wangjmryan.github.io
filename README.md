@@ -50,7 +50,8 @@ or quote in `data.js`. Press F12 → Console: it shows the line number.
 Link previews (what shows when you paste the URL into LinkedIn or Discord) are
 read by bots that **don't run JavaScript**, so the `<title>`, `description` and
 `og:*` tags in `index.html` are written by hand. If you change your bio, update
-them and `tools/og-image.html` too.
+them too. If you change the picture, give it a new file name, because those
+sites remember the old one.
 
 ## Publishing on GitHub Pages
 
@@ -66,11 +67,11 @@ If you use a different repo name, the site lives at
 
 ## Regenerating the link-preview image and icon
 
-Edit the text in `tools/og-image.html`, then from a terminal in this folder run
+Edit `tools/og-image.html`, then from a terminal in this folder run
 (Windows):
 
 ```
-"C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 --screenshot="%CD%\assets\og-image.png" "file:///%CD%/tools/og-image.html"
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 --screenshot="%CD%\assets\link-preview.png" "file:///%CD%/tools/og-image.html"
 ```
 
 The home-screen icon works the same way with `tools/touch-icon.html`,
