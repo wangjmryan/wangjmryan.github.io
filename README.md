@@ -71,7 +71,7 @@ Edit `tools/og-image.html`, then from a terminal in this folder run
 (Windows):
 
 ```
-"C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 --screenshot="%CD%\assets\link-preview.png" "file:///%CD%/tools/og-image.html"
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 --force-device-scale-factor=2 --screenshot="%CD%\assets\link-preview-2x.png" "file:///%CD%/tools/og-image.html"
 ```
 
 The home-screen icon works the same way with `tools/touch-icon.html`,
