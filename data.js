@@ -116,7 +116,7 @@ const SITE = {
       hook: "A Mars survival game built with NASA data for the NASA Space Apps Challenge.",
       thumb: "assets/thumbs/marsivity.webp",
       skills: ["Software", "Electronics"], tools: "Unity, C#, Arduino Uno",
-      code: "https://github.com/aren-gg/NASA-SpaceAppsChallenge2026",
+      code: "https://github.com/wangjmryan/NASA-SpaceAppsChallenge2026",
       text: "Our team built a Unity game for the [Junior Astronaut Mission Trainer](https://www.spaceappschallenge.org/2026/challenges/junior-astronaut-mission-trainer/) challenge at [NASA Space Apps](https://www.spaceappschallenge.org).",
       points: [
         "Made most of the in-game tools and their UI, and helped with the rest of the game.",
