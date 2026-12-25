@@ -14,23 +14,82 @@
   <script>try { var t = localStorage.getItem("mode"); if (t === "light" || t === "dark") document.documentElement.dataset.mode = t; } catch (e) {}</script>
   <style>
     @font-face { font-family: "Familjen Grotesk"; src: url("/fonts/familjen-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-    :root { color-scheme: light; --bg: #EEF0EE; --ink: #141716; --muted: #59605D; --accent: #B8310E; }
-    :root[data-mode="dark"] { color-scheme: dark; --bg: #151716; --ink: #ECEEEC; --muted: #A1A8A5; --accent: #FF8A63; }
+    :root { color-scheme: light; --bg: #EEF0EE; --ink: #141716; --muted: #59605D; --accent: #B8310E; --leaf: #E9B93C; }
+    :root[data-mode="dark"] { color-scheme: dark; --bg: #151716; --ink: #ECEEEC; --muted: #A1A8A5; --accent: #FF8A63; --leaf: #B98A1E; }
     body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 "Familjen Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-    main { max-width: 34rem; margin: 0 auto; padding: 6rem 1.25rem; }
-    h1 { margin: 0; font-size: 2.5rem; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; }
-    p { margin: 1rem 0 0; }
-    .muted { color: var(--muted); }
-    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+    main { box-sizing: border-box; max-width: 44rem; min-height: 100dvh; margin: 0 auto; padding: 2rem 1.25rem; display: flex; flex-direction: column; justify-content: center; }
+    h1 { margin: 0; font-size: clamp(2rem, 6.2vw, 3.25rem); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+    p { margin: 0.25rem 0 0; color: var(--muted); }
+
+    h1 + p { margin-top: 0.75rem; }
+    p a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+
+    .roads { margin-top: 2rem; }
+    nav { display: flex; justify-content: space-between; margin-bottom: 0.75rem; }
+    nav a { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; box-sizing: border-box; padding: 0 1.1rem; border: 1.5px solid var(--ink); border-radius: 99px; color: inherit; font-weight: 600; text-decoration: none; transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+    nav a:hover, nav a:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    nav svg { width: 1.1rem; stroke: currentColor; stroke-width: 2; }
     a:hover { color: var(--accent); }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    svg { display: block; width: 100%; fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .leaf { fill: var(--leaf); stroke: none; }
+    .ground { fill: var(--bg); stroke: none; }
+    /* Pointing at a road paints it, starting at his feet. */
+    .head { fill: var(--bg); }
+    .paint { stroke: var(--accent); stroke-width: 6; stroke-dasharray: 1 2; stroke-dashoffset: 1.05; transition: stroke-dashoffset 0.5s ease-out; }
+    .roads:has(.left:hover, .left:focus-visible) .paint.l, .roads:has(.right:hover, .right:focus-visible) .paint.r { stroke-dashoffset: 0; }
+    .man { stroke-width: 5; transform-origin: 320px 318px; transition: transform 0.35s ease-out; }
+    .roads:has(.left:hover, .left:focus-visible) .man { transform: rotate(-7deg); }
+    .roads:has(.right:hover, .right:focus-visible) .man { transform: rotate(7deg); }
+    @media (prefers-reduced-motion: reduce) { .paint, .man, nav a { transition: none; } }
   </style>
 </head>
 <body>
   <main>
-    <h1>There's nothing here.</h1>
-    <p class="muted">The link may be old or mistyped.</p>
-    <p><a href="/">Go to Ryan Wang's home page</a></p>
+    <h1>“Two roads diverged in a yellow wood”</h1>
+    <p>Robert Frost, <a href="https://www.poetryfoundation.org/poems/44272/the-road-not-taken">The Road Not Taken</a></p>
+    <p>The page you're after isn't down either one.</p>
+    <div class="roads">
+      <nav aria-label="Where to go instead">
+        <a class="left" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Home</a>
+        <a class="right" href="/#projects">A random project<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      </nav>
+      <svg viewBox="0 0 640 336" aria-hidden="true">
+        <path class="leaf" d="M141 17Q142 23 141 28Q139 34 135 37Q130 39 126 39Q121 38 117 33Q114 28 114 23Q115 17 118 12Q120 7 125 5Q130 4 135 7Q140 11 141 17Z"/><path d="M128 68Q128 50 128 24M128 40l5 -5"/>
+        <path class="leaf" d="M183 30Q184 35 183 40Q182 44 178 47Q174 49 170 49Q167 48 164 44Q161 41 161 35Q161 30 163 26Q166 22 170 21Q174 21 178 23Q182 25 183 30Z"/><path d="M172 74Q172 58 172 36M172 50l4 -5"/>
+        <path class="leaf" d="M434 32Q436 37 434 42Q432 47 429 50Q425 53 421 53Q416 52 414 47Q411 43 410 37Q410 32 413 27Q417 22 421 21Q425 20 429 24Q432 27 434 32Z"/><path d="M422 78Q423 62 423 38M423 53l4 -5"/>
+        <path class="leaf" d="M311 38Q313 43 311 48Q309 53 306 56Q303 59 299 57Q295 56 292 52Q290 48 289 43Q288 38 291 34Q294 30 298 29Q302 28 306 30Q309 33 311 38Z"/><path d="M300 82Q300 66 300 44M300 58l4 -5"/>
+        <path class="leaf" d="M482 31Q484 36 482 43Q480 49 476 52Q472 54 466 53Q461 52 458 47Q455 43 455 37Q455 31 458 26Q461 21 466 19Q471 17 476 21Q480 25 482 31Z"/><path d="M470 84Q468 65 469 37M469 55l5 -6"/>
+        <path class="leaf" d="M240 36Q241 42 240 49Q238 55 234 58Q229 61 224 60Q218 59 215 54Q212 49 212 43Q213 36 216 30Q218 25 224 24Q229 24 234 27Q239 29 240 36Z"/><path d="M228 92Q226 72 227 43M227 61l5 -6"/>
+        <path class="leaf" d="M366 35Q369 42 367 49Q364 55 359 58Q354 61 348 60Q342 59 338 54Q335 49 334 42Q334 35 339 30Q343 25 349 24Q354 23 359 26Q363 28 366 35Z"/><path d="M352 96Q351 74 351 43M351 63l6 -6"/>
+        <path class="leaf" d="M530 47Q531 53 530 58Q529 63 524 66Q519 69 514 68Q510 67 507 63Q504 59 504 53Q503 47 507 42Q510 36 515 36Q520 35 524 38Q528 41 530 47Z"/><path d="M516 98Q517 80 517 54M517 70l5 -5"/>
+        <path class="leaf" d="M603 57Q604 64 604 71Q603 78 598 80Q592 83 586 83Q580 82 576 77Q572 71 572 64Q572 57 576 51Q580 45 586 44Q592 42 597 46Q602 50 603 57Z"/><path d="M590 118Q588 96 589 65M589 85l6 -6"/>
+        <path class="leaf" d="M278 67Q280 74 278 81Q277 88 272 92Q266 96 260 94Q254 92 251 87Q247 81 247 74Q247 67 251 61Q255 55 261 54Q266 52 272 56Q277 61 278 67Z"/><path d="M262 128Q264 106 263 75M263 95l6 -6"/>
+        <path class="leaf" d="M401 67Q403 74 402 80Q400 87 394 91Q388 94 382 94Q375 93 372 87Q368 82 368 74Q368 66 371 60Q375 55 381 54Q388 52 393 56Q399 60 401 67Z"/><path d="M384 132Q385 109 385 75M385 96l6 -7"/>
+        <path class="leaf" d="M338 61Q341 71 337 80Q334 90 327 94Q320 99 313 97Q306 94 300 88Q294 81 294 71Q294 61 300 54Q305 48 313 45Q320 43 328 48Q335 52 338 61Z"/><path d="M318 142Q316 113 317 72M316 98l7 -9"/>
+        <path class="leaf" d="M48 74Q52 83 48 91Q44 100 38 103Q32 107 25 107Q18 106 14 99Q9 92 8 83Q8 73 13 68Q18 62 25 59Q32 56 38 61Q44 66 48 74Z"/><path d="M28 150Q29 123 29 84M29 108l7 -8"/>
+        <path class="leaf" d="M636 88Q638 95 635 103Q633 110 627 114Q622 118 615 117Q607 116 604 110Q600 103 599 95Q599 87 603 80Q608 73 615 71Q622 68 628 74Q634 80 636 88Z"/><path d="M618 160Q618 134 618 96M618 120l7 -8"/>
+        <path class="ground" d="M236 332C262 268 246 214 40 118L66 104C190 146 286 168 320 212L320 332Z"/><path class="ground" d="M404 332C378 268 396 226 514 176C576 148 588 122 566 96L542 98C546 118 530 130 494 142C440 160 352 172 320 212L320 332Z"/>
+        <path class="paint l" pathLength="1" d="M320 319C292 218 240 172 54 112"/>
+        <path class="paint r" pathLength="1" d="M320 319C346 212 404 184 504 158C558 140 566 120 554 98"/>
+        <path d="M236 332C262 268 246 214 40 118M66 104C190 146 286 168 320 212C352 172 440 160 494 142C530 130 546 118 542 98M404 332C378 268 396 226 514 176C576 148 588 122 566 96"/>
+        <path class="leaf" d="M89 182Q91 194 88 208Q85 222 75 227Q65 233 54 232Q44 231 36 220Q28 209 28 194Q27 180 35 168Q42 156 54 153Q65 150 76 160Q86 169 89 182Z"/><path d="M60 300Q60 258 60 196M60 234l11 -13"/>
+        <path class="leaf" d="M169 180Q171 189 169 198Q166 206 160 211Q154 216 146 214Q138 211 134 204Q129 197 129 189Q129 180 134 173Q139 166 146 164Q153 162 160 166Q167 171 169 180Z"/><path d="M150 256Q150 229 150 190M150 214l7 -8"/>
+        <path class="leaf" d="M617 183Q622 196 618 210Q614 225 602 230Q591 235 580 234Q568 233 560 222Q551 210 553 195Q555 180 562 169Q569 157 580 156Q591 155 602 162Q613 170 617 183Z"/><path d="M585 306Q585 262 585 198M585 238l11 -13"/>
+        <path class="leaf" d="M507 187Q510 195 508 204Q506 212 499 216Q493 221 485 218Q477 216 474 210Q470 204 470 195Q470 186 474 179Q478 172 485 171Q493 169 498 174Q504 179 507 187Z"/><path d="M490 262Q488 235 489 196M488 220l7 -8"/>
+        <g class="man">
+          <path d="M320 284Q319 266 320 248M320 284Q313 300 309 318M320 284Q327 300 331 318M320 253Q307 262 307 278M320 253Q334 262 339 252Q342 244 333 235"/>
+          <path class="head" d="M320 218Q332 218 332 230Q332 242 320 242Q308 242 308 230Q308 218 320 218Z"/>
+        </g>
+      </svg>
+    </div>
   </main>
+  <script src="/data.js"></script>
+  <script>
+    try {
+      const p = SITE.projects[Math.floor(Math.random() * SITE.projects.length)];
+      document.querySelector(".right").href = "/#" + p.slug;
+    } catch (e) { /* the link still goes to the project list */ }
+  </script>
 </body>
 </html>
