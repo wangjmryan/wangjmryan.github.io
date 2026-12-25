@@ -186,7 +186,7 @@ const SITE = {
     { numbers: [["750 m", "swim", 0.75], ["20 km", "bike", 20], ["5 km", "run", 5]],   // the last value sets the line's length
       text: "My first sprint triathlon: [Supertri Toronto](https://supertri.com/toronto-triathlon/sprint/), July 2027. I built [a dashboard](#baseline) to keep my training on track." },
     { title: "Faith or revolt?", quote: "Ignoring these questions is to drift through life without truly living.", text: "From my 3,700-word essay on Kierkegaard, Camus and finding meaning", href: "assets/existentialism_essay.pdf" },
-    { title: "Interests", tags: ["Triathlon", "Mixed Martial Arts", "Baking", "Reading", "Poetry", "Guitar", "Philosophy"] },
+    { title: "Interests", tags: ["Triathlon", "Mixed Martial Arts", "Snowboarding", "Baking", "Reading", "Poetry", "Guitar", "Philosophy"] },
   ],
 
   // Each opens in a popout at #slug. Line breaks are kept; *stars* make italics.

@@ -8,6 +8,8 @@ else stays quiet. Chosen by Ryan in December 2026.
 - **Colour**: ink on a pale grey, one grey (`--muted`) for secondary text, and
   one orange-red (`--accent`) for hover and focus only. Every colour has a
   dark twin.
+- **404 page**: a fork in the road from Frost's "The Road Not Taken". One road goes home, the
+  other to a random project. Its trees are the only yellow, and it carries its own styles.
 - **Lines**: thin rules between rows. No shadows or badges. Only About me uses tiles and tags.
 - **Home**: name, short bio, buttons, three tabs (Projects, Experience, About me), then one row per item:
   name, one line, small picture. The tabs stay in reach at the top while the list scrolls.
