@@ -172,7 +172,7 @@ const SITE = {
     {
       title: "Coins & Connections", dates: "Nov 2023 – 2026", role: "Co-founder",
       logo: "assets/logos/coins-and-connections.webp",
-      text: "Ran free money workshops for 100+ young people.",
+      text: "Ran free financial literacy workshops for 100+ young people.",
     },
   ],
 
