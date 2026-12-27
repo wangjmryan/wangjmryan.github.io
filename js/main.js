@@ -376,7 +376,7 @@
     const img = () => h("button", { class: "full", "aria-label": "Enlarge photo: " + m.alt, onclick: () => enlarge(m) },
       h("img", { src: m.image, alt: "" }));
     return h("figure", { style: m.ratio && "--ratio: " + m.ratio },
-      m.model ? modelViewer(m.model, m.alt, img)
+      m.model ? modelViewer(m.model, m.alt, img, m.runs && STIRLING)
         : m.video ? player(m)
           : img(),
       m.caption && h("figcaption", null, m.caption));
@@ -397,8 +397,9 @@
 
   // A binary STL drawn with plain WebGL in light grey with thin outlines, turning slowly;
   // drag to turn it. No WebGL or no file: show the fallback pictures instead.
-  function modelViewer(url, alt, fallback) {
-    const canvas = h("canvas", { class: "model", role: "img", tabindex: "0", "aria-label": alt + ". Drag, or use the arrow keys, to turn it." });
+  // With an engine (js/stirling.js), dragging its wheel runs it.
+  function modelViewer(url, alt, fallback, engine) {
+    const canvas = h("canvas", { class: "model", role: "img", tabindex: "0", "aria-label": alt + ". Drag, or use the " + (engine ? "left and right arrow keys, to turn it. Drag the wheel, or use the up and down arrow keys, to run it." : "arrow keys, to turn it.") });
     const fig = h("div", null, canvas);
     const gl = canvas.getContext("webgl");
     if (!gl) return fallback();
@@ -427,8 +428,11 @@
 
       // Outline every edge where two faces meet at more than 30°.
       const lines = [], open = new Map();
+      const parts = (engine ? engine.parts : [[0]]).map(([start, move]) => ({ start, move }));
       const key = (i) => pos[i].toFixed(4) + "," + pos[i + 1].toFixed(4) + "," + pos[i + 2].toFixed(4);
       for (let t = 0; t < n * 9; t += 9) {
+        const part = parts.find((p) => p.start === t / 9);
+        if (part) { part.line = lines.length / 3; open.clear(); }     // parts that touch aren't joined
         for (let k = 0; k < 9; k += 3) {
           const a = t + k, b = t + (k + 3) % 9, ka = key(a), kb = key(b);
           const id = ka < kb ? ka + "|" + kb : kb + "|" + ka, other = open.get(id);
@@ -439,11 +443,13 @@
         }
       }
 
+      parts.forEach((p, i) => { p.end = parts[i + 1]?.start ?? n; p.lineEnd = parts[i + 1]?.line ?? lines.length / 3; });
+
       const shader = (type, src) => { const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); return sh; };
       const prog = gl.createProgram();
       gl.attachShader(prog, shader(gl.VERTEX_SHADER,
-        "attribute vec3 p,n;uniform mat4 mv,pr;varying vec3 vn;" +
-        "void main(){vn=mat3(mv)*n;gl_Position=pr*mv*vec4(p,1.);}"));
+        "attribute vec3 p,n;uniform mat4 mv,pr,part;varying vec3 vn;" +
+        "void main(){vn=mat3(mv)*mat3(part)*n;gl_Position=pr*mv*part*vec4(p,1.);}"));
       gl.attachShader(prog, shader(gl.FRAGMENT_SHADER,
         "precision mediump float;uniform float line;varying vec3 vn;" +
         "void main(){float d=max(dot(normalize(vn),normalize(vec3(-.45,.75,.5))),0.);" +
@@ -459,19 +465,82 @@
       gl.polygonOffset(1, 1);
       const u = (name) => gl.getUniformLocation(prog, name);
 
+      // A part's move as a matrix, in the model's scaled and centred units.
+      const partMatrix = ({ turn, from, to }) => {
+        const co = Math.cos(turn), si = Math.sin(turn), X = (v) => (v - c[0]) / r, Z = (v) => (v - c[2]) / r;
+        return [co, 0, si, 0, 0, 1, 0, 0, -si, 0, co, 0,
+          X(to[0]) - co * X(from[0]) + si * Z(from[1]), 0, Z(to[1]) - si * X(from[0]) - co * Z(from[1]), 1];
+      };
+      const still = partMatrix({ turn: 0, from: [0, 0], to: [0, 0] });
+
       let yaw = 0.6, last = 0, dragX = null;
-      canvas.addEventListener("pointerdown", (e) => { dragX = e.clientX; canvas.setPointerCapture(e.pointerId); });
-      canvas.addEventListener("pointermove", (e) => { if (dragX !== null) { yaw += (e.clientX - dragX) * 0.01; dragX = e.clientX; } });
-      canvas.addEventListener("pointerup", () => { dragX = null; });
-      canvas.addEventListener("pointercancel", () => { dragX = null; });
+      canvas.addEventListener("pointerdown", (e) => { grip = engine && grab(e); dragX = e.clientX; canvas.setPointerCapture(e.pointerId); });
+      canvas.addEventListener("pointermove", (e) => {
+        if (dragX === null) return;
+        if (grip) pull(e); else yaw += (e.clientX - dragX) * 0.01;
+        dragX = e.clientX;
+      });
+      const release = (e) => { if (grip && (reduceMotion.matches || e.timeStamp - grip.time > 80)) speed = 0; dragX = grip = null; };
+      canvas.addEventListener("pointerup", release);
+      canvas.addEventListener("pointercancel", release);
+      canvas.addEventListener("touchstart", (e) => { if (grip) e.preventDefault(); }, { passive: false });     // on the wheel, up and down turns it instead of scrolling
       canvas.addEventListener("keydown", (e) => {
         const step = { ArrowLeft: -0.2, ArrowRight: 0.2 }[e.key];
-        if (step) { yaw += step; e.preventDefault(); }
+        const spin = engine && { ArrowUp: 0.2, ArrowDown: -0.2 }[e.key];
+        if (step) yaw += step;
+        if (spin) { wheel += spin; speed = 0; }
+        if (step || spin) e.preventDefault();
       });
+
+      // The engine's wheel: its angle, and its speed in radians per ms. It starts with a push, then slows down.
+      let wheel = 0, speed = engine && !reduceMotion.matches ? -0.004 : 0, grip = null;
+
+      // Where a spot on the wheel is on the canvas, and how far away.
+      function spot(angle, radius) {
+        const { axis, y } = engine.wheel, rad = radius * engine.wheel.radius;
+        const px = (axis[0] + rad * Math.cos(angle) - c[0]) / r, py = (y - c[1]) / r, pz = (axis[1] + rad * Math.sin(angle) - c[2]) / r;
+        const m = view(), at = (k) => m[k] * px + m[4 + k] * py + m[8 + k] * pz + m[12 + k];
+        const scale = canvas.clientHeight / 2 / Math.tan(0.3) / -at(2);
+        return { x: canvas.clientWidth / 2 + at(0) * scale, y: canvas.clientHeight / 2 - at(1) * scale, far: -at(2) };
+      }
+      // The spot on the wheel under the pointer, if any. Side on, the near half wins.
+      function grab(e) {
+        let best = null, least = Infinity;
+        for (const radius of [0.25, 0.5, 0.75, 1]) for (let angle = 0; angle < 6.28; angle += 0.2) {
+          const s = spot(angle, radius), away = Math.hypot(s.x - e.offsetX, s.y - e.offsetY), score = away + s.far * 30;
+          if (away < 22 && score < least) { least = score; best = { angle, radius, dx: e.offsetX - s.x, dy: e.offsetY - s.y, time: e.timeStamp }; }
+        }
+        if (best) speed = 0;
+        return best;
+      }
+      // Turn the wheel so that spot follows the pointer.
+      function pull(e) {
+        const a = spot(grip.angle, grip.radius), b = spot(grip.angle + 0.01, grip.radius);
+        const tx = (b.x - a.x) * 100, ty = (b.y - a.y) * 100;     // px it moves per radian
+        const off = (e.offsetX - grip.dx - a.x) * tx + (e.offsetY - grip.dy - a.y) * ty;
+        const turn = Math.max(-0.5, Math.min(0.5, off / Math.max(tx * tx + ty * ty, 1600)));
+        wheel += turn;
+        grip.angle += turn;
+        const now = turn / Math.max(e.timeStamp - grip.time, 4);
+        speed = Math.max(-0.02, Math.min(0.02, speed * 0.6 + now * 0.4));
+        grip.time = e.timeStamp;
+      }
+
+      // Model is Z-up: turn about Z, stand it up, tip it 20° towards the viewer, move it back.
+      function view() {
+        const cy = Math.cos(yaw), sy = Math.sin(yaw), ct = Math.cos(0.35), st = Math.sin(0.35);
+        return [
+          cy, sy * st, -sy * ct, 0,
+          -sy, cy * st, -cy * ct, 0,
+          0, ct, st, 0,
+          0, 0, -3.2, 1];
+      }
 
       function frame(now) {
         if (!canvas.isConnected) return;              // the popout closed or changed
-        if (dragX === null && !reduceMotion.matches) yaw += Math.min(now - last, 50) * 0.0003;
+        const ms = Math.min(now - last, 50);
+        if (dragX === null && !reduceMotion.matches) yaw += ms * 0.0003;
+        if (!grip) { wheel += speed * ms; speed *= Math.exp(-ms / 2500); }
         last = now;
         const dpr = window.devicePixelRatio || 1;
         const w = Math.round(canvas.clientWidth * dpr), ht = Math.round(canvas.clientHeight * dpr);
@@ -479,21 +548,20 @@
         gl.viewport(0, 0, w, ht);
         gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        // Model is Z-up: turn about Z, stand it up, tip it 20° towards the viewer, move it back.
-        const cy = Math.cos(yaw), sy = Math.sin(yaw), ct = Math.cos(0.35), st = Math.sin(0.35);
-        gl.uniformMatrix4fv(u("mv"), false, [
-          cy, sy * st, -sy * ct, 0,
-          -sy, cy * st, -cy * ct, 0,
-          0, ct, st, 0,
-          0, 0, -3.2, 1]);
+        gl.uniformMatrix4fv(u("mv"), false, view());
         const f = 1 / Math.tan(0.3), a = w / ht;
         gl.uniformMatrix4fv(u("pr"), false, [f / a, 0, 0, 0, 0, f, 0, 0, 0, 0, -1.06, -1, 0, 0, -0.62, 0]);
+        const pose = engine ? engine.pose(wheel) : {};
+        const draw = (mode, from, to, per) => parts.forEach((p) => {
+          gl.uniformMatrix4fv(u("part"), false, pose[p.move] ? partMatrix(pose[p.move]) : still);
+          gl.drawArrays(mode, p[from] * per, (p[to] - p[from]) * per);
+        });
         use("p", posB); use("n", norB);
         gl.uniform1f(u("line"), 0);
-        gl.drawArrays(gl.TRIANGLES, 0, n * 3);
+        draw(gl.TRIANGLES, "start", "end", 3);
         use("p", lineB); gl.disableVertexAttribArray(gl.getAttribLocation(prog, "n"));
         gl.uniform1f(u("line"), 1);
-        gl.drawArrays(gl.LINES, 0, lines.length / 3);
+        draw(gl.LINES, "line", "lineEnd", 1);
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);

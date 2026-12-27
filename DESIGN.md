@@ -23,5 +23,5 @@ else stays quiet. Chosen by Ryan in December 2026.
 - **Links**: one arrow means another page, which opens in a new tab. Two arrows
   mean a popout here.
 - **Motion**: the popout rises in, the tab highlight slides and new content fades
-  in, all in under 300ms. Sisyphus, hidden on the triathlon bars, is the one
-  exception. Nothing moves with reduced motion on.
+  in, all in under 300ms. The exceptions are Sisyphus, hidden on the
+  triathlon bars, and the 3D models. Nothing moves with reduced motion on.
