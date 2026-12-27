@@ -44,7 +44,7 @@ const SITE = {
       slug: "rov", title: "Underwater ROV", status: "In progress",
       hook: "The frame, cable clamp and float enclosure for a competition ROV.",
       thumb: "assets/thumbs/rov.webp",
-      team: "Waterloo Underwater Technology Team", role: "Mechanical team member, 2026 – present",
+      team: "[Waterloo Underwater Technology Team](https://wutt.info/)", role: "Mechanical team member, 2026 – present",
       skills: ["Mechanical", "Robotics"], tools: "Onshape, Aluminum extrusion, Bandsaw",
       text: "I'm working on an ROV for the [MATE ROV Competition](https://materovcompetition.org).",
       points: [
@@ -54,7 +54,7 @@ const SITE = {
       ],
       pair: true, show: 3,
       media: [
-        { image: "assets/wutt_rov_frame.webp", alt: "The ROV on a workshop floor: an aluminum-extrusion frame around a clear electronics tube, with Blue Robotics thrusters at the corners", caption: "ROV during assembly", ratio: "575 / 620" },
+        { image: "assets/wutt_rov_thrusters.webp", alt: "The ROV on a shelf: an aluminum-extrusion frame around a clear electronics tube, with cables running out of it and blue thrusters on both sides", caption: "ROV during assembly" },
         { image: "assets/wutt_rov_cad.webp", alt: "CAD model of the whole ROV: an aluminum-extrusion frame with pink foam on top, blue thrusters, a clear electronics tube and a gripper at the front", caption: "The team's CAD of the full ROV", ratio: "640 / 451" },
         { model: "assets/wutt_clamp.stl", image: "assets/wutt_clamp_cad.webp", alt: "CAD render of the two-piece cable clamp: a block with a rounded channel for the cable and slots through its sides, on a lower piece shaped to sit in the frame's channel", caption: "My cable clamp. Drag to turn it", ratio: "2 / 1" },
       ],
@@ -145,7 +145,7 @@ const SITE = {
   // see-through background; oneColour lets it turn white in dark mode.
   experience: [
     {
-      title: "Waterloo Underwater Technology Team", dates: "Sep 2026 – now", role: "Mechanical team",
+      title: "[Waterloo Underwater Technology Team](https://wutt.info/)", dates: "Sep 2026 – now", role: "Mechanical team",
       logo: "assets/logos/wutt.webp",
       text: "Built our [underwater ROV](#rov)'s frame. Now designing a float.",
     },
