@@ -152,9 +152,8 @@ main { margin-top: clamp(1.25rem, 3.5vw, 2.5rem); }
 .item b { align-self: end; font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.15; letter-spacing: -0.02em; }
 .item span { grid-column: 1; align-self: start; color: var(--muted); line-height: 1.4; }
 .item img { grid-column: 2; grid-row: 1 / 3; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
-.item small { display: block; margin: 0.15rem 0; color: var(--muted); font-size: 0.8125rem; font-weight: 400; line-height: 1.4; letter-spacing: 0; }
+.item small { display: block; margin: 0.15rem 0; color: var(--muted); font-size: 0.9375rem; font-weight: 400; line-height: 1.4; letter-spacing: 0; }
 .item:not(:has(img)) { grid-template-columns: 1fr; }   /* no picture: text takes the full width */
-.item em { color: var(--ink); font-style: normal; }
 .item b { transition: color 160ms; }
 a.item:hover b { color: var(--accent); }
 @media (min-width: 56rem) {     /* name, line and picture side by side; the line starts level with the intro */
@@ -168,7 +167,7 @@ a.item:hover b { color: var(--accent); }
 .item.job { grid-template-columns: 3.5rem 1fr; gap: 0 1.25rem; }
 .job img { grid-column: 1; align-self: start; width: 3.5rem; height: 3rem; aspect-ratio: auto; object-fit: contain; border-radius: 0; }
 .job b, .job span { grid-column: 2; }
-.job span { margin-top: 0.3rem; }
+.job span { margin-top: 0.3rem; color: var(--ink); }
 .job b a { text-decoration: none; }
 [data-mode="dark"] .job img { filter: brightness(1.3); }      /* some logos are dark on their own */
 [data-mode="dark"] .job .one-colour { filter: brightness(0) invert(1); }
