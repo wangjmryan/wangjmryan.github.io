@@ -143,7 +143,7 @@ main { margin-top: clamp(1.25rem, 3.5vw, 2.5rem); }
 .items li { border-top: 1px solid var(--rule); }
 .item {
   display: grid;
-  grid-template-columns: 1fr clamp(5rem, 28vw, 7rem);
+  grid-template-columns: 1fr 6rem;
   gap: 0.15rem 1.25rem;
   align-items: center;
   padding: 0.7rem 0;
@@ -158,7 +158,7 @@ main { margin-top: clamp(1.25rem, 3.5vw, 2.5rem); }
 .item b { transition: color 160ms; }
 a.item:hover b { color: var(--accent); }
 @media (min-width: 56rem) {     /* name, line and picture side by side; the line starts level with the intro */
-  .item, .item:not(:has(img)) { grid-template-columns: 1fr calc(50% - 13.5rem) 10rem; gap: 0 1.5rem; min-height: 5rem; }
+  .item, .item:not(:has(img)) { grid-template-columns: 1fr calc(50% - 10.5rem) 7rem; gap: 0 1.5rem; min-height: 5rem; }
   .item b, .item span { align-self: center; grid-row: 1; }
   .item span { grid-column: 2; }
   .item img { grid-column: 3; grid-row: 1; }
