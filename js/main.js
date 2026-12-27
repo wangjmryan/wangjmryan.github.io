@@ -68,9 +68,10 @@
     projects: () => SITE.projects.map((p) => h("a", { class: "item", href: "#" + p.slug },
       h("b", null, p.title), h("span", null, p.hook),
       p.media && h("img", { src: p.thumb || p.media[0].image, alt: "", width: 112, height: 84 }))),
-    experience: () => SITE.experience.map((e) => h("div", { class: "item job" },
-      e.logo && h("img", { class: e.oneColour && "one-colour", src: e.logo, alt: "" }),
-      h("b", null, e.title, h("small", null, e.dates)), h("span", null, h("em", null, e.role), " ", e.text))),
+    experience: () => ["Now", "Before"].flatMap((when) => [h("h2", { class: "when" }, when),
+      ...SITE.experience.filter((e) => e.dates.endsWith("now") === (when === "Now")).map((e) => h("div", { class: "item job" },
+        e.logo && h("img", { class: e.oneColour && "one-colour", src: e.logo, alt: "" }),
+        h("b", null, e.title, h("small", null, h("em", null, e.role), " · ", e.dates)), h("span", null, e.text)))]),
     about: () => SITE.aboutMe.map((t) => t.image ? figure(t) : tile(t)),
   };
 

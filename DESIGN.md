@@ -13,7 +13,7 @@ else stays quiet. Chosen by Ryan in December 2026.
 - **Lines**: thin rules between rows. No shadows or badges. Only About me uses tiles.
 - **Bubbles**: interests, and each project's skills (filled) and tools (outlined). They aren't links.
 - **Home**: name, short bio, buttons, three tabs (Projects, Experience, About me), then one row per item:
-  name, one line, small picture. The tabs stay in reach at the top while the list scrolls.
+  name, one line, small picture. Experience is split into Now and Before. The tabs stay in reach at the top while the list scrolls.
 - **Buttons**: the résumé is the only filled button, because it's what recruiters
   want most. Everything else is a 44px icon with a label that shows on hover and
   is read out by screen readers.
