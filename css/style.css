@@ -255,8 +255,9 @@ a.tile:hover b { color: var(--accent); }
 .verse:hover small { color: var(--accent-on-ink); opacity: 1; }
 .verse:hover::after { background: var(--accent-on-ink); }
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.tags span { padding: 0.2rem 0.7rem; border: 1px solid var(--rule); border-radius: 1rem; font-size: 0.9375rem; line-height: 1.4; transition: color 160ms, border-color 160ms; }
+.tags :is(span, li) { padding: 0.2rem 0.7rem; border: 1px solid var(--rule); border-radius: 1rem; font-size: 0.9375rem; line-height: 1.4; transition: color 160ms, border-color 160ms; }
 .tags span:hover { border-color: currentColor; color: var(--accent); }
+.tags .skill { border-color: transparent; background: color-mix(in srgb, var(--ink) 9%, transparent); }
 .verse span { font-size: 1.1875rem; line-height: 1.6; white-space: pre-line; mask-image: linear-gradient(#000 50%, transparent); }
 .verse small { margin-top: auto; color: inherit; opacity: 0.75; }
 .tiles figure { display: flex; flex-direction: column; height: 100%; }
@@ -359,9 +360,10 @@ details[open] > summary::after { transform: translateY(0.12rem) rotate(225deg); 
 .points li { position: relative; padding-left: 1.25rem; }
 .points li + li { margin-top: 0.5rem; }
 .points li::before { content: ""; position: absolute; left: 0.1rem; top: 0.75em; width: 0.5rem; border-top: 1px solid var(--muted); }
-.facts { margin-top: 1.5rem; font-size: 0.9375rem; }
-.facts div { display: grid; grid-template-columns: 4.5rem 1fr; padding: 0.2rem 0; }
-.facts dt { color: var(--muted); }
+.byline { margin-bottom: 1rem; color: var(--muted); font-size: 0.9375rem; }
+.pop .tags { margin-top: 1.5rem; }
+.code { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin-top: 1.25rem; padding: 0 1.1rem 0 0.9rem; border: 1px solid var(--ink); border-radius: 1.375rem; text-decoration: none; }
+.code:hover { border-color: currentColor; }
 
 /* 6. Motion --------------------------------------------------------------- */
 

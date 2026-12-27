@@ -15,8 +15,8 @@
       hook: "One line on what it is.",
       status: "In progress",             // leave out when it's finished
       team: "...", role: "...",          // for team projects
-      skills: ["Electronics"],           // shown in the popout
-      tools: "Altium, soldering iron",
+      skills: ["Electronics"],           // filled bubbles in the popout
+      tools: "Altium, Soldering iron",    // outlined bubbles, split at each comma
       code: "https://github.com/...",
       text: "Why you made it and what you did.",
       points: ["Specific things you did."],
@@ -45,8 +45,8 @@ const SITE = {
       hook: "The frame, cable clamp and float enclosure for a competition ROV.",
       thumb: "assets/thumbs/rov.webp",
       team: "Waterloo Underwater Technology Team", role: "Mechanical team member, 2026 – present",
-      skills: ["Mechanical", "Robotics"], tools: "Aluminum extrusion, bandsaw, Onshape",
-      text: "I'm part of the mechanical team at Waterloo Underwater Technology Team, where I'm working on an ROV for the [MATE ROV Competition](https://materovcompetition.org).",
+      skills: ["Mechanical", "Robotics"], tools: "Onshape, Aluminum extrusion, Bandsaw",
+      text: "I'm working on an ROV for the [MATE ROV Competition](https://materovcompetition.org).",
       points: [
         "Fabricated all 19 aluminum-extrusion members of our ROV frame: cutting, finishing and assembly.",
         "Designed a two-piece cable-management clamp in Onshape to attach to the frame and keep wiring in place.",
