@@ -162,7 +162,7 @@ const SITE = {
     {
       title: "[Lifeguard and swim instructor](https://www.newmarket.ca/swimming)", dates: "Jul 2025 – Nov 2026", role: "Town of Newmarket, Champion Swimming",
       logo: "assets/logos/newmarket.webp", oneColour: true,
-      text: "Taught 60+ young people to swim.",
+      text: "Taught 60+ youth to swim.",
     },
     {
       title: "Central York Leadership Group", dates: "Nov 2023 – Jun 2026", role: "Co-president",
@@ -172,7 +172,7 @@ const SITE = {
     {
       title: "Coins & Connections", dates: "Nov 2023 – 2026", role: "Co-founder",
       logo: "assets/logos/coins-and-connections.webp",
-      text: "Ran free financial literacy workshops for 100+ young people.",
+      text: "Ran free financial literacy workshops for 100+ youth.",
     },
   ],
 
