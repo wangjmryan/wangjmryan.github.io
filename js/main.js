@@ -364,11 +364,11 @@
   }
 
   // The first picture shows, or the first two side by side with pair: true;
-  // any others wait behind a line that opens.
+  // any others wait behind a line that opens. show: 3 keeps a third out, below the pair.
   function media(p) {
     if (!p.media) return null;
-    const n = p.pair ? 2 : 1, rest = p.media.slice(n);
-    return h("div", { class: "media" }, h("div", { class: p.pair && "pair" }, p.media.slice(0, n).map((m) => figure(m, p))), rest.length > 0 && h("details", null,
+    const row = p.pair ? 2 : 1, n = p.show || row, rest = p.media.slice(n);
+    return h("div", { class: "media" }, h("div", { class: p.pair && "pair" }, p.media.slice(0, row).map((m) => figure(m, p))), p.media.slice(row, n).map((m) => figure(m, p)), rest.length > 0 && h("details", null,
       h("summary", null, rest.length + " more " + (rest.every((m) => m.video) ? "video" : "picture") + (rest.length > 1 ? "s" : "")), h("div", { class: p.pair && "pair" }, rest.map((m) => figure(m, p)))));
   }
 
