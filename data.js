@@ -22,6 +22,7 @@
       points: ["Specific things you did."],
       thumb: "assets/thumbs/power-board.webp",   // a small crop for the home page, 240x180; without it, the first photo
       pair: true,                        // show the first two photos side by side
+      show: 3,                           // how many show before the rest fold away; without it, 1, or 2 with pair
       media: [                           // the first one shows; the rest fold away
         { image: "assets/board.webp", alt: "What the photo shows", caption: "A few words" },
         { image: "assets/wide.webp", alt: "...", ratio: "16 / 9" },       // photos are cropped to 4:3 unless you give their shape
@@ -36,7 +37,7 @@
    ========================================================================== */
 
 const SITE = {
-  updated: "23 December 2026",   // shown at the bottom of the page
+  updated: "27 December 2026",   // shown at the bottom of the page
 
   projects: [
     {
@@ -51,11 +52,11 @@ const SITE = {
         "Designed a two-piece cable-management clamp in Onshape to attach to the frame and keep wiring in place.",
         "Currently designing a modular enclosure in Onshape for a vertical-profiling float.",
       ],
-      pair: true,
+      pair: true, show: 3,
       media: [
         { image: "assets/wutt_rov_frame.webp", alt: "The ROV on a workshop floor: an aluminum-extrusion frame around a clear electronics tube, with Blue Robotics thrusters at the corners", caption: "ROV during assembly", ratio: "575 / 620" },
         { image: "assets/wutt_rov_cad.webp", alt: "CAD model of the whole ROV: an aluminum-extrusion frame with pink foam on top, blue thrusters, a clear electronics tube and a gripper at the front", caption: "The team's CAD of the full ROV", ratio: "640 / 451" },
-        { image: "assets/wutt_clamp_cad.webp", alt: "CAD render of the two-piece cable clamp: a block with a rounded channel for the cable and slots through its sides, on a lower piece shaped to sit in the frame's channel", caption: "My cable clamp in CAD" },
+        { model: "assets/wutt_clamp.stl", image: "assets/wutt_clamp_cad.webp", alt: "CAD render of the two-piece cable clamp: a block with a rounded channel for the cable and slots through its sides, on a lower piece shaped to sit in the frame's channel", caption: "My cable clamp. Drag to turn it", ratio: "2 / 1" },
       ],
     },
     {
@@ -103,15 +104,6 @@ const SITE = {
       ],
     },
     {
-      slug: "stirling", title: "Stirling engine CAD",
-      hook: "A 15-part Stirling engine assembly modelled in Onshape.",
-      thumb: "assets/thumbs/stirling.webp",
-      skills: ["Mechanical"], tools: "Onshape",
-      text: "Modelled the engine in Onshape by following a step-by-step tutorial. This was a CAD exercise; I haven't built the physical engine.",
-      points: ["15 parts across 5 part studios.", "12 mates connecting the piston, displacer and flywheel."],
-      media: [{ model: "assets/stirling_engine.stl", image: "assets/stirling_engine.webp", alt: "CAD render of the Stirling engine assembly", caption: "Drag to turn it" }],
-    },
-    {
       slug: "marsivity", title: "Marsivity",
       hook: "A Mars survival game built with NASA data for the NASA Space Apps Challenge.",
       thumb: "assets/thumbs/marsivity.webp",
@@ -139,6 +131,15 @@ const SITE = {
       code: "https://github.com/wangjmryan/baseline",
       text: "I built this to get a better picture of how I'm recovering and training for my first sprint triathlon. It syncs Garmin data into SQLite and uses Gemini to log meals from photos.",
       media: [{ image: "assets/garmin_today.webp", alt: "Today tab showing sleep, recovery, bedtime and a suggested workout using sample data", caption: "Today tab, sample data", ratio: "1400 / 984" }],
+    },
+    {
+      slug: "stirling", title: "Stirling engine CAD",
+      hook: "A 15-part Stirling engine assembly modelled in Onshape.",
+      thumb: "assets/thumbs/stirling.webp",
+      skills: ["Mechanical"], tools: "Onshape",
+      text: "Modelled the engine in Onshape by following a step-by-step tutorial. This was a CAD exercise; I haven't built the physical engine.",
+      points: ["15 parts across 5 part studios.", "12 mates connecting the piston, displacer and flywheel."],
+      media: [{ model: "assets/stirling_engine.stl", image: "assets/stirling_engine.webp", alt: "CAD render of the Stirling engine assembly", caption: "Drag to turn it", ratio: "1 / 1" }],
     },
   ],
 

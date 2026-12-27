@@ -364,11 +364,11 @@
   }
 
   // The first picture shows, or the first two side by side with pair: true;
-  // any others wait behind a line that opens.
+  // any others wait behind a line that opens. show: 3 keeps a third out, below the pair.
   function media(p) {
     if (!p.media) return null;
-    const n = p.pair ? 2 : 1, rest = p.media.slice(n);
-    return h("div", { class: "media" }, h("div", { class: p.pair && "pair" }, p.media.slice(0, n).map((m) => figure(m, p))), rest.length > 0 && h("details", null,
+    const row = p.pair ? 2 : 1, n = p.show || row, rest = p.media.slice(n);
+    return h("div", { class: "media" }, h("div", { class: p.pair && "pair" }, p.media.slice(0, row).map((m) => figure(m, p))), p.media.slice(row, n).map((m) => figure(m, p)), rest.length > 0 && h("details", null,
       h("summary", null, rest.length + " more " + (rest.every((m) => m.video) ? "video" : "picture") + (rest.length > 1 ? "s" : "")), h("div", { class: p.pair && "pair" }, rest.map((m) => figure(m, p)))));
   }
 
@@ -376,7 +376,7 @@
     const img = () => h("button", { class: "full", "aria-label": "Enlarge photo: " + m.alt, onclick: () => enlarge(m) },
       h("img", { src: m.image, alt: "" }));
     return h("figure", { style: m.ratio && "--ratio: " + m.ratio },
-      m.model ? modelViewer(m.model, p.title, img)
+      m.model ? modelViewer(m.model, m.alt, img)
         : m.video ? player(m)
           : img(),
       m.caption && h("figcaption", null, m.caption));
@@ -397,8 +397,8 @@
 
   // A binary STL drawn with plain WebGL in light grey with thin outlines, turning slowly;
   // drag to turn it. No WebGL or no file: show the fallback pictures instead.
-  function modelViewer(url, title, fallback) {
-    const canvas = h("canvas", { class: "model", role: "img", tabindex: "0", "aria-label": "3D model of the " + title + ". Drag, or use the arrow keys, to turn it." });
+  function modelViewer(url, alt, fallback) {
+    const canvas = h("canvas", { class: "model", role: "img", tabindex: "0", "aria-label": alt + ". Drag, or use the arrow keys, to turn it." });
     const fig = h("div", null, canvas);
     const gl = canvas.getContext("webgl");
     if (!gl) return fallback();
