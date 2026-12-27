@@ -169,6 +169,7 @@ a.item:hover b { color: var(--accent); }
 .job b, .job span { grid-column: 2; }
 .job span { margin-top: 0.3rem; color: var(--ink); }
 .job b a { text-decoration: none; }
+.job em { color: var(--ink); font-style: normal; font-weight: 600; }     /* the role stands out from the dates */
 [data-mode="dark"] .job img { filter: brightness(1.3); }      /* some logos are dark on their own */
 [data-mode="dark"] .job .one-colour { filter: brightness(0) invert(1); }
 @media (min-width: 56rem) {
