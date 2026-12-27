@@ -376,7 +376,7 @@
     const img = () => h("button", { class: "full", "aria-label": "Enlarge photo: " + m.alt, onclick: () => enlarge(m) },
       h("img", { src: m.image, alt: "" }));
     return h("figure", { style: m.ratio && "--ratio: " + m.ratio },
-      m.model ? modelViewer(m.model, p.title, img)
+      m.model ? modelViewer(m.model, m.alt, img)
         : m.video ? player(m)
           : img(),
       m.caption && h("figcaption", null, m.caption));
@@ -397,8 +397,8 @@
 
   // A binary STL drawn with plain WebGL in light grey with thin outlines, turning slowly;
   // drag to turn it. No WebGL or no file: show the fallback pictures instead.
-  function modelViewer(url, title, fallback) {
-    const canvas = h("canvas", { class: "model", role: "img", tabindex: "0", "aria-label": "3D model of the " + title + ". Drag, or use the arrow keys, to turn it." });
+  function modelViewer(url, alt, fallback) {
+    const canvas = h("canvas", { class: "model", role: "img", tabindex: "0", "aria-label": alt + ". Drag, or use the arrow keys, to turn it." });
     const fig = h("div", null, canvas);
     const gl = canvas.getContext("webgl");
     if (!gl) return fallback();
