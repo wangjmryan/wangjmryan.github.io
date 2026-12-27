@@ -139,7 +139,7 @@ const SITE = {
       skills: ["Mechanical"], tools: "Onshape",
       text: "Modelled the engine in Onshape by following a step-by-step tutorial. This was a CAD exercise; I haven't built the physical engine.",
       points: ["15 parts across 5 part studios.", "12 mates connecting the piston, displacer and flywheel."],
-      media: [{ model: "assets/stirling_engine.stl", image: "assets/stirling_engine.webp", alt: "CAD render of the Stirling engine assembly", caption: "Drag to turn it", ratio: "1 / 1" }],
+      media: [{ model: "assets/stirling_engine.stl", runs: true, image: "assets/stirling_engine.webp", alt: "CAD render of the Stirling engine assembly", caption: "Drag the wheel to run it, or anywhere else to turn it", ratio: "1 / 1" }],
     },
   ],
 
