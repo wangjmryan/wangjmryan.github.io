@@ -13,7 +13,7 @@ browser to see it; merging to `main` publishes it.
 3. Put its photos in `assets/`, about 1600px wide at most (phones take huge
    photos), and list them under `media`. The first one shows; the rest fold away
    behind "2 more pictures". Photos are cropped to 4:3 unless you give their `ratio`.
-4. For a sharp little picture on the home page, add a 240x180 crop as `thumb`.
+4. For a sharp little picture on the home page, add a 480x360 crop as `thumb`.
    Without one, the first photo is used.
 
 That's all. The home page row, the popout and its link follow by

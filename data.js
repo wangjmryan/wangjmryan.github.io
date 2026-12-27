@@ -20,7 +20,7 @@
       code: "https://github.com/...",
       text: "Why you made it and what you did.",
       points: ["Specific things you did."],
-      thumb: "assets/thumbs/power-board.webp",   // a small crop for the home page, 240x180; without it, the first photo
+      thumb: "assets/thumbs/power-board.webp",   // a small crop for the home page, 480x360; without it, the first photo
       pair: true,                        // show the first two photos side by side
       show: 3,                           // how many show before the rest fold away; without it, 1, or 2 with pair
       media: [                           // the first one shows; the rest fold away

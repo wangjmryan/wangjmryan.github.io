@@ -67,7 +67,7 @@
   const TABS = {
     projects: () => SITE.projects.map((p) => h("a", { class: "item", href: "#" + p.slug },
       h("b", null, p.title), h("span", null, p.hook),
-      p.media && h("img", { src: p.thumb || p.media[0].image, alt: "", width: 80, height: 60 }))),
+      p.media && h("img", { src: p.thumb || p.media[0].image, alt: "", width: 160, height: 120 }))),
     experience: () => SITE.experience.map((e) => h("div", { class: "item job" },
       e.logo && h("img", { class: e.oneColour && "one-colour", src: e.logo, alt: "" }),
       h("b", null, e.title, h("small", null, e.dates)), h("span", null, h("em", null, e.role), " ", e.text))),
