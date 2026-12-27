@@ -31,7 +31,7 @@
     },
 
    - Projects show in the order they're listed: strongest first.
-   - Links work in text, points, team and captions: [the words](https://the-url).
+   - Links work in text, points, team and captions: [the words](https://the-url). **Words** are bold.
      Not in the hook, since the whole row is already a link.
    - Keep a comma after every item in a list.
    ========================================================================== */
@@ -65,13 +65,12 @@ const SITE = {
       thumb: "assets/thumbs/robot-navigation.webp",
       skills: ["Robotics", "Software"], tools: "ROS 2, C++, Docker, Gazebo, Foxglove",
       code: "https://github.com/wangjmryan/wato_asd_training",
-      text: "I did this for [WATonomous](https://www.watonomous.ca)'s autonomous software bootcamp. You click a goal on the map, and the robot plans a path around the obstacles and drives there. I built it together with AI, starting from WATonomous's [training repo](https://github.com/WATonomous/wato_asd_training) and following their guide.",
+      text: "I did this for [WATonomous](https://www.watonomous.ca)'s autonomous software bootcamp. I built it together with AI, starting from their [training repo](https://github.com/WATonomous/wato_asd_training) and following their guide.",
       points: [
-        "Costmap: turns each lidar scan into a grid of what's around the robot, with extra cost near obstacles.",
-        "Map memory: adds those grids to one map as the robot moves. It never forgets, so an obstacle that moved would leave a \"ghost wall\" behind.",
-        "Planner: uses A* search to find a path to the goal, and keeps replanning on the way.",
-        "Control: steers towards a point a little further along the path (pure pursuit).",
-        "The robot kept clipping walls, so I tuned the planner to keep it further away from them.",
+        "**Costmap**: turns each lidar scan into a grid, with extra cost near obstacles.",
+        "**Map memory**: joins those grids into one map. It never forgets, so an obstacle that moved would leave a \"ghost wall\" behind.",
+        "**Planner**: finds a path to the goal with A* search, and keeps replanning. The robot kept clipping walls, so I tuned this to stay further away.",
+        "**Control**: steers towards a point a little further along the path (pure pursuit).",
       ],
       media: [{ video: "assets/robot_navigation.mp4", image: "assets/robot_navigation.webp", alt: "Top-down view of the simulated robot following a green path around obstacles", caption: "4x speed. Green is the planned path; pink and purple are areas to avoid.", ratio: "1 / 1" }],
     },
@@ -80,7 +79,7 @@ const SITE = {
       hook: "A Raspberry Pi Pico handheld with my own version of the Chrome Dino game.",
       thumb: "assets/thumbs/cyberdeck.webp",
       skills: ["Electronics", "Software"], tools: "Raspberry Pi Pico, OLED (I2C), C++, Arduino IDE",
-      text: "I started this at a [PRISM Collective](https://prismcollective.ca) cyberdeck workshop and continued working on it afterwards. I wired the components, wrote the game in C++, and tested and debugged it directly on the device.",
+      text: "I started this at a [PRISM Collective](https://prismcollective.ca) cyberdeck workshop and kept working on it afterwards. I wired it, wrote the game in C++ and debugged it on the device.",
       points: [
         "Added a startup self-test and support for two common OLED controllers.",
         "Built a runner game that runs at 30 FPS and saves high scores.",
@@ -112,8 +111,7 @@ const SITE = {
       text: "Our team built a Unity game for the [Junior Astronaut Mission Trainer](https://www.spaceappschallenge.org/2026/challenges/junior-astronaut-mission-trainer/) challenge at [NASA Space Apps](https://www.spaceappschallenge.org).",
       points: [
         "Made most of the in-game tools and their UI, and helped with the rest of the game.",
-        "Wrote the Arduino firmware for a control panel with knobs and LEDs, and helped wire it. The panel worked, but we left it out of the final submission to focus on the software.",
-        "Designed knobs in CAD to fit the panel's different potentiometers, plus a gauge, though we didn't end up using those.",
+        "Wrote the Arduino firmware for a control panel with knobs and LEDs, helped wire it, and designed knobs in CAD. The panel worked, but we left it out to focus on the game.",
       ],
       pair: true,
       media: [

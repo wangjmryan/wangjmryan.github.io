@@ -32,13 +32,13 @@
     return el;
   }
 
-  // [the words](https://url) → a link, *words* → italics, and straight quotes → curly ones
+  // [the words](https://url) → a link, *words* → italics, **words** → bold, and straight quotes → curly ones
   function text(str) {
     str = str.replace(/(^|[\s(])"/g, "$1“").replace(/"/g, "”").replace(/'/g, "’");
     const frag = document.createDocumentFragment();
     let last = 0;
-    for (const m of str.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)|\*([^*]+)\*/g)) {
-      frag.append(str.slice(last, m.index), m[3] ? h("em", null, m[3]) : h("a", { href: m[2] }, document.createTextNode(m[1])));
+    for (const m of str.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g)) {
+      frag.append(str.slice(last, m.index), m[3] ? h("b", null, m[3]) : m[4] ? h("em", null, m[4]) : h("a", { href: m[2] }, document.createTextNode(m[1])));
       last = m.index + m[0].length;
     }
     frag.append(str.slice(last));

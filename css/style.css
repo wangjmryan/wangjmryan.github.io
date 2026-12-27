@@ -358,6 +358,7 @@ details[open] > summary::after { transform: translateY(0.12rem) rotate(225deg); 
 
 .points { margin-top: 1.25rem; }
 .points li { position: relative; padding-left: 1.25rem; }
+.points b { font-weight: 600; }
 .points li + li { margin-top: 0.5rem; }
 .points li::before { content: ""; position: absolute; left: 0.1rem; top: 0.75em; width: 0.5rem; border-top: 1px solid var(--muted); }
 .byline { margin-bottom: 1rem; color: var(--muted); font-size: 0.9375rem; }
