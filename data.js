@@ -12,16 +12,16 @@
     {
       slug: "power-board",               // lowercase, no spaces; the project's link
       title: "Power board",
-      hook: "One line on what it is.",
+      hook: "One line on what it is, for the home page.",
       status: "In progress",             // leave out when it's finished
       team: "...", role: "...",          // for team projects
       skills: ["Electronics"],           // filled bubbles in the popout
       tools: "Altium, Soldering iron",    // outlined bubbles, split at each comma
       code: "https://github.com/...",
-      text: "Why you made it and what you did.",
-      points: ["Specific things you did."],
+      text: "What it is, why you made it and what you did.",
+      points: ["**Part:** a specific thing you did."],
       thumb: "assets/thumbs/power-board.webp",   // a small crop for the home page, 480x360; without it, the first photo
-      media: [                           // two to a row; an odd one out gets its own row
+      media: [                           // the first is big, the rest sit in a row below it
         { image: "assets/board.webp", alt: "What the photo shows", caption: "A few words" },
         { image: "assets/wide.webp", alt: "...", ratio: "16 / 9" },       // photos are cropped to 4:3 unless you give their shape
         { video: "assets/test.mp4", image: "assets/test-still.webp", alt: "...", caption: "..." },
@@ -46,13 +46,13 @@ const SITE = {
       skills: ["Mechanical", "Robotics"], tools: "Onshape, Aluminum extrusion, Bandsaw",
       text: "I'm working on an ROV for the [MATE ROV Competition](https://materovcompetition.org).",
       points: [
-        "Fabricated all 19 aluminum-extrusion members of our ROV frame: cutting, finishing and assembly.",
-        "Designed a two-piece cable-management clamp in Onshape to attach to the frame and keep wiring in place.",
-        "Currently designing a modular enclosure in Onshape for a vertical-profiling float.",
+        "**Frame:** fabricated all 19 aluminum-extrusion members, including cutting, finishing and assembly.",
+        "**Cable clamp:** designed a two-piece clamp in Onshape to attach to the frame and keep wiring in place.",
+        "**Float:** currently designing a modular enclosure in Onshape for a vertical-profiling float.",
       ],
       media: [
-        { image: "assets/wutt_rov_thrusters.webp", alt: "The ROV on a shelf: an aluminum-extrusion frame around a clear electronics tube, with cables running out of it and blue thrusters on both sides", caption: "ROV during assembly" },
         { image: "assets/wutt_rov_cad.webp", alt: "CAD model of the whole ROV: an aluminum-extrusion frame with pink foam on top, blue thrusters, a clear electronics tube and a gripper at the front", caption: "The team's CAD of the full ROV", ratio: "640 / 451" },
+        { image: "assets/wutt_rov_thrusters.webp", alt: "The ROV on a shelf: an aluminum-extrusion frame around a clear electronics tube, with cables running out of it and blue thrusters on both sides", caption: "ROV during assembly" },
         { model: "assets/wutt_clamp.stl", image: "assets/wutt_clamp_cad.webp", alt: "CAD render of the two-piece cable clamp: a block with a rounded channel for the cable and slots through its sides, on a lower piece shaped to sit in the frame's channel", caption: "My cable clamp. Drag to turn it", ratio: "2 / 1" },
       ],
     },
@@ -62,12 +62,12 @@ const SITE = {
       thumb: "assets/thumbs/robot-navigation.webp",
       skills: ["Robotics", "Software"], tools: "ROS 2, C++, Docker, Gazebo, Foxglove",
       code: "https://github.com/wangjmryan/wato_asd_training",
-      text: "I did this for [WATonomous](https://www.watonomous.ca)'s autonomous software bootcamp. I built it together with AI, starting from their [training repo](https://github.com/WATonomous/wato_asd_training) and following their guide.",
+      text: "A simulated robot that maps its surroundings with lidar and drives to a goal. I did this for [WATonomous](https://www.watonomous.ca)'s autonomous software bootcamp. I built it together with AI, starting from their [training repo](https://github.com/WATonomous/wato_asd_training) and following their guide.",
       points: [
-        "**Costmap**: turns each lidar scan into a grid, with extra cost near obstacles.",
-        "**Map memory**: joins those grids into one map. It never forgets, so an obstacle that moved would leave a \"ghost wall\" behind.",
-        "**Planner**: finds a path to the goal with A* search, and keeps replanning. The robot kept clipping walls, so I tuned this to stay further away.",
-        "**Control**: steers towards a point a little further along the path (pure pursuit).",
+        "**Costmap:** turns each lidar scan into a grid, with extra cost near obstacles.",
+        "**Map memory:** joins those grids into one map. It never forgets, so an obstacle that moved would leave a \"ghost wall\" behind.",
+        "**Planner:** finds a path to the goal with A* search, and keeps replanning. The robot kept clipping walls, so I tuned this to stay further away.",
+        "**Control:** steers towards a point a little further along the path (pure pursuit).",
       ],
       media: [{ video: "assets/robot_navigation.mp4", image: "assets/robot_navigation.webp", alt: "Top-down view of the simulated robot following a green path around obstacles", caption: "4x speed. Green is the planned path; pink and purple are areas to avoid.", ratio: "1 / 1" }],
     },
@@ -76,11 +76,11 @@ const SITE = {
       hook: "A Raspberry Pi Pico handheld with my own version of the Chrome Dino game.",
       thumb: "assets/thumbs/cyberdeck.webp",
       skills: ["Electronics", "Software"], tools: "Raspberry Pi Pico, OLED (I2C), C++, Arduino IDE",
-      text: "I started this at a [PRISM Collective](https://prismcollective.ca) cyberdeck workshop and kept working on it afterwards. I wired it, wrote the game in C++ and debugged it on the device.",
+      text: "A Raspberry Pi Pico handheld with my own version of the Chrome Dino game. I started this at a [PRISM Collective](https://prismcollective.ca) cyberdeck workshop and kept working on it afterwards. I wired it, wrote the game in C++ and debugged it on the device.",
       points: [
-        "Added a startup self-test and support for two common OLED controllers.",
-        "Built a runner game that runs at 30 FPS and saves high scores.",
-        "Fixed display issues, including edge noise and sprites splitting across the screen's yellow band.",
+        "**Game:** built a runner game that runs at 30 FPS and saves high scores.",
+        "**Startup:** added a self-test and support for two common OLED controllers.",
+        "**Display:** fixed issues including edge noise and sprites splitting across the screen's yellow band.",
       ],
       media: [{ image: "assets/cyberdeck.webp", alt: "The runner game on the OLED, with the Pico and wiring on a breadboard behind it", caption: "The game running on the device" }],
     },
@@ -91,10 +91,10 @@ const SITE = {
       team: "[Sustainable Physical AI Society](https://uwspais.ca)", role: "Perception and vision, 2026 – present",
       skills: ["Robotics"],
       text: "We're exploring ways to use robotics in agriculture, with a modular robot that combines an all-terrain base, robotic arm and sensors.",
-      points: ["Visited a local strawberry farm to speak with a farmer and better understand the challenges our robot could address."],
+      points: ["**Farm visit:** went to a local strawberry farm to speak with a farmer and better understand the challenges our robot could address."],
       media: [
-        { image: "assets/farm_visit.webp", alt: "Two people seen from behind, walking along a gravel lane towards farm fields at sunset", caption: "Visiting the farm" },
         { image: "assets/farm_robot_husky.webp", alt: "A yellow and black Clearpath Husky, a four-wheeled robot, on a harvested field at dusk with a laptop open on top", caption: "[Clearpath Husky](https://uwaterloo.ca/robohub/profiles/husky) in the field" },
+        { image: "assets/farm_visit.webp", alt: "Two people seen from behind, walking along a gravel lane towards farm fields at sunset", caption: "Visiting the farm" },
         { video: "assets/farm_robot_walkaround.mp4", image: "assets/farm_robot_walkaround.webp", alt: "Walking around the parked Clearpath Husky beside rows of plants covered in straw", caption: "Walkaround" },
       ],
     },
@@ -104,17 +104,17 @@ const SITE = {
       thumb: "assets/thumbs/marsivity.webp",
       skills: ["Software", "Electronics"], tools: "Unity, C#, Arduino Uno",
       code: "https://github.com/wangjmryan/MARSivity",
-      text: "Our team built a Unity game for the [Junior Astronaut Mission Trainer](https://www.spaceappschallenge.org/2026/challenges/junior-astronaut-mission-trainer/) challenge at [NASA Space Apps](https://www.spaceappschallenge.org). The team has since overhauled it.",
+      text: "Our team built a Mars survival game with NASA data for the [Junior Astronaut Mission Trainer](https://www.spaceappschallenge.org/2026/challenges/junior-astronaut-mission-trainer/) challenge at [NASA Space Apps](https://www.spaceappschallenge.org). The team has since overhauled it.",
       points: [
-        "Made most of the in-game tools and their UI for the hackathon version, and helped with the rest of the game.",
-        "Made the new sprayer, shovel and lamp for the overhaul.",
-        "Wrote the Arduino firmware for a control panel with knobs and LEDs, helped wire it, and designed knobs in CAD. The panel worked, but we left it out to focus on the game.",
+        "**Hackathon version:** made most of the in-game tools and their UI, and helped with the rest of the game.",
+        "**Overhaul:** made the new sprayer, shovel and lamp.",
+        "**Control panel:** wrote the Arduino firmware for its knobs and LEDs, helped wire it, and designed knobs in CAD. The panel worked, but we left it out to focus on the game.",
       ],
       media: [
+        { image: "assets/marsivity_solar_flare.webp", alt: "Green and purple lights in the night sky over the base", caption: "Solar flare", ratio: "16 / 9" },
         { image: "assets/marsivity_new_tools.webp", alt: "A tool shed in the greenhouse with a green sprayer, a shovel hanging on a pegboard and a lamp", caption: "My sprayer, shovel and lamp", ratio: "16 / 9" },
         { image: "assets/marsivity_hologram.webp", alt: "Gloved hands in front of a glowing hologram of Mars inside the base", caption: "The hub", ratio: "16 / 9" },
         { image: "assets/marsivity_rover.webp", alt: "Driving the rover across red ground, hands on the wheel, with the base ahead", caption: "Driving through Gale Crater", ratio: "16 / 9" },
-        { image: "assets/marsivity_solar_flare.webp", alt: "Green and purple lights in the night sky over the base", caption: "Solar flare", ratio: "16 / 9" },
       ],
     },
     {
@@ -123,7 +123,8 @@ const SITE = {
       thumb: "assets/thumbs/baseline.webp",
       skills: ["Software"], tools: "Python, Streamlit, SQLite, Gemini API",
       code: "https://github.com/wangjmryan/baseline",
-      text: "I built this to get a better picture of how I'm recovering and training for my first sprint triathlon. It syncs Garmin data into SQLite and uses Gemini to log meals from photos.",
+      text: "A dashboard for tracking sleep, recovery, workouts and nutrition. I built this to get a better picture of how I'm recovering and training for my first sprint triathlon.",
+      points: ["**Garmin data:** syncs into SQLite.", "**Meals:** logged from photos with Gemini."],
       media: [{ image: "assets/garmin_today.webp", alt: "Today tab showing sleep, recovery, bedtime and a suggested workout using sample data", caption: "Today tab, sample data", ratio: "1400 / 984" }],
     },
     {
@@ -131,8 +132,8 @@ const SITE = {
       hook: "A Stirling engine in Onshape and a pressure plate in SolidWorks.",
       thumb: "assets/thumbs/stirling.webp",
       skills: ["Mechanical"], tools: "Onshape, SolidWorks, 2D drawings",
-      text: "Modelled by following tutorials to learn each program.",
-      points: ["Stirling engine: 15 parts, with 12 mates connecting the piston, displacer and flywheel.", "Pressure plate: the part and its 2D drawing."],
+      text: "A Stirling engine in Onshape and a pressure plate in SolidWorks, modelled by following tutorials to learn each program.",
+      points: ["**Stirling engine:** 15 parts, with 12 mates connecting the piston, displacer and flywheel.", "**Pressure plate:** the part and its 2D drawing."],
       media: [
         { model: "assets/stirling_engine.stl", runs: true, image: "assets/stirling_engine.webp", alt: "CAD model of the Stirling engine assembly", caption: "Stirling engine. Drag the wheel to run it", ratio: "1 / 1" },
         { model: "assets/pressure_plate.stl", image: "assets/pressure_plate.webp", alt: "CAD model of the pressure plate, a round plate with six hollow posts", caption: "Pressure plate. Drag to turn it", ratio: "1 / 1" },
