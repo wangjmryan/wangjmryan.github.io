@@ -135,7 +135,7 @@ const SITE = {
       hook: "A Stirling engine in Onshape and a pressure plate in SolidWorks.",
       thumb: "assets/thumbs/stirling.webp",
       skills: ["Mechanical"], tools: "Onshape, SolidWorks, 2D drawings",
-      text: "Modelled by following tutorials to learn each program. I haven't built either one.",
+      text: "Modelled by following tutorials to learn each program.",
       points: ["Stirling engine: 15 parts, with 12 mates connecting the piston, displacer and flywheel.", "Pressure plate: the part and its 2D drawing."],
       pair: true, show: 3,
       media: [
