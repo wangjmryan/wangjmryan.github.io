@@ -6,7 +6,7 @@ else stays quiet. Chosen by Ryan in December 2026.
 - **Type**: Familjen Grotesk only. 600 for names and headings, 400 for the rest.
   Sizes are large for names, small and grey for captions. No bold captions.
 - **Colour**: ink on a pale grey, one grey (`--muted`) for secondary text, and
-  one orange-red (`--accent`) for bullets, hover and focus. Every colour has a
+  one orange-red (`--accent`) for hover and focus only. Every colour has a
   dark twin.
 - **404 page**: a fork in the road from Frost's "The Road Not Taken". One road goes home, the
   other to a random project. Its trees are the only yellow, and it carries its own styles.
