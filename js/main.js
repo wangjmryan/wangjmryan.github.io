@@ -377,16 +377,18 @@
     return a;
   }
 
-  // The first picture shows, or the first two side by side with pair: true;
-  // any others wait behind a line that opens. show: 3 keeps a third out, below the pair.
+  // Two to a row, side by side; one left over gets a row to itself.
   function media(p) {
     if (!p.media) return null;
-    const row = p.pair ? 2 : 1, n = p.show || row, rest = p.media.slice(n);
-    return h("div", { class: "media" }, h("div", { class: p.pair && "pair" }, p.media.slice(0, row).map((m) => figure(m, p))), p.media.slice(row, n).map((m) => figure(m, p)), rest.length > 0 && h("details", null,
-      h("summary", null, rest.length + " more " + (rest.every((m) => m.video) ? "video" : "picture") + (rest.length > 1 ? "s" : "")), h("div", { class: p.pair && "pair" }, rest.map((m) => figure(m, p)))));
+    const rows = [];
+    for (let i = 0; i < p.media.length; i += 2) {
+      const row = p.media.slice(i, i + 2).map(figure);
+      rows.push(row[1] ? h("div", { class: "pair" }, row) : row[0]);
+    }
+    return h("div", { class: "media" }, rows);
   }
 
-  function figure(m, p) {
+  function figure(m) {
     const img = () => h("button", { class: "full", "aria-label": "Enlarge photo: " + m.alt, onclick: () => enlarge(m) },
       h("img", { src: m.image, alt: "" }));
     return h("figure", { style: m.ratio && "--ratio: " + m.ratio },
@@ -623,5 +625,5 @@
   window.addEventListener("hashchange", sync);
   sync();
   // The popouts' first pictures, fetched once the page is up, so they're ready when one opens.
-  window.addEventListener("load", () => { for (const p of SITE.projects) for (const m of (p.media || []).slice(0, p.pair ? 2 : 1)) new Image().src = m.image; });
+  window.addEventListener("load", () => { for (const p of SITE.projects) for (const m of (p.media || []).slice(0, 2)) new Image().src = m.image; });
 })();

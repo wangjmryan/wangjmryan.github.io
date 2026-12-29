@@ -21,9 +21,7 @@
       text: "Why you made it and what you did.",
       points: ["Specific things you did."],
       thumb: "assets/thumbs/power-board.webp",   // a small crop for the home page, 480x360; without it, the first photo
-      pair: true,                        // show the first two photos side by side
-      show: 3,                           // how many show before the rest fold away; without it, 1, or 2 with pair
-      media: [                           // the first one shows; the rest fold away
+      media: [                           // two to a row; an odd one out gets its own row
         { image: "assets/board.webp", alt: "What the photo shows", caption: "A few words" },
         { image: "assets/wide.webp", alt: "...", ratio: "16 / 9" },       // photos are cropped to 4:3 unless you give their shape
         { video: "assets/test.mp4", image: "assets/test-still.webp", alt: "...", caption: "..." },
@@ -52,7 +50,6 @@ const SITE = {
         "Designed a two-piece cable-management clamp in Onshape to attach to the frame and keep wiring in place.",
         "Currently designing a modular enclosure in Onshape for a vertical-profiling float.",
       ],
-      pair: true, show: 3,
       media: [
         { image: "assets/wutt_rov_thrusters.webp", alt: "The ROV on a shelf: an aluminum-extrusion frame around a clear electronics tube, with cables running out of it and blue thrusters on both sides", caption: "ROV during assembly" },
         { image: "assets/wutt_rov_cad.webp", alt: "CAD model of the whole ROV: an aluminum-extrusion frame with pink foam on top, blue thrusters, a clear electronics tube and a gripper at the front", caption: "The team's CAD of the full ROV", ratio: "640 / 451" },
@@ -95,7 +92,6 @@ const SITE = {
       skills: ["Robotics"],
       text: "We're exploring ways to use robotics in agriculture, with a modular robot that combines an all-terrain base, robotic arm and sensors.",
       points: ["Visited a local strawberry farm to speak with a farmer and better understand the challenges our robot could address."],
-      pair: true,
       media: [
         { image: "assets/farm_visit.webp", alt: "Two people seen from behind, walking along a gravel lane towards farm fields at sunset", caption: "Visiting the farm" },
         { image: "assets/farm_robot_husky.webp", alt: "A yellow and black Clearpath Husky, a four-wheeled robot, on a harvested field at dusk with a laptop open on top", caption: "[Clearpath Husky](https://uwaterloo.ca/robohub/profiles/husky) in the field" },
@@ -113,7 +109,6 @@ const SITE = {
         "Made most of the in-game tools and their UI, and helped with the rest of the game.",
         "Wrote the Arduino firmware for a control panel with knobs and LEDs, helped wire it, and designed knobs in CAD. The panel worked, but we left it out to focus on the game.",
       ],
-      pair: true,
       media: [
         { image: "assets/marsivity_hub.webp", alt: "The astronaut inside the outpost's domed command hub", caption: "Command hub", ratio: "16 / 9" },
         { image: "assets/marsivity_tools.webp", alt: "Four low-poly tools from the game: a survey camera, a core drill, a watering sprayer and a rack of sample canisters", caption: "A few of the in-game tools" },
@@ -137,7 +132,6 @@ const SITE = {
       skills: ["Mechanical"], tools: "Onshape, SolidWorks, 2D drawings",
       text: "Modelled by following tutorials to learn each program.",
       points: ["Stirling engine: 15 parts, with 12 mates connecting the piston, displacer and flywheel.", "Pressure plate: the part and its 2D drawing."],
-      pair: true, show: 3,
       media: [
         { model: "assets/stirling_engine.stl", runs: true, image: "assets/stirling_engine.webp", alt: "CAD model of the Stirling engine assembly", caption: "Stirling engine. Drag the wheel to run it", ratio: "1 / 1" },
         { model: "assets/pressure_plate.stl", image: "assets/pressure_plate.webp", alt: "CAD model of the pressure plate, a round plate with six hollow posts", caption: "Pressure plate. Drag to turn it", ratio: "1 / 1" },
