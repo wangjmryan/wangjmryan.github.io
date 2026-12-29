@@ -141,7 +141,7 @@ const SITE = {
       media: [
         { model: "assets/stirling_engine.stl", runs: true, image: "assets/stirling_engine.webp", alt: "CAD model of the Stirling engine assembly", caption: "Stirling engine. Drag the wheel to run it", ratio: "1 / 1" },
         { model: "assets/pressure_plate.stl", image: "assets/pressure_plate.webp", alt: "CAD model of the pressure plate, a round plate with six hollow posts", caption: "Pressure plate. Drag to turn it", ratio: "1 / 1" },
-        { image: "assets/pressure_plate_drawing.webp", alt: "2D drawing of the pressure plate with front, section and detail views and their dimensions", caption: "Pressure plate drawing", ratio: "558 / 305" },
+        { image: "assets/pressure_plate_drawing.webp", alt: "2D drawing of the pressure plate with front, section and detail views and their dimensions", caption: "Pressure plate drawing", ratio: "2000 / 1099" },
       ],
     },
   ],
