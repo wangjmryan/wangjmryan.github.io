@@ -37,7 +37,7 @@
    ========================================================================== */
 
 const SITE = {
-  updated: "27 December 2026",   // shown at the bottom of the page
+  updated: "28 December 2026",   // shown at the bottom of the page
 
   projects: [
     {
@@ -131,13 +131,18 @@ const SITE = {
       media: [{ image: "assets/garmin_today.webp", alt: "Today tab showing sleep, recovery, bedtime and a suggested workout using sample data", caption: "Today tab, sample data", ratio: "1400 / 984" }],
     },
     {
-      slug: "stirling", title: "Stirling engine CAD",
-      hook: "A 15-part Stirling engine assembly modelled in Onshape.",
+      slug: "cad", title: "CAD projects",
+      hook: "A Stirling engine in Onshape and a pressure plate in SolidWorks.",
       thumb: "assets/thumbs/stirling.webp",
-      skills: ["Mechanical"], tools: "Onshape",
-      text: "Modelled the engine in Onshape by following a step-by-step tutorial. This was a CAD exercise; I haven't built the physical engine.",
-      points: ["15 parts across 5 part studios.", "12 mates connecting the piston, displacer and flywheel."],
-      media: [{ model: "assets/stirling_engine.stl", runs: true, image: "assets/stirling_engine.webp", alt: "CAD render of the Stirling engine assembly", caption: "Drag the wheel to run it, or anywhere else to turn it", ratio: "1 / 1" }],
+      skills: ["Mechanical"], tools: "Onshape, SolidWorks, 2D drawings",
+      text: "Modelled by following tutorials to learn each program. I haven't built either one.",
+      points: ["Stirling engine: 15 parts, with 12 mates connecting the piston, displacer and flywheel.", "Pressure plate: the part and its 2D drawing."],
+      pair: true, show: 3,
+      media: [
+        { model: "assets/stirling_engine.stl", runs: true, image: "assets/stirling_engine.webp", alt: "CAD model of the Stirling engine assembly", caption: "Stirling engine. Drag the wheel to run it", ratio: "1 / 1" },
+        { model: "assets/pressure_plate.stl", image: "assets/pressure_plate.webp", alt: "CAD model of the pressure plate, a round plate with six hollow posts", caption: "Pressure plate. Drag to turn it", ratio: "1 / 1" },
+        { image: "assets/pressure_plate_drawing.webp", alt: "2D drawing of the pressure plate with front, section and detail views and their dimensions", caption: "Pressure plate drawing", ratio: "2000 / 1099" },
+      ],
     },
   ],
 
