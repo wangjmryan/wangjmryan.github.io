@@ -13,12 +13,12 @@ else stays quiet. Chosen by Ryan in December 2026.
 - **Lines**: thin rules between rows. No shadows or badges. Only About me uses tiles.
 - **Bubbles**: interests, and each project's skills (filled) and tools (outlined). They aren't links.
 - **Home**: name, short bio, buttons, three tabs (Projects, Experience, About me), then one row per item:
-  name, a few words, small picture; the rest waits for a click. Experience gets one short line each. The tabs stay in reach at the top while the list scrolls.
+  name, one line, small picture. Experience gets one short line each. The tabs stay in reach at the top while the list scrolls.
 - **Buttons**: the résumé is the only filled button, because it's what recruiters
   want most. Everything else is a 44px icon with a label that shows on hover and
   is read out by screen readers.
 - **Popout**: a project opens over the page (full screen on phones) with its
-  pictures beside the text, all of them showing, two to a row. The text opens short, with longer details under More. Videos wait
+  pictures beside the text, all of them showing, two to a row. Videos wait
   behind a play button. It has its own address; the arrow keys step through the
   projects, and Esc, the back button or a click outside closes it.
 - **Links**: one arrow means another page, which opens in a new tab. Two arrows
