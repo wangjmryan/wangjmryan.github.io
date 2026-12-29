@@ -346,7 +346,6 @@
     pop.replaceChildren(h("div", { class: "pop" },
       h("header", null, title,
         h("div", { class: "pop-buttons" }, !p.poem && [step("prev", "Previous", -1, "ArrowLeft"), step("next", "Next", 1, "ArrowRight")], iconButton("close", "Close", { onclick: close }))),
-      p.hook && h("p", { class: "hook" }, p.hook),
       p.poem ? h("p", { class: "poem" }, p.poem) : h("div", { class: "body" + (p.media ? "" : " no-media") }, media(p),
         h("div", null, byline(p), p.text && h("p", null, p.text),
           p.points && h("ul", { class: "points" }, p.points.map((t) => h("li", null, t))),
@@ -377,15 +376,11 @@
     return a;
   }
 
-  // Two to a row, side by side; one left over gets a row to itself.
+  // The first is big; the rest sit side by side below it.
   function media(p) {
     if (!p.media) return null;
-    const rows = [];
-    for (let i = 0; i < p.media.length; i += 2) {
-      const row = p.media.slice(i, i + 2).map(figure);
-      rows.push(row[1] ? h("div", { class: "pair" }, row) : row[0]);
-    }
-    return h("div", { class: "media" }, rows);
+    const [first, ...rest] = p.media.map(figure);
+    return h("div", { class: "media" }, first, rest.length > 0 && h("div", { class: "row" }, rest));
   }
 
   function figure(m) {
