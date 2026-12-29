@@ -11,8 +11,8 @@ browser to see it; merging to `main` publishes it.
 2. Fill it in. Only `title`, `slug`, `hook` and `skills` are required. Delete
    what you don't need.
 3. Put its photos in `assets/`, about 1600px wide at most (phones take huge
-   photos), and list them under `media`. The first one shows; the rest fold away
-   behind "2 more pictures". Photos are cropped to 4:3 unless you give their `ratio`.
+   photos), and list them under `media`. They sit two to a row, and an odd
+   one out gets its own row. Photos are cropped to 4:3 unless you give their `ratio`.
 4. For a sharp little picture on the home page, add a 480x360 crop as `thumb`.
    Without one, the first photo is used.
 
