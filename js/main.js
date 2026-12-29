@@ -349,7 +349,7 @@
       p.hook && h("p", { class: "hook" }, p.hook),
       p.poem ? h("p", { class: "poem" }, p.poem) : h("div", { class: "body" + (p.media ? "" : " no-media") }, media(p),
         h("div", null, byline(p), p.text && h("p", null, p.text),
-          p.points && h("ul", { class: "points" }, p.points.map((t) => h("li", null, t))),
+          points(p.points), p.more && h("details", null, h("summary", null, "More"), points(p.more)),
           bubbles(p), codeLink(p)))));
     if (!pop.open) pop.showModal();
     pop.scrollTop = 0;
@@ -363,6 +363,8 @@
     const line = [p.role, p.status].filter(Boolean).join(" · ");
     return (p.team || line) && h("p", { class: "byline" }, p.team, p.team && line && h("br"), line);
   }
+
+  const points = (list) => list && h("ul", { class: "points" }, list.map((t) => h("li", null, t)));
 
   // Skills are filled bubbles and tools outlined ones.
   function bubbles(p) {
