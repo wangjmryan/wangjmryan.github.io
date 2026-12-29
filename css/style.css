@@ -30,7 +30,7 @@
   --ink:    #141716;
   --muted:  #59605D;   /* secondary text */
   --rule:   #C9CECB;   /* thin lines */
-  --accent: #B8310E;   /* hover and focus only */
+  --accent: #B8310E;   /* hover, focus and bullets only */
   --accent-on-ink: #FF8A63;   /* the same, on the poem's inverted tile */
   --shade:  #0A0C0B;   /* over the page when a popout is open, in both modes */
 }
@@ -352,7 +352,7 @@ figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.8125rem; line
 .points li { position: relative; padding-left: 1.25rem; }
 .points b { font-weight: 600; }
 .points li + li { margin-top: 0.5rem; }
-.points li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+.points li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .byline { margin-bottom: 1rem; color: var(--muted); font-size: 0.9375rem; }
 .pop .tags { margin-top: 1.5rem; }
 .code { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin-top: 1.25rem; padding: 0 1.1rem 0 0.9rem; border: 1px solid var(--ink); border-radius: 1.375rem; text-decoration: none; }
