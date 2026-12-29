@@ -315,7 +315,7 @@
   let openedHere = false;   // opened from the list, so closing can simply go back
 
   // Addresses from the previous version of the site still work.
-  const OLD = { garmin: "baseline" };
+  const OLD = { garmin: "baseline", stirling: "cad" };
   function current() {
     const slug = location.hash.replace(/^#(build\/)?/, "");
     return [...SITE.projects, ...SITE.poems].find((p) => p.slug === (OLD[slug] || slug));
