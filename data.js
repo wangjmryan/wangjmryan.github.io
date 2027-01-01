@@ -60,7 +60,7 @@ const SITE = {
     },
     {
       slug: "lower-arm", title: "Humanoid robot lower arm",
-      hook: "A robot forearm and wrist designed in SolidWorks, with a two-finger gripper.",
+      hook: "A robot forearm and wrist designed in SolidWorks.",
       card: { title: "Humanoid lower arm", image: "assets/cards/lower-arm.webp", cutout: true },
       skills: ["Mechanical", "Robotics"], tools: "SolidWorks, CNC design, Interference detection",
       text: "A CAD design for [WATonomous](https://www.watonomous.ca)'s humanoid hardware admission assignment. I designed the two frames, chose the motors and assembled the arm. WATonomous supplied the gripper and forearm motor models, and Claude walked me through SolidWorks and checked my math.",
