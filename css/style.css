@@ -165,8 +165,8 @@ ul:is(.cards, .items):empty { min-height: 100dvh; border: 0; }      /* until dat
 
 /* Experience */
 .job img { object-fit: contain; }
-.job b { font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.02em; }
-.job small { display: block; margin-top: 0.3rem; color: var(--muted); font-size: 0.9375rem; font-weight: 400; line-height: 1.4; letter-spacing: 0; }
+.job b { display: block; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.02em; }
+.job small { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.9375rem; font-weight: 400; line-height: 1.4; letter-spacing: 0; }
 .job em { display: block; color: var(--ink); font-style: normal; font-weight: 600; }     /* the role stands out from the dates */
 .items { display: grid; gap: 1.25rem; }
 .job { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; align-items: center; height: 100%; padding: 1.1rem 1.25rem 1.1rem 1.1rem; border-radius: 16px; background: var(--raised); }
