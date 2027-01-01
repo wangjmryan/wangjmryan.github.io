@@ -58,6 +58,24 @@ const SITE = {
       ],
     },
     {
+      slug: "lower-arm", title: "Humanoid robot lower arm",
+      hook: "A robot forearm and wrist designed in SolidWorks, with a two-finger gripper.",
+      thumb: "assets/thumbs/lower-arm.webp",
+      skills: ["Mechanical", "Robotics"], tools: "SolidWorks, CNC design, Interference detection",
+      text: "A CAD design for [WATonomous](https://www.watonomous.ca)'s humanoid hardware admission assignment. I designed the two frames, chose the motors and assembled the arm. WATonomous supplied the gripper and forearm motor models, and Claude walked me through SolidWorks and checked my math.",
+      points: [
+        "**Frames:** the forearm and wrist, in 6061-T6 aluminum for 3-axis CNC. The forearm frame is 159 g, under the 300 g limit.",
+        "**Wrist:** turns 120° each way on a Damiao DM-J4340-2EC motor.",
+        "**Elbow:** picked a motor to hold 10 lb at the fingertips, which I calculated needs 23.6 N·m with a 1.5x margin.",
+        "**Gripper:** the linkages kept flipping and hitting the fingers. I traced it with interference detection and repositioned the horn.",
+      ],
+      media: [
+        { image: "assets/lower_arm.webp", alt: "CAD render of the lower arm: a black forearm motor, two aluminum frames joined by a silver wrist motor, and a gripper with two fingers", caption: "The full arm, 322 mm from elbow to fingertips", ratio: "16 / 9" },
+        { image: "assets/lower_arm_frames.webp", alt: "The lower arm from the other side, with the forearm and wrist frames in orange and everything else in grey", caption: "My two frames, in orange", ratio: "16 / 10" },
+        { model: "assets/lower_arm_frames.stl", image: "assets/lower_arm_frames.webp", alt: "3D model of the forearm and wrist frames", caption: "The frames alone. Drag to turn them", ratio: "16 / 10" },
+      ],
+    },
+    {
       slug: "robot-navigation", title: "Robot navigation in simulation",
       hook: "A simulated robot that maps its surroundings with lidar and drives from goal to goal.",
       thumb: "assets/thumbs/robot-navigation.webp",
