@@ -337,6 +337,7 @@ dialog:has(.poem) { width: min(30rem, 100% - 4rem); }
 .media img { width: 100%; max-height: 32rem; aspect-ratio: var(--ratio); object-fit: cover; }
 .media video { width: calc(var(--tall) * var(--ratio)); max-width: 100%; aspect-ratio: var(--ratio); }     /* all of it shows without scrolling */
 .media img, .media video, .model { border-radius: 2px; }
+.body:not(.wide) .media > figure .full { width: calc(32rem * var(--ratio)); }     /* a tall photo shows whole */
 .player { position: relative; width: fit-content; }
 .play { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; }
 .play svg { width: 4rem; height: 4rem; padding: 1.1rem; border-radius: 50%; background: rgb(10 12 11 / 0.7); color: #ECEEEC; }

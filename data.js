@@ -198,7 +198,7 @@ const SITE = {
         "**In the news:** [Newmarket Today](https://www.newmarkettoday.ca/inspire/inspire-students-lead-group-that-builds-leadership-skills-through-volunteering-11792120) and [YorkRegion.com](https://www.yorkregion.com/news/new-youth-speakers-series-ignites-spark-in-teens-from-newmarket-aurora-stouffville-markham-richmond-hill/article_e8db6be3-d671-5eb6-bf37-39dd39384154.html).",
       ],
       media: [
-        { image: "assets/cylg_prizes.webp", alt: "Rows of small stuffed animals, basketballs and soccer balls laid out on a table", caption: "Career Carnival prizes" },
+        { image: "assets/cylg_prizes.webp", alt: "Rows of small, colourful stuffed animals on a black table", caption: "Career Carnival prizes", ratio: "3 / 4" },
       ],
     },
     {
@@ -213,8 +213,7 @@ const SITE = {
         "**In the news:** [Aurora Today](https://www.auroratoday.ca/local-news/aurora-students-set-up-financial-literacy-workshops-for-peers-9627487), [YorkRegion.com](https://www.yorkregion.com/news/path-to-financial-independence-aurora-students-launch-financial-literacy-program-for-youth/article_9a8bebac-5bd7-5577-9c5b-0fbad6437e32.html) and [The Auroran](https://www.newspapers-online.com/auroran/williams-students-working-to-spread-financial-literacy-through-coins-connections/).",
       ],
       media: [
-        { image: "assets/coins_piggy_banks.webp", alt: "Two hands holding up blue origami boxes with pig faces drawn on them", caption: "Piggy banks from the credit workshop" },
-        { image: "assets/coins_workshop.webp", alt: "A meeting room with a slide on the screen: Session 2, Intro to the Stock Market", caption: "Before the stock market workshop", ratio: "16 / 9" },
+        { image: "assets/coins_slide.webp", alt: "Title slide: Session 6, Budgeting II. What is one financial goal you would like to achieve this year?", caption: "From our budgeting workshop", ratio: "16 / 9" },
       ],
     },
   ],
