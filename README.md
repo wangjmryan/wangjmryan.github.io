@@ -13,10 +13,11 @@ browser to see it; merging to `main` publishes it.
 3. Put its photos in `assets/`, about 1600px wide at most (phones take huge
    photos), and list them under `media`. The first is big and
    the rest sit below it; with more than three, the popout goes wide. Photos are cropped to 4:3 unless you give their `ratio`.
-4. For a sharp little picture on the home page, add a 480x360 crop as `thumb`.
-   Without one, the first photo is used.
+4. For the home page card, put an 800x600 picture in `assets/cards/` and name it in `card`.
+   Without one, the first photo is used. `card` can also hold a shorter title, a silent
+   looping video, or `cutout: true` for a picture with a see-through background.
 
-That's all. The home page row, the popout and its link follow by
+That's all. The home page card, the popout and its link follow by
 themselves.
 
 - **Its link** is `https://wangjmryan.github.io/#<slug>`, so you can send

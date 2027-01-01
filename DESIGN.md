@@ -1,7 +1,7 @@
 # Design
 
-A clean index of projects. The names and the work carry the page; everything
-else stays quiet. Chosen by Ryan in December 2026.
+A wall of project cards. The pictures and the work carry the page; everything
+else stays quiet. Chosen by Ryan in December 2026, with the cards in January 2027.
 
 - **Type**: Familjen Grotesk only. 600 for names and headings, 400 for the rest.
   Sizes are large for names, small and grey for captions. No bold captions.
@@ -10,10 +10,10 @@ else stays quiet. Chosen by Ryan in December 2026.
   dark twin.
 - **404 page**: a fork in the road from Frost's "The Road Not Taken". One road goes home, the
   other to a random project. Its trees are the only yellow, and it carries its own styles.
-- **Lines**: thin rules between rows. No shadows or badges. Only About me uses tiles.
+- **Cards**: projects, experience and About me all sit on raised tiles with 16px corners. Only project cards have a soft shadow, and they lift on hover.
 - **Bubbles**: interests, and each project's skills (filled) and tools (outlined). They aren't links.
-- **Home**: name, short bio, buttons, three tabs (Projects, Experience, About me), then one row per item:
-  name, one line, small picture. Experience gets one short line each. The tabs stay in reach at the top while the list scrolls.
+- **Home**: name, short bio, buttons, three tabs (Projects, Experience, About me), then the cards:
+  picture, name, one line. The first two projects are big and the rest go in threes. Experience gets a logo, name, role and dates, with no description. The tabs stay in reach at the top.
 - **Buttons**: the résumé is the only filled button, because it's what recruiters
   want most. Everything else is a 44px icon with a label that shows on hover and
   is read out by screen readers.
@@ -25,4 +25,4 @@ else stays quiet. Chosen by Ryan in December 2026.
   mean a popout here.
 - **Motion**: the popout rises in, the tab highlight slides and new content fades
   in, all in under 300ms. The exceptions are Sisyphus, hidden on the
-  triathlon bars, and the 3D models. Nothing moves with reduced motion on.
+  triathlon bars, the 3D models, and the silent clips on two project cards, which play only on screen. Nothing moves with reduced motion on.

@@ -20,7 +20,7 @@
       code: "https://github.com/...",
       text: "What it is, why you made it and what you did.",
       points: ["**Part:** a specific thing you did."],
-      thumb: "assets/thumbs/power-board.webp",   // a small crop for the home page, 480x360; without it, the first photo
+      card: { image: "assets/cards/power-board.webp" },   // the home page picture, 800x600; without it, the first photo
       media: [                           // the first is big, the rest sit in a row below it
         { image: "assets/board.webp", alt: "What the photo shows", caption: "A few words" },
         { image: "assets/wide.webp", alt: "...", ratio: "16 / 9" },       // photos are cropped to 4:3 unless you give their shape
@@ -28,7 +28,8 @@
       ],
     },
 
-   - Projects show in the order they're listed: strongest first.
+   - Projects show in the order they're listed: strongest first. The first two get the big cards.
+   - card can also have a shorter title, a silent looping video, or cutout: true for a picture with a see-through background.
    - Links work in text, points, team and captions: [the words](https://the-url). **Words** are bold.
      Not in the hook, since the whole row is already a link.
    - wide: true puts the first picture across the top with the text under it. Projects with more than three pictures do this by themselves.
@@ -42,7 +43,7 @@ const SITE = {
     {
       slug: "rov", title: "Underwater ROV", status: "In progress",
       hook: "The frame, cable clamp and float enclosure for a competition ROV.",
-      thumb: "assets/thumbs/rov.webp",
+      card: { image: "assets/cards/rov.webp", cutout: true },
       team: "[Waterloo Underwater Technology Team](https://wutt.info/)", role: "Mechanical team member, 2026 – present",
       skills: ["Mechanical", "Robotics"], tools: "Onshape, Aluminum extrusion, Bandsaw",
       text: "I'm working on an ROV for the [MATE ROV Competition](https://materovcompetition.org).",
@@ -60,7 +61,7 @@ const SITE = {
     {
       slug: "lower-arm", title: "Humanoid robot lower arm",
       hook: "A robot forearm and wrist designed in SolidWorks, with a two-finger gripper.",
-      thumb: "assets/thumbs/lower-arm.webp",
+      card: { title: "Humanoid lower arm", image: "assets/cards/lower-arm.webp", cutout: true },
       skills: ["Mechanical", "Robotics"], tools: "SolidWorks, CNC design, Interference detection",
       text: "A CAD design for [WATonomous](https://www.watonomous.ca)'s humanoid hardware admission assignment. I designed the two frames, chose the motors and assembled the arm. WATonomous supplied the gripper and forearm motor models, and Claude walked me through SolidWorks and checked my math.",
       points: [
@@ -77,7 +78,7 @@ const SITE = {
     {
       slug: "robot-navigation", title: "Robot navigation in simulation",
       hook: "A simulated robot that maps its surroundings with lidar and drives from goal to goal.",
-      thumb: "assets/thumbs/robot-navigation.webp",
+      card: { title: "Robot navigation", image: "assets/cards/robot-navigation.webp", video: "assets/cards/robot-navigation.mp4" },
       skills: ["Robotics", "Software"], tools: "ROS 2, C++, Docker, Gazebo, Foxglove",
       code: "https://github.com/wangjmryan/wato_asd_training",
       text: "A simulated robot that maps its surroundings with lidar and drives from goal to goal. I did this for [WATonomous](https://www.watonomous.ca)'s autonomous software bootcamp. I built it together with AI, starting from their [training repo](https://github.com/WATonomous/wato_asd_training) and following their guide.",
@@ -93,7 +94,7 @@ const SITE = {
     {
       slug: "cyberdeck", title: "Handheld cyberdeck",
       hook: "A Raspberry Pi Pico handheld with my own version of the Chrome Dino game.",
-      thumb: "assets/thumbs/cyberdeck.webp",
+      card: { title: "Cyberdeck", image: "assets/cards/cyberdeck.webp" },
       skills: ["Electronics", "Software"], tools: "Raspberry Pi Pico, OLED (I2C), C++, Arduino IDE",
       text: "A Raspberry Pi Pico handheld with my own version of the Chrome Dino game. I started this at a [PRISM Collective](https://prismcollective.ca) cyberdeck workshop and kept working on it afterwards. I wired it, wrote the game in C++ and debugged it on the device.",
       points: [
@@ -106,7 +107,7 @@ const SITE = {
     {
       slug: "farm-robot", title: "Farm robot", status: "In progress",
       hook: "Early concepts for a modular agricultural robot.",
-      thumb: "assets/thumbs/farm-robot.webp",
+      card: { image: "assets/cards/farm-robot.webp" },
       team: "[Sustainable Physical AI Society](https://uwspais.ca)", role: "Perception and vision, 2026 – present",
       skills: ["Robotics"],
       text: "We're exploring ways to use robotics in agriculture, with a modular robot that combines an all-terrain base, robotic arm and sensors.",
@@ -120,7 +121,7 @@ const SITE = {
     {
       slug: "marsivity", title: "Marsivity",
       hook: "A Mars survival game built with NASA data for the NASA Space Apps Challenge.",
-      thumb: "assets/thumbs/marsivity.webp",
+      card: { image: "assets/cards/marsivity.webp" },
       skills: ["Software", "Electronics"], tools: "Unity, C#, Arduino Uno",
       code: "https://github.com/wangjmryan/MARSivity",
       text: "Our team built a Mars survival game with NASA data for the [Junior Astronaut Mission Trainer](https://www.spaceappschallenge.org/2026/challenges/junior-astronaut-mission-trainer/) challenge at [NASA Space Apps](https://www.spaceappschallenge.org). The team has since overhauled it.",
@@ -141,7 +142,7 @@ const SITE = {
     {
       slug: "baseline", title: "Baseline: Garmin training dashboard", status: "In daily use",
       hook: "A dashboard for tracking sleep, recovery, workouts and nutrition.",
-      thumb: "assets/thumbs/baseline.webp",
+      card: { title: "Baseline", image: "assets/cards/baseline.webp" },
       skills: ["Software"], tools: "Python, Streamlit, SQLite, Gemini API",
       code: "https://github.com/wangjmryan/baseline",
       text: "A dashboard for tracking sleep, recovery, workouts and nutrition. I built this to get a better picture of how I'm recovering and training for my first sprint triathlon.",
@@ -151,7 +152,7 @@ const SITE = {
     {
       slug: "cad", title: "CAD projects",
       hook: "A Stirling engine in Onshape and a pressure plate in SolidWorks.",
-      thumb: "assets/thumbs/stirling.webp",
+      card: { image: "assets/cards/cad.webp", video: "assets/cards/cad.mp4" },
       skills: ["Mechanical"], tools: "Onshape, SolidWorks, 2D drawings",
       text: "A Stirling engine in Onshape and a pressure plate in SolidWorks, modelled by following tutorials to learn each program.",
       points: ["**Stirling engine:** 15 parts, with 12 mates connecting the piston, displacer and flywheel.", "**Pressure plate:** the part and its 2D drawing."],
@@ -163,38 +164,32 @@ const SITE = {
     },
   ],
 
-  // Newest first. Keep each text to one short line. Links work in title, role and text. logo is a picture with a
-  // see-through background; oneColour lets it turn white in dark mode.
+  // Newest first. Links work in title and role. logo is a picture with a
+  // see-through background.
   experience: [
     {
       title: "[Waterloo Underwater Technology Team](https://wutt.info/)", dates: "Sep 2026 – now", role: "Mechanical team",
       logo: "assets/logos/wutt.webp",
-      text: "Built our [underwater ROV](#rov)'s frame. Now designing a float.",
     },
     {
       title: "[Sustainable Physical AI Society](https://uwspais.ca)", dates: "Nov 2026 – now", role: "Perception and vision",
-      logo: "assets/logos/spais.webp", oneColour: true,
-      text: "Wrote the requirements for our [farm robot](#farm-robot).",
+      logo: "assets/logos/spais.webp",
     },
     {
       title: "[CUTC 2027](https://www.cutc.ca)", dates: "Nov 2026 – now", role: "Operations team",
       logo: "assets/logos/cutc.webp",
-      text: "Finding speakers for a student tech conference.",
     },
     {
       title: "[Lifeguard and swim instructor](https://www.newmarket.ca/swimming)", dates: "Jul 2025 – Nov 2026", role: "Town of Newmarket, Champion Swimming",
-      logo: "assets/logos/newmarket.webp", oneColour: true,
-      text: "Taught 60+ youth to swim.",
+      logo: "assets/logos/newmarket.webp",
     },
     {
       title: "Central York Leadership Group", dates: "Nov 2023 – Jun 2026", role: "Co-president",
       logo: "assets/logos/cylg.webp",
-      text: "Led about 20 students through 15+ community events.",
     },
     {
       title: "Coins & Connections", dates: "Nov 2023 – 2026", role: "Co-founder",
       logo: "assets/logos/coins-and-connections.webp",
-      text: "Ran free financial literacy workshops for 100+ youth.",
     },
   ],
 

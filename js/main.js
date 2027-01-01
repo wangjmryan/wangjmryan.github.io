@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    You shouldn't need to edit this to change content. In order:
      1. Helpers   — making HTML elements, inline links, icons
-     2. Home      — the tabs and the list under them
+     2. Home      — the tabs and what is under them
      3. Popout    — one project or poem, opened over the page at #slug
      4. Theme     — light / dark
    ========================================================================== */
@@ -65,14 +65,30 @@
 
   // Each tab has its own address too: #experience, #about. No address means projects.
   const TABS = {
-    projects: () => SITE.projects.map((p) => h("a", { class: "item", href: "#" + p.slug },
-      h("b", null, p.title), h("span", null, p.hook),
-      p.media && h("img", { src: p.thumb || p.media[0].image, alt: "", width: 112, height: 84 }))),
+    projects: () => SITE.projects.map(card),
     experience: () => SITE.experience.map((e) => h("div", { class: "item job" },
-      e.logo && h("img", { class: e.oneColour && "one-colour", src: e.logo, alt: "" }),
-      h("b", null, e.title, h("small", null, h("em", null, e.role), " · ", e.dates)), h("span", null, e.text))),
+      e.logo && h("img", { src: e.logo, alt: "" }),
+      h("b", null, e.title, h("small", null, h("em", null, e.role), e.dates)))),
     about: () => SITE.aboutMe.map((t) => t.image ? figure(t) : tile(t)),
   };
+
+  function card(p) {
+    const c = { image: p.media?.[0].image, ...p.card };
+    return h("a", { class: "card", href: "#" + p.slug },
+      c.video ? loop(c) : c.image && h("img", { class: c.cutout && "cutout", src: c.image, alt: "" }),
+      h("div", null, h("b", null, c.title || p.title), h("span", null, p.hook)));
+  }
+
+  // A silent clip that plays only while it's on screen. With reduced motion it stays a still.
+  const onScreen = new IntersectionObserver((seen) => {
+    for (const { target, isIntersecting } of seen) isIntersecting ? target.play().catch(() => {}) : target.pause();
+  });
+  function loop(c) {
+    const video = h("video", { src: c.video, poster: c.image, loop: true, playsinline: true, preload: "none", "aria-hidden": "true", tabindex: "-1" });
+    video.muted = true;      // set here, because browsers only autoplay silent videos
+    if (!reduceMotion.matches) onScreen.observe(video);
+    return video;
+  }
 
   function tile(t) {
     const poem = t.poem && SITE.poems.find((p) => p.slug === t.poem).poem;
@@ -301,7 +317,7 @@
       a.setAttribute("aria-current", String(a.hash === "#" + name));
       if (a.hash === "#" + name) $("[data-heading]").textContent = a.textContent;
     }
-    $("[data-items]").className = name === "about" ? "tiles" : "items";
+    $("[data-items]").className = { projects: "cards", experience: "items", about: "tiles" }[name];
     $("[data-items]").replaceChildren(...TABS[name]().map((row) => h("li", null, row)));
     if (main.getBoundingClientRect().top < 0) main.scrollIntoView();     // start the new list from its top
   }
