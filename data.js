@@ -162,32 +162,60 @@ const SITE = {
     },
   ],
 
-  // Newest first. Links work in title and role. logo is a picture with a
+  // Newest first. href makes the card a link. Or give it a slug, with text, points and
+  // media like a project's, and it opens a popout. logo is a picture with a
   // see-through background.
   experience: [
     {
-      title: "[Waterloo Underwater Technology Team](https://wutt.info/)", dates: "Sep 2026 – now", role: "Mechanical team",
+      title: "Waterloo Underwater Technology Team", dates: "Sep 2026 – now", role: "Mechanical team",
+      href: "https://wutt.info/",
       logo: "assets/logos/wutt.webp",
     },
     {
-      title: "[Sustainable Physical AI Society](https://uwspais.ca)", dates: "Nov 2026 – now", role: "Perception and vision",
+      title: "Sustainable Physical AI Society", dates: "Nov 2026 – now", role: "Perception and vision",
+      href: "https://uwspais.ca",
       logo: "assets/logos/spais.webp",
     },
     {
-      title: "[CUTC 2027](https://www.cutc.ca)", dates: "Nov 2026 – now", role: "Operations team",
+      title: "CUTC 2027", dates: "Nov 2026 – now", role: "Operations team",
+      href: "https://www.cutc.ca",
       logo: "assets/logos/cutc.webp",
     },
     {
-      title: "[Town of Newmarket, Champion Swimming](https://www.newmarket.ca/swimming)", dates: "Jul 2025 – Nov 2026", role: "Lifeguard and swim instructor",
+      title: "Town of Newmarket, Champion Swimming", dates: "Jul 2025 – Nov 2026", role: "Lifeguard and swim instructor",
+      href: "https://www.newmarket.ca/swimming",
       logo: "assets/logos/newmarket.webp",
     },
     {
       title: "Central York Leadership Group", dates: "Nov 2023 – Jun 2026", role: "Co-president",
       logo: "assets/logos/cylg.webp",
+      slug: "cylg",
+      text: "A youth group that runs community events in Newmarket and Aurora. I joined in 2023, became events chair, then co-led about 20 students.",
+      points: [
+        "**Career Carnival:** a career fair with carnival games. I planned its return in April 2026, with 10 professionals and 60+ visitors.",
+        "**Committees:** quieter members weren't speaking up, so I suggested small teams, each with one point person. More people started sharing ideas.",
+        "**Community:** 70+ meals with the food pantry, park cleanups, and $1,500+ raised for youth programs.",
+        "**In the news:** [Newmarket Today](https://www.newmarkettoday.ca/inspire/inspire-students-lead-group-that-builds-leadership-skills-through-volunteering-11792120) and [YorkRegion.com](https://www.yorkregion.com/news/new-youth-speakers-series-ignites-spark-in-teens-from-newmarket-aurora-stouffville-markham-richmond-hill/article_e8db6be3-d671-5eb6-bf37-39dd39384154.html).",
+      ],
+      media: [
+        { image: "assets/cylg_prizes.webp", alt: "Rows of small stuffed animals, basketballs and soccer balls laid out on a table", caption: "Career Carnival prizes" },
+      ],
     },
     {
       title: "Coins & Connections", dates: "Nov 2023 – 2026", role: "Co-founder",
       logo: "assets/logos/coins-and-connections.webp",
+      slug: "coins-and-connections",
+      text: "Free money workshops for kids in York Region, which I started with a classmate in high school. We ran 8 workshops, then online seminars, for 100+ youth.",
+      points: [
+        "**Workshops:** budgeting, saving, credit and investing, with activities like making origami piggy banks.",
+        "**Turnout:** hardly anyone came at first. We built a [website](https://sites.google.com/view/coins-and-connections), put up posters and got into the local papers, and people started showing up.",
+        "**Funding:** $2,000+ in Promise1000 grants.",
+        "**In the news:** [Aurora Today](https://www.auroratoday.ca/local-news/aurora-students-set-up-financial-literacy-workshops-for-peers-9627487), [YorkRegion.com](https://www.yorkregion.com/news/path-to-financial-independence-aurora-students-launch-financial-literacy-program-for-youth/article_9a8bebac-5bd7-5577-9c5b-0fbad6437e32.html) and [The Auroran](https://www.newspapers-online.com/auroran/williams-students-working-to-spread-financial-literacy-through-coins-connections/).",
+      ],
+      media: [
+        { image: "assets/coins_piggy_banks.webp", alt: "Two hands holding up blue origami boxes with pig faces drawn on them", caption: "Piggy banks from the credit workshop" },
+        { image: "assets/coins_workshop.webp", alt: "A meeting room with a slide on the screen: Session 2, Intro to the Stock Market", caption: "Before the stock market workshop", ratio: "16 / 9" },
+      ],
     },
   ],
 

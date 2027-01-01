@@ -10,7 +10,7 @@ else stays quiet. Chosen by Ryan in December 2026, with the cards in January 202
   dark twin.
 - **404 page**: a fork in the road from Frost's "The Road Not Taken". One road goes home, the
   other to a random project. Its trees are the only yellow, and it carries its own styles.
-- **Cards**: projects, experience and About me all sit on raised tiles with 16px corners. Only project cards have a soft shadow, and they lift on hover.
+- **Cards**: projects, experience and About me all sit on raised tiles with 16px corners. Anything you can click lifts on hover and sinks when pressed, with a soft shadow on cards. What isn't a link stays flat and still.
 - **Bubbles**: interests, and each project's skills (filled) and tools (outlined). They aren't links.
 - **Home**: name, short bio, buttons, three tabs (Projects, Experience, About me), then the cards:
   picture, name, one line. The first two projects are big and the rest go in threes. Experience gets a logo, name, role and dates, with no description. The tabs stay in reach at the top.
