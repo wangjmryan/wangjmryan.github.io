@@ -178,7 +178,7 @@ const SITE = {
       logo: "assets/logos/cutc.webp",
     },
     {
-      title: "[Lifeguard and swim instructor](https://www.newmarket.ca/swimming)", dates: "Jul 2025 – Nov 2026", role: "Town of Newmarket, Champion Swimming",
+      title: "[Town of Newmarket, Champion Swimming](https://www.newmarket.ca/swimming)", dates: "Jul 2025 – Nov 2026", role: "Lifeguard and swim instructor",
       logo: "assets/logos/newmarket.webp",
     },
     {
