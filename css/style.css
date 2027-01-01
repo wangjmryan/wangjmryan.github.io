@@ -58,7 +58,7 @@ h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 h1, h2, h3, b { font-weight: 600; }
 ul, ol { padding: 0; list-style: none; }
 img, video { display: block; max-width: 100%; height: auto; }
-p, .points li, .item span { text-wrap: pretty; }
+p, .points li, .job span { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 a:hover, button:hover { color: var(--accent); }
@@ -138,51 +138,57 @@ main { margin-top: clamp(1.25rem, 3.5vw, 2.5rem); }
 }
 .tabs a:focus-visible { outline-offset: 0; border-radius: 1.25rem; }
 
-.items { border-bottom: 1px solid var(--rule); }
-.items:empty { min-height: 100dvh; border: 0; }      /* until data.js arrives, so the footer doesn't jump */
-.items li { border-top: 1px solid var(--rule); }
-.item {
-  display: grid;
-  grid-template-columns: 1fr 6rem;
-  gap: 0.15rem 1.25rem;
-  align-items: center;
-  padding: 0.7rem 0;
+ul:is(.cards, .items):empty { min-height: 100dvh; border: 0; }      /* until data.js arrives, so the footer doesn't jump */
+
+/* Projects: the first two are big, the rest go in threes. One or two left over at the end stretch to fill their row. */
+.cards { display: grid; gap: 1.25rem; }
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--raised);
+  box-shadow: 0 1px 2px rgb(20 30 30 / 0.05), 0 4px 14px rgb(20 30 30 / 0.05);
   text-decoration: none;
+  transition: translate 200ms, box-shadow 200ms;
 }
-.item b { align-self: end; font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.15; letter-spacing: -0.02em; }
-.item span { grid-column: 1; align-self: start; color: var(--muted); line-height: 1.4; }
-.item img { grid-column: 2; grid-row: 1 / 3; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
-.item small { display: block; margin: 0.15rem 0; color: var(--muted); font-size: 0.9375rem; font-weight: 400; line-height: 1.4; letter-spacing: 0; }
-.item:not(:has(img)) { grid-template-columns: 1fr; }   /* no picture: text takes the full width */
-.item b { transition: color 160ms; }
-a.item:hover b { color: var(--accent); }
-@media (min-width: 56rem) {     /* name, line and picture side by side; the line starts level with the intro */
-  .item, .item:not(:has(img)) { grid-template-columns: 1fr calc(50% - 10.5rem) 7rem; gap: 0 1.5rem; min-height: 5rem; }
-  .item b, .item span { align-self: center; grid-row: 1; }
-  .item span { grid-column: 2; }
-  .item img { grid-column: 3; grid-row: 1; }
-}
-
-/* Experience: the logo comes first */
-.item.job { grid-template-columns: 3.5rem 1fr; gap: 0 1.25rem; }
-.job img { grid-column: 1; align-self: start; width: 3.5rem; height: 3rem; aspect-ratio: auto; object-fit: contain; border-radius: 0; }
-.job b, .job span { grid-column: 2; }
-.job span { margin-top: 0.3rem; color: var(--ink); }
-.job b a { text-decoration: none; }
-.job em { color: var(--ink); font-style: normal; font-weight: 600; }     /* the role stands out from the dates */
-[data-mode="dark"] .job img { filter: brightness(1.3); }      /* some logos are dark on their own */
-[data-mode="dark"] .job .one-colour { filter: brightness(0) invert(1); }
+.card:hover { color: inherit; translate: 0 -3px; box-shadow: 0 2px 4px rgb(20 30 30 / 0.07), 0 12px 28px rgb(20 30 30 / 0.12); }
+.card:focus-visible { border-radius: 16px; }
+.card :is(img, video) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.card .cutout { padding: 1.5rem 1.5rem 0.25rem; object-fit: contain; }
+.card div { padding: 1rem 1.25rem 1.25rem; }
+.card b { display: block; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.02em; transition: color 160ms; }
+.card:hover b { color: var(--accent); }
+.card span { display: block; margin-top: 0.2rem; color: var(--muted); line-height: 1.4; text-wrap: pretty; }
+@media (min-width: 40rem) { .cards { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 56rem) {
-  .item.job { grid-template-columns: 3.5rem 1fr calc(50% - 2rem); gap: 0 1.5rem; }
-  .job b { margin-right: -1rem; font-size: clamp(1.35rem, 2.15vw, 1.7rem); }      /* the longest name and its arrow fit on one line */
-  .job img { grid-column: 1; align-self: center; }
-  .job span { grid-column: 3; margin: 0; }
+  .cards { grid-template-columns: repeat(6, 1fr); }
+  .cards li { grid-column: span 2; }
+  .cards li:is(:nth-child(-n + 2), :nth-last-child(2):nth-child(3n), :last-child:nth-child(3n + 1)) { grid-column: span 3; }
+  .cards li:nth-child(n + 3):last-child:nth-child(3n) { grid-column: 1 / -1; }
+  .cards li:nth-child(-n + 2) :is(img, video) { aspect-ratio: 1.6; }
+  .cards li:nth-child(-n + 2) b { font-size: 1.6rem; }
 }
 
+/* Experience */
+.job img { object-fit: contain; }
+.job b { font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.02em; }
+.job b a { text-decoration: none; }
+.job small { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.9375rem; font-weight: 400; line-height: 1.4; letter-spacing: 0; }
+.job em { color: var(--ink); font-style: normal; font-weight: 600; }     /* the role stands out from the dates */
+.job span { line-height: 1.4; }
+.items { display: grid; gap: 1.25rem; }
+.job { display: grid; grid-template-columns: auto 1fr; gap: 0 1.1rem; align-content: center; height: 100%; padding: 1.1rem 1.25rem 1.1rem 1.1rem; border-radius: 16px; background: var(--raised); }
+.job img { grid-row: 1 / 3; width: 3.75rem; height: 3.75rem; padding: 0.5rem; align-self: start; border-radius: 12px; background: #EEF0EE; }     /* pale in dark mode too, since some logos are dark */
+.job span { margin-top: 0.3rem; }
+@media (min-width: 56rem) {
+  .items { grid-template-columns: 1fr 1fr; }
+  .job img { width: 4.5rem; height: 4.5rem; padding: 0.7rem; align-self: center; }
+}
 /* One arrow goes to another page. Two arrows open a popout here. */
-.job b a, a.item b { padding-right: 1.1em; }
-.job b a { display: inline-block; }
-.job b a::after, a.item b::after, a.tile::after {
+.job b a { display: inline-block; padding-right: 1.1em; }
+.job b a::after, a.tile::after {
   content: "";
   position: absolute;     /* out of the line, so it never wraps away from the last word */
   width: 1.125rem;
@@ -192,7 +198,7 @@ a.item:hover b { color: var(--accent); }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M8 6h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
   opacity: 0.55;
 }
-a.item b::after, a.tile[href^="#"]::after {
+a.tile[href^="#"]::after {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 5H19v4.5M19 5l-5.5 5.5M9.5 19H5v-4.5M5 19l5.5-5.5'/%3E%3C/svg%3E");
   opacity: 0.45;
 }
@@ -207,7 +213,7 @@ a.tile small { padding-right: 1.75rem; }
   gap: 0.75rem;
   height: 100%;
   padding: 1.25rem 1.4rem;
-  border-radius: 6px;
+  border-radius: 16px;
   background: var(--raised);
   text-decoration: none;
 }
@@ -263,7 +269,7 @@ a.tile:hover b { color: var(--accent); }
 .verse small { margin-top: auto; color: inherit; opacity: 0.75; }
 .tiles figure { display: flex; flex-direction: column; height: 100%; }
 .tiles .full { position: relative; flex: 1 0 auto; width: 100%; max-height: 34rem; aspect-ratio: 3 / 4; cursor: zoom-in; }
-.tiles .full img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 6px; object-fit: cover; }
+.tiles .full img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 16px; object-fit: cover; }
 @media (min-width: 40rem) {      /* tablets: two columns, with the race across both */
   .tiles { grid-template-columns: 1fr 1fr; }
   .tiles li:nth-child(3) { grid-column: span 2; }
