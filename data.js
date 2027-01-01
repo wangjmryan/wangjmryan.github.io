@@ -70,10 +70,8 @@ const SITE = {
         "**Elbow:** picked a motor to hold 10 lb at the fingertips, which I calculated needs 23.6 N·m with a 1.5x margin.",
         "**Gripper:** the linkages kept flipping and hitting the fingers. I traced it with interference detection and repositioned the horn.",
       ],
-      media: [
-        { image: "assets/lower_arm.webp", alt: "CAD render of the lower arm: a black forearm motor, two aluminum frames joined by a silver wrist motor, and a gripper with two fingers", caption: "The full arm, 322 mm from elbow to fingertips", ratio: "16 / 9" },
-        { model: "assets/lower_arm_moving.stl", runs: "arm", image: "assets/lower_arm_frames.webp", alt: "3D model of the lower arm, with the forearm and wrist frames in orange", caption: "Drag the claw or a frame to move it, or the background to look around. My frames are in orange; the motors and gripper are simplified.", ratio: "16 / 9" },
-      ],
+      wide: true,
+      media: [{ model: "assets/lower_arm_moving.stl", runs: "arm", image: "assets/lower_arm.webp", alt: "3D model of the lower arm, with the forearm and wrist frames in orange", caption: "Drag the claw or a frame to move it, or the background to look around. My frames are in orange; the motors and gripper are simplified.", ratio: "9 / 4" }],
     },
     {
       slug: "robot-navigation", title: "Robot navigation in simulation",

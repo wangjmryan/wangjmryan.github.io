@@ -574,10 +574,11 @@
       }
       // Move that joint so the part follows the pointer.
       function move(e) {
-        const { id, min, max } = grip.joint, nudge = (max - min) / 200;
+        const { id, min, max } = grip.joint, nudge = (max - min) / 200, v = view();
+        const point = grip.point.call ? grip.point(at, v[6], v[10]) : grip.point;
         const spotAt = (value) => {
           const turn = (m, p) => [0, 1, 2].map((k) => m[k] * p[0] + m[4 + k] * p[1] + m[8 + k] * p[2] + m[12 + k]);
-          const [x, y, z] = turn(view(), turn(partMatrix(moving.pose({ ...at, [id]: value })[grip.part]), grip.point.map((v, i) => (v - c[i]) / r)));
+          const [x, y, z] = turn(v, turn(partMatrix(moving.pose({ ...at, [id]: value })[grip.part]), point.map((v, i) => (v - c[i]) / r)));
           const scale = canvas.clientHeight / 2 / Math.tan(0.3) / -z;
           return [x * scale, -y * scale];
         };
@@ -594,7 +595,7 @@
           cy, sy * st, -sy * ct, 0,
           -sy, cy * st, -cy * ct, 0,
           0, ct, st, 0,
-          0, 0, joints ? -2.4 - 1.1 * Math.abs(Math.sin(at.wrist) * Math.sin(at.forearm)) : -3.2, 1];     // further back when the arm points up or down
+          0, 0, joints ? -2.7 - 0.95 * Math.sin(at.wrist) ** 2 : -3.2, 1];     // further back when the wrist is bent, so it all fits
       }
 
       function frame(now) {
