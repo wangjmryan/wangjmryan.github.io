@@ -346,7 +346,7 @@
     pop.replaceChildren(h("div", { class: "pop" },
       h("header", null, title,
         h("div", { class: "pop-buttons" }, !p.poem && [step("prev", "Previous", -1, "ArrowLeft"), step("next", "Next", 1, "ArrowRight")], iconButton("close", "Close", { onclick: close }))),
-      p.poem ? h("p", { class: "poem" }, p.poem) : h("div", { class: "body" + (p.media ? "" : " no-media") }, media(p),
+      p.poem ? h("p", { class: "poem" }, p.poem) : h("div", { class: "body" + (!p.media ? " no-media" : p.media.length > 3 ? " wide" : "") }, media(p),
         h("div", null, byline(p), p.text && h("p", null, p.text),
           p.points && h("ul", { class: "points" }, p.points.map((t) => h("li", null, t))),
           bubbles(p), codeLink(p)))));
@@ -376,7 +376,7 @@
     return a;
   }
 
-  // The first is big; the rest sit side by side below it.
+  // The first is big; the rest sit side by side below it, or in pairs when there are more than three in all (.wide in the CSS).
   function media(p) {
     if (!p.media) return null;
     const [first, ...rest] = p.media.map(figure);

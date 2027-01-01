@@ -347,6 +347,21 @@ figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.8125rem; line
 .model { display: block; width: 32rem; max-width: 100%; max-height: var(--tall); aspect-ratio: var(--ratio); background: #EEF0EE; cursor: grab; touch-action: pan-y; }   /* vertical drags still scroll */
 .model:active { cursor: grabbing; }
 
+/* More than three pictures: the first across the top, the text under it, then pairs, with an odd one at the end across. */
+.wide .media { display: contents; }
+.wide .row { order: 2; flex-wrap: wrap; row-gap: 1.25rem; margin: 0; }
+.wide .row figure { flex-basis: 40%; }
+.wide .full { width: 100%; }
+@media (min-width: 56rem) {
+  .body.wide { grid-template-columns: minmax(0, 1fr); }
+  .wide .media > figure img { max-height: 25rem; }
+  .wide .row img { max-height: none; }
+  .body.wide > :last-child { position: static; display: grid; grid-template: auto auto 1fr / 1fr 1fr; column-gap: 3rem; max-width: none; }
+  .wide .points { grid-area: 1 / 2 / 4; margin-top: 0; }
+  .pop .wide .tags { margin-top: 1.5rem; }
+  .wide .code { place-self: start; }
+}
+
 .points { margin-top: 1.75rem; }
 .points li { position: relative; padding-left: 1.25rem; }
 .points b { font-weight: 600; }

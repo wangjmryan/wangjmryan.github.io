@@ -18,7 +18,7 @@ else stays quiet. Chosen by Ryan in December 2026.
   want most. Everything else is a 44px icon with a label that shows on hover and
   is read out by screen readers.
 - **Popout**: a project opens over the page (full screen on phones) with its
-  pictures beside the text, all of them showing: one big, the rest in a row below. Each bullet starts with a bold word or two. Videos wait
+  pictures beside the text, all of them showing: one big, the rest in a row below. With more than three pictures, the big one goes across the top, the text under it, and the rest in pairs. Each bullet starts with a bold word or two. Videos wait
   behind a play button. It has its own address; the arrow keys step through the
   projects, and Esc, the back button or a click outside closes it.
 - **Links**: one arrow means another page, which opens in a new tab. Two arrows
