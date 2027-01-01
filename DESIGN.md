@@ -13,7 +13,7 @@ else stays quiet. Chosen by Ryan in December 2026, with the cards in January 202
 - **Cards**: projects, experience and About me all sit on raised tiles with 16px corners. Only project cards have a soft shadow, and they lift on hover.
 - **Bubbles**: interests, and each project's skills (filled) and tools (outlined). They aren't links.
 - **Home**: name, short bio, buttons, three tabs (Projects, Experience, About me), then the cards:
-  picture, name, one line. The first two projects are big and the rest go in threes. Experience gets a logo and one short line each. The tabs stay in reach at the top.
+  picture, name, one line. The first two projects are big and the rest go in threes. Experience gets a logo, name, role and dates, with no description. The tabs stay in reach at the top.
 - **Buttons**: the résumé is the only filled button, because it's what recruiters
   want most. Everything else is a 44px icon with a label that shows on hover and
   is read out by screen readers.

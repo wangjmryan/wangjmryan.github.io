@@ -68,7 +68,7 @@
     projects: () => SITE.projects.map(card),
     experience: () => SITE.experience.map((e) => h("div", { class: "item job" },
       e.logo && h("img", { src: e.logo, alt: "" }),
-      h("b", null, e.title, h("small", null, h("em", null, e.role), " · ", e.dates.replace(/ /g, "\u00a0").replace("–", "–\u2060"))), h("span", null, e.text))),
+      h("b", null, e.title, h("small", null, h("em", null, e.role), e.dates)))),
     about: () => SITE.aboutMe.map((t) => t.image ? figure(t) : tile(t)),
   };
 

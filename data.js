@@ -164,38 +164,32 @@ const SITE = {
     },
   ],
 
-  // Newest first. Keep each text to one short line. Links work in title, role and text. logo is a picture with a
+  // Newest first. Links work in title and role. logo is a picture with a
   // see-through background.
   experience: [
     {
       title: "[Waterloo Underwater Technology Team](https://wutt.info/)", dates: "Sep 2026 – now", role: "Mechanical team",
       logo: "assets/logos/wutt.webp",
-      text: "Built our [underwater ROV](#rov)'s frame. Now designing a float.",
     },
     {
       title: "[Sustainable Physical AI Society](https://uwspais.ca)", dates: "Nov 2026 – now", role: "Perception and vision",
       logo: "assets/logos/spais.webp",
-      text: "Wrote the requirements for our [farm robot](#farm-robot).",
     },
     {
       title: "[CUTC 2027](https://www.cutc.ca)", dates: "Nov 2026 – now", role: "Operations team",
       logo: "assets/logos/cutc.webp",
-      text: "Finding speakers for a student tech conference.",
     },
     {
       title: "[Lifeguard and swim instructor](https://www.newmarket.ca/swimming)", dates: "Jul 2025 – Nov 2026", role: "Town of Newmarket, Champion Swimming",
       logo: "assets/logos/newmarket.webp",
-      text: "Taught 60+ youth to swim.",
     },
     {
       title: "Central York Leadership Group", dates: "Nov 2023 – Jun 2026", role: "Co-president",
       logo: "assets/logos/cylg.webp",
-      text: "Led about 20 students through 15+ community events.",
     },
     {
       title: "Coins & Connections", dates: "Nov 2023 – 2026", role: "Co-founder",
       logo: "assets/logos/coins-and-connections.webp",
-      text: "Ran free financial literacy workshops for 100+ youth.",
     },
   ],
 
