@@ -28,10 +28,11 @@ const ARM = (() => {
       { id: "forearm", label: "Forearm", min: -1.571, max: 1.571, start: 0 },
     ],
     // Dragging a part moves this joint; the point is a spot on the part that follows the pointer.
+    // On the forearm it is whichever side faces the viewer, who is towards (y, z).
     grips: {
       fingerA: ["claw", [0.3, 0, 0.045]], fingerB: ["claw", [0.3, 0, -0.045]],
       wrist: ["wrist", HAND], horn: ["wrist", HAND], linkA: ["wrist", HAND], linkB: ["wrist", HAND],
-      forearm: ["forearm", [0.06, 0, 0.032]],
+      forearm: ["forearm", (at, y, z) => { const a = Math.atan2(z, y) - at.forearm; return [0.06, 0.04 * Math.cos(a), 0.04 * Math.sin(a)]; }],
     },
     pose(at) {
       const forearm = turnX(at.forearm), wrist = times(forearm, turnZ(at.wrist, WRIST));
@@ -47,7 +48,7 @@ const ARM = (() => {
         fingerA: times(wrist, slide(z - PIN[1])), fingerB: times(wrist, slide(PIN[1] - z)),
       };
     },
-    // Until someone touches it, it shows what it can do.
-    demo: (ms) => ({ claw: 0.5 + 0.5 * Math.cos(ms / 900), wrist: 0.7 * Math.sin(ms / 1900), forearm: 0.35 * Math.sin(ms / 3100) }),
+    // Until someone touches it, the claw and wrist move gently. The forearm stays still.
+    demo: (ms) => ({ claw: 0.5 + 0.5 * Math.cos(ms / 1400), wrist: 0.45 * Math.sin(ms / 2800), forearm: 0 }),
   };
 })();
