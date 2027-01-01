@@ -113,7 +113,8 @@ const SITE = {
       media: [
         { image: "assets/marsivity_solar_flare.webp", alt: "Green and purple lights in the night sky over the base", caption: "Solar flare", ratio: "16 / 9" },
         { image: "assets/marsivity_new_tools.webp", alt: "A tool shed in the greenhouse with a green sprayer, a shovel hanging on a pegboard and a lamp", caption: "My sprayer, shovel and lamp", ratio: "16 / 9" },
-        { image: "assets/marsivity_hologram.webp", alt: "Gloved hands in front of a glowing hologram of Mars inside the base", caption: "The hub", ratio: "16 / 9" },
+        { image: "assets/marsivity_crops.webp", alt: "Watermelons and tomatoes growing in a soil bed inside the greenhouse", caption: "Greenhouse", ratio: "16 / 9" },
+        { image: "assets/marsivity_hub_hologram.webp", alt: "A glowing hologram of Mars in the middle of the base's domed hub", caption: "The hub", ratio: "16 / 9" },
         { image: "assets/marsivity_rover.webp", alt: "Driving the rover across red ground, hands on the wheel, with the base ahead", caption: "Driving through Gale Crater", ratio: "16 / 9" },
       ],
     },
