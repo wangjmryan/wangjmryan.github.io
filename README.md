@@ -29,6 +29,7 @@ themselves.
   with `image` as the picture used where 3D doesn't work.
   The Stirling engine also has `runs: true`: `js/stirling.js` says how its parts
   move, and depends on that exact STL, so don't swap the file without updating it.
+  The robot arm has `runs: "arm"`, which does the same with `js/arm.js`.
 
 To check for typos and missing photos, run `node tools/check.js`.
 
@@ -43,6 +44,7 @@ or quote in `data.js`. Press F12 → Console: it shows the line number.
 | `css/style.css` | All styling. Colours are at the top, light and dark |
 | `js/main.js` | Turns `data.js` into the page |
 | `js/stirling.js` | How the Stirling engine's wheel, rods and piston move |
+| `js/arm.js` | How the robot arm's claw, wrist and forearm move |
 | `index.html` | Your name, bio and links, plus the title and link-preview text |
 | `js/count.js` | GoatCounter's visit counter (their file, unchanged). Your site code is in `index.html` |
 | `404.html` | "Page not found", self-contained |
