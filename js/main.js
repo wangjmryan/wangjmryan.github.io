@@ -403,7 +403,7 @@
     const img = () => h("button", { class: "full", "aria-label": "Enlarge photo: " + m.alt, onclick: () => enlarge(m) },
       h("img", { src: m.image, alt: "" }));
     return h("figure", { style: m.ratio && "--ratio: " + m.ratio },
-      m.model ? modelViewer(m.model, m.alt, img, m.runs && STIRLING)
+      m.model ? modelViewer(m.model, m.alt, img, m.runs === "arm" ? ARM : m.runs && STIRLING)
         : m.video ? player(m)
           : img(),
       m.caption && h("figcaption", null, m.caption));
@@ -424,10 +424,18 @@
 
   // A binary STL drawn with plain WebGL in light grey with thin outlines, turning slowly;
   // drag to turn it. No WebGL or no file: show the fallback pictures instead.
-  // With an engine (js/stirling.js), dragging its wheel runs it.
-  function modelViewer(url, alt, fallback, engine) {
+  // With an engine (js/stirling.js), dragging its wheel runs it. With joints (js/arm.js), dragging a part or a slider moves it.
+  function modelViewer(url, alt, fallback, moving) {
+    const joints = moving?.joints, engine = joints ? null : moving;
     const canvas = h("canvas", { class: "model", role: "img", tabindex: "0", "aria-label": alt + ". Drag, or use the " + (engine ? "left and right arrow keys, to turn it. Drag the wheel, or use the up and down arrow keys, to run it." : "arrow keys, to turn it.") });
-    const fig = h("div", null, canvas);
+    let touched = reduceMotion.matches;
+    const at = {}, sliders = (joints || []).map((j) => {
+      at[j.id] = j.start;
+      return h("input", { type: "range", min: j.min, max: j.max, step: (j.max - j.min) / 100, value: j.start,
+        oninput: (e) => { touched = true; at[j.id] = +e.target.value; },
+        onkeydown: (e) => e.stopPropagation() });     // the arrow keys move the slider, not the popout
+    });
+    const fig = h("div", null, canvas, joints && h("div", { class: "joints" }, joints.map((j, i) => h("label", null, j.label, sliders[i]))));
     const gl = canvas.getContext("webgl");
     if (!gl) return fallback();
     const giveUp = () => { const pics = fallback(); if (pics) fig.replaceWith(pics); else fig.remove(); };
@@ -455,7 +463,7 @@
 
       // Outline every edge where two faces meet at more than 30°.
       const lines = [], open = new Map();
-      const parts = (engine ? engine.parts : [[0]]).map(([start, move]) => ({ start, move }));
+      const parts = (moving ? moving.parts : [[0]]).map(([start, move, own]) => ({ start, move, own }));
       const key = (i) => pos[i].toFixed(4) + "," + pos[i + 1].toFixed(4) + "," + pos[i + 2].toFixed(4);
       for (let t = 0; t < n * 9; t += 9) {
         const part = parts.find((p) => p.start === t / 9);
@@ -478,9 +486,9 @@
         "attribute vec3 p,n;uniform mat4 mv,pr,part;varying vec3 vn;" +
         "void main(){vn=mat3(mv)*mat3(part)*n;gl_Position=pr*mv*part*vec4(p,1.);}"));
       gl.attachShader(prog, shader(gl.FRAGMENT_SHADER,
-        "precision mediump float;uniform float line;varying vec3 vn;" +
+        "precision mediump float;uniform float line;uniform vec3 tint;varying vec3 vn;" +
         "void main(){float d=max(dot(normalize(vn),normalize(vec3(-.45,.75,.5))),0.);" +
-        "gl_FragColor=vec4(line>.5?vec3(.25,.27,.26):vec3(.87,.89,.875)*(.66+.36*d),1.);}"));
+        "gl_FragColor=vec4(line>1.5?tint:line>.5?vec3(.25,.27,.26):tint*(.66+.36*d),1.);}"));
       gl.linkProgram(prog);
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return giveUp();
       gl.useProgram(prog);
@@ -493,18 +501,20 @@
       const u = (name) => gl.getUniformLocation(prog, name);
 
       // A part's move as a matrix, in the model's scaled and centred units.
-      const partMatrix = ({ turn, from, to }) => {
+      const partMatrix = (pose) => {
+        if (pose.length) return pose.map((v, i) => i < 12 || i > 14 ? v : (pose[i - 12] * c[0] + pose[i - 8] * c[1] + pose[i - 4] * c[2] + v - c[i - 12]) / r);
+        const { turn, from, to } = pose;
         const co = Math.cos(turn), si = Math.sin(turn), X = (v) => (v - c[0]) / r, Z = (v) => (v - c[2]) / r;
         return [co, 0, si, 0, 0, 1, 0, 0, -si, 0, co, 0,
           X(to[0]) - co * X(from[0]) + si * Z(from[1]), 0, Z(to[1]) - si * X(from[0]) - co * Z(from[1]), 1];
       };
       const still = partMatrix({ turn: 0, from: [0, 0], to: [0, 0] });
 
-      let yaw = 0.6, last = 0, dragX = null;
-      canvas.addEventListener("pointerdown", (e) => { grip = engine && grab(e); dragX = e.clientX; canvas.setPointerCapture(e.pointerId); });
+      let yaw = joints ? 0.45 : 0.6, last = 0, dragX = null;
+      canvas.addEventListener("pointerdown", (e) => { touched = true; grip = engine ? grab(e) : joints && hold(e); dragX = e.clientX; canvas.setPointerCapture(e.pointerId); });
       canvas.addEventListener("pointermove", (e) => {
         if (dragX === null) return;
-        if (grip) pull(e); else yaw += (e.clientX - dragX) * 0.01;
+        if (grip) joints ? move(e) : pull(e); else yaw += (e.clientX - dragX) * 0.01;
         dragX = e.clientX;
       });
       const release = (e) => { if (grip && (reduceMotion.matches || e.timeStamp - grip.time > 80)) speed = 0; dragX = grip = null; };
@@ -514,13 +524,13 @@
       canvas.addEventListener("keydown", (e) => {
         const step = { ArrowLeft: -0.2, ArrowRight: 0.2 }[e.key];
         const spin = engine && { ArrowUp: 0.2, ArrowDown: -0.2 }[e.key];
-        if (step) yaw += step;
+        if (step) { yaw += step; touched = true; }
         if (spin) { wheel += spin; speed = 0; }
         if (step || spin) e.preventDefault();
       });
 
       // The engine's wheel: its angle, and its speed in radians per ms. It starts with a push, then slows down.
-      let wheel = 0, speed = engine && !reduceMotion.matches ? -0.004 : 0, grip = null;
+      let demo = 0, wheel = 0, speed = engine && !reduceMotion.matches ? -0.004 : 0, grip = null;
 
       // Where a spot on the wheel is on the canvas, and how far away.
       function spot(angle, radius) {
@@ -553,6 +563,30 @@
         grip.time = e.timeStamp;
       }
 
+      // The joint to move for the part under the pointer, if any: each part is drawn in its own shade and that pixel read back.
+      function hold(e) {
+        paint(true);
+        const px = new Uint8Array(4), k = canvas.width / canvas.clientWidth;
+        gl.readPixels(Math.round(e.offsetX * k), Math.round(canvas.height - e.offsetY * k), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        paint();
+        const part = px[3] === 255 && parts[Math.round(px[0] / 10) - 1], found = part && moving.grips[part.move];
+        return found ? { part: part.move, joint: joints.find((j) => j.id === found[0]), point: found[1], x: e.clientX, y: e.clientY } : null;
+      }
+      // Move that joint so the part follows the pointer.
+      function move(e) {
+        const { id, min, max } = grip.joint, nudge = (max - min) / 200;
+        const spotAt = (value) => {
+          const turn = (m, p) => [0, 1, 2].map((k) => m[k] * p[0] + m[4 + k] * p[1] + m[8 + k] * p[2] + m[12 + k]);
+          const [x, y, z] = turn(view(), turn(partMatrix(moving.pose({ ...at, [id]: value })[grip.part]), grip.point.map((v, i) => (v - c[i]) / r)));
+          const scale = canvas.clientHeight / 2 / Math.tan(0.3) / -z;
+          return [x * scale, -y * scale];
+        };
+        const a = spotAt(at[id] - nudge), b = spotAt(at[id] + nudge), tx = (b[0] - a[0]) / 2, ty = (b[1] - a[1]) / 2;     // px it moves per nudge
+        const steps = ((e.clientX - grip.x) * tx + (e.clientY - grip.y) * ty) / Math.max(tx * tx + ty * ty, 0.02);
+        at[id] = Math.max(min, Math.min(max, at[id] + nudge * Math.max(-20, Math.min(20, steps))));
+        grip.x = e.clientX; grip.y = e.clientY;
+      }
+
       // Model is Z-up: turn about Z, stand it up, tip it 20° towards the viewer, move it back.
       function view() {
         const cy = Math.cos(yaw), sy = Math.sin(yaw), ct = Math.cos(0.35), st = Math.sin(0.35);
@@ -560,36 +594,45 @@
           cy, sy * st, -sy * ct, 0,
           -sy, cy * st, -cy * ct, 0,
           0, ct, st, 0,
-          0, 0, -3.2, 1];
+          0, 0, joints ? -2.4 - 1.1 * Math.abs(Math.sin(at.wrist) * Math.sin(at.forearm)) : -3.2, 1];     // further back when the arm points up or down
       }
 
       function frame(now) {
         if (!canvas.isConnected) return;              // the popout closed or changed
         const ms = Math.min(now - last, 50);
-        if (dragX === null && !reduceMotion.matches) yaw += ms * 0.0003;
-        if (!grip) { wheel += speed * ms; speed *= Math.exp(-ms / 2500); }
+        if (dragX === null && !reduceMotion.matches && !joints) yaw += ms * 0.0003;
+        if (joints && !touched) Object.assign(at, moving.demo(demo += ms));
+        sliders.forEach((s, i) => { s.value = at[joints[i].id]; });
+        if (engine && !grip) { wheel += speed * ms; speed *= Math.exp(-ms / 2500); }
         last = now;
         const dpr = window.devicePixelRatio || 1;
         const w = Math.round(canvas.clientWidth * dpr), ht = Math.round(canvas.clientHeight * dpr);
         if (canvas.width !== w || canvas.height !== ht) { canvas.width = w; canvas.height = ht; }
+        paint();
+        requestAnimationFrame(frame);
+      }
+
+      function paint(picking) {
+        const w = canvas.width, ht = canvas.height;
         gl.viewport(0, 0, w, ht);
         gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.uniformMatrix4fv(u("mv"), false, view());
         const f = 1 / Math.tan(0.3), a = w / ht;
         gl.uniformMatrix4fv(u("pr"), false, [f / a, 0, 0, 0, 0, f, 0, 0, 0, 0, -1.06, -1, 0, 0, -0.62, 0]);
-        const pose = engine ? engine.pose(wheel) : {};
-        const draw = (mode, from, to, per) => parts.forEach((p) => {
+        const pose = moving ? moving.pose(joints ? at : wheel) : {};
+        const draw = (mode, from, to, per) => parts.forEach((p, i) => {
+          gl.uniform3fv(u("tint"), picking ? [(i + 1) * 10 / 255, 0, 0] : p.own ? [0.86, 0.36, 0.19] : [0.87, 0.89, 0.875]);
           gl.uniformMatrix4fv(u("part"), false, pose[p.move] ? partMatrix(pose[p.move]) : still);
           gl.drawArrays(mode, p[from] * per, (p[to] - p[from]) * per);
         });
         use("p", posB); use("n", norB);
-        gl.uniform1f(u("line"), 0);
+        gl.uniform1f(u("line"), picking ? 2 : 0);
         draw(gl.TRIANGLES, "start", "end", 3);
+        if (picking) return;
         use("p", lineB); gl.disableVertexAttribArray(gl.getAttribLocation(prog, "n"));
         gl.uniform1f(u("line"), 1);
         draw(gl.LINES, "line", "lineEnd", 1);
-        requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
     }).catch(giveUp);

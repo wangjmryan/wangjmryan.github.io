@@ -352,6 +352,9 @@ figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.8125rem; line
 .media > figure .model { width: 100%; }
 .model { display: block; width: 32rem; max-width: 100%; max-height: var(--tall); aspect-ratio: var(--ratio); background: #EEF0EE; cursor: grab; touch-action: pan-y; }   /* vertical drags still scroll */
 .model:active { cursor: grabbing; }
+.joints { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 0.5rem; }     /* the arm's sliders */
+.joints label { flex: 1 1 5rem; color: var(--muted); font-size: 0.8125rem; }
+.joints input { display: block; width: 100%; height: 1.75rem; margin: 0; accent-color: var(--ink); cursor: pointer; }
 
 /* Two or three pictures: the big one beside the text, the rest larger across the bottom. */
 .body:not(.wide):has(.row) .media { display: contents; }

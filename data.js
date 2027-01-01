@@ -72,8 +72,7 @@ const SITE = {
       ],
       media: [
         { image: "assets/lower_arm.webp", alt: "CAD render of the lower arm: a black forearm motor, two aluminum frames joined by a silver wrist motor, and a gripper with two fingers", caption: "The full arm, 322 mm from elbow to fingertips", ratio: "16 / 9" },
-        { image: "assets/lower_arm_frames.webp", alt: "The lower arm from the other side, with the forearm and wrist frames in orange and everything else in grey", caption: "My two frames, in orange", ratio: "16 / 10" },
-        { model: "assets/lower_arm_frames.stl", image: "assets/lower_arm_frames.webp", alt: "3D model of the forearm and wrist frames", caption: "The frames alone. Drag to turn them", ratio: "16 / 10" },
+        { model: "assets/lower_arm_moving.stl", runs: "arm", image: "assets/lower_arm_frames.webp", alt: "3D model of the lower arm, with the forearm and wrist frames in orange", caption: "Drag the claw or a frame to move it, or the background to look around. My frames are in orange; the motors and gripper are simplified.", ratio: "16 / 9" },
       ],
     },
     {
