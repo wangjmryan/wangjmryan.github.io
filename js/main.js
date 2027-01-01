@@ -4,7 +4,7 @@
    You shouldn't need to edit this to change content. In order:
      1. Helpers   — making HTML elements, inline links, icons
      2. Home      — the tabs and what is under them
-     3. Popout    — one project or poem, opened over the page at #slug
+     3. Popout    — one project, job or poem, opened over the page at #slug
      4. Theme     — light / dark
    ========================================================================== */
 
@@ -66,9 +66,12 @@
   // Each tab has its own address too: #experience, #about. No address means projects.
   const TABS = {
     projects: () => SITE.projects.map(card),
-    experience: () => SITE.experience.map((e) => h("div", { class: "item job" },
-      e.logo && h("img", { src: e.logo, alt: "" }),
-      h("b", null, e.title, h("small", null, h("em", null, e.role), e.dates)))),
+    experience: () => SITE.experience.map((e) => {
+      const href = e.slug ? "#" + e.slug : e.href;
+      return h(href ? "a" : "div", { class: "job", href },
+        e.logo && h("img", { src: e.logo, alt: "" }),
+        h("div", null, h("b", null, e.title), h("small", null, h("em", null, e.role), e.dates)));
+    }),
     about: () => SITE.aboutMe.map((t) => t.image ? figure(t) : tile(t)),
   };
 
@@ -332,9 +335,10 @@
 
   // Addresses from the previous version of the site still work.
   const OLD = { garmin: "baseline", stirling: "cad" };
+  const JOBS = SITE.experience.filter((e) => e.slug);     // the ones with a popout
   function current() {
     const slug = location.hash.replace(/^#(build\/)?/, "");
-    return [...SITE.projects, ...SITE.poems].find((p) => p.slug === (OLD[slug] || slug));
+    return [...SITE.projects, ...JOBS, ...SITE.poems].find((p) => p.slug === (OLD[slug] || slug));
   }
 
   function close() {
@@ -346,14 +350,14 @@
   function sync() {
     zoom.close();
     const p = current(), name = location.hash.slice(1) || "projects";
-    showTab(!p && Object.hasOwn(TABS, name) ? name : tab || (p?.poem ? "about" : "projects"));
+    showTab(!p && Object.hasOwn(TABS, name) ? name : tab || (p?.poem ? "about" : JOBS.includes(p) ? "experience" : "projects"));
     pop.classList.toggle("leaving", !p);
     if (!p) {
       setTimeout(() => { if (pop.matches(".leaving")) { pop.close(); pop.replaceChildren(); } }, reduceMotion.matches ? 0 : 140);     // once it has faded away
       document.title = home;
       return;
     }
-    const list = SITE.projects, i = list.indexOf(p);
+    const list = JOBS.includes(p) ? JOBS : SITE.projects, i = list.indexOf(p);
     const step = (icon, word, by, key) => {
       const to = list[(i + by + list.length) % list.length];
       return iconButton(icon, word + ": " + to.title, { "data-key": key, onclick: () => location.replace("#" + to.slug) });
@@ -375,13 +379,13 @@
 
   // Who it was with, above the text.
   function byline(p) {
-    const line = [p.role, p.status].filter(Boolean).join(" · ");
+    const line = [p.role, p.status, p.dates].filter(Boolean).join(" · ");
     return (p.team || line) && h("p", { class: "byline" }, p.team, p.team && line && h("br"), line);
   }
 
   // Skills are filled bubbles and tools outlined ones.
   function bubbles(p) {
-    return h("ul", { class: "tags", "aria-label": "Skills and tools" },
+    return p.skills && h("ul", { class: "tags", "aria-label": "Skills and tools" },
       p.skills.map((t) => h("li", { class: "skill" }, t)), p.tools && p.tools.split(", ").map((t) => h("li", null, t)));
   }
 
