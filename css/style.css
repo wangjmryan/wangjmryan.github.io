@@ -347,6 +347,16 @@ figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.8125rem; line
 .model { display: block; width: 32rem; max-width: 100%; max-height: var(--tall); aspect-ratio: var(--ratio); background: #EEF0EE; cursor: grab; touch-action: pan-y; }   /* vertical drags still scroll */
 .model:active { cursor: grabbing; }
 
+/* Two or three pictures: the big one beside the text, the rest larger across the bottom. */
+.body:not(.wide):has(.row) .media { display: contents; }
+.body:not(.wide) .row { order: 2; margin: 0; }
+@media (min-width: 56rem) {
+  .body:not(.wide):has(.row) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .body:not(.wide):has(.row) > :last-child { position: static; }
+  .body:not(.wide) .row { grid-column: 1 / -1; }
+  .body:not(.wide) .row :is(video, .player, .model, .full) { width: 100%; max-height: none; }
+}
+
 /* More than three pictures: the first across the top, the text under it, then pairs, with an odd one at the end across. */
 .wide .media { display: contents; }
 .wide .row { order: 2; flex-wrap: wrap; row-gap: 1.25rem; margin: 0; }
