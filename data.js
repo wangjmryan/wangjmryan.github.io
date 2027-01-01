@@ -31,11 +31,12 @@
    - Projects show in the order they're listed: strongest first.
    - Links work in text, points, team and captions: [the words](https://the-url). **Words** are bold.
      Not in the hook, since the whole row is already a link.
+   - wide: true puts the first picture across the top with the text under it. Projects with more than three pictures do this by themselves.
    - Keep a comma after every item in a list.
    ========================================================================== */
 
 const SITE = {
-  updated: "28 December 2026",   // shown at the bottom of the page
+  updated: "1 January 2027",   // shown at the bottom of the page
 
   projects: [
     {
@@ -58,18 +59,19 @@ const SITE = {
     },
     {
       slug: "robot-navigation", title: "Robot navigation in simulation",
-      hook: "A simulated robot that maps its surroundings with lidar and drives to a goal.",
+      hook: "A simulated robot that maps its surroundings with lidar and drives from goal to goal.",
       thumb: "assets/thumbs/robot-navigation.webp",
       skills: ["Robotics", "Software"], tools: "ROS 2, C++, Docker, Gazebo, Foxglove",
       code: "https://github.com/wangjmryan/wato_asd_training",
-      text: "A simulated robot that maps its surroundings with lidar and drives to a goal. I did this for [WATonomous](https://www.watonomous.ca)'s autonomous software bootcamp. I built it together with AI, starting from their [training repo](https://github.com/WATonomous/wato_asd_training) and following their guide.",
+      text: "A simulated robot that maps its surroundings with lidar and drives from goal to goal. I did this for [WATonomous](https://www.watonomous.ca)'s autonomous software bootcamp. I built it together with AI, starting from their [training repo](https://github.com/WATonomous/wato_asd_training) and following their guide.",
       points: [
         "**Costmap:** turns each lidar scan into a grid, with extra cost near obstacles.",
-        "**Map memory:** joins those grids into one map. It never forgets, so an obstacle that moved would leave a \"ghost wall\" behind.",
+        "**Map memory:** joins those grids into one map, which fills in as the robot drives. It never forgets, so an obstacle that moved would leave a \"ghost wall\" behind.",
         "**Planner:** finds a path to the goal with A* search, and keeps replanning. The robot kept clipping walls, so I tuned this to stay further away.",
         "**Control:** steers towards a point a little further along the path (pure pursuit).",
       ],
-      media: [{ video: "assets/robot_navigation.mp4", image: "assets/robot_navigation.webp", alt: "Top-down view of the simulated robot following a green path around obstacles", caption: "4x speed. Green is the planned path; pink and purple are areas to avoid.", ratio: "1 / 1" }],
+      wide: true,
+      media: [{ video: "assets/robot_navigation.mp4", image: "assets/robot_navigation.webp", alt: "The simulated robot following a green path around obstacles, seen from above, from behind and through its camera", caption: "Three goals in one run. The green line is the planned path; pink and purple are areas to avoid.", ratio: "959 / 407" }],
     },
     {
       slug: "cyberdeck", title: "Handheld cyberdeck",

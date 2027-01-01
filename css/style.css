@@ -357,7 +357,7 @@ figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.8125rem; line
   .body:not(.wide) .row :is(video, .player, .model, .full) { width: 100%; max-height: none; }
 }
 
-/* More than three pictures: the first across the top, the text under it, then pairs, with an odd one at the end across. */
+/* More than three pictures, or wide: true: the first across the top, the text under it, then pairs, with an odd one at the end across. */
 .wide .media { display: contents; }
 .wide .row { order: 2; flex-wrap: wrap; row-gap: 1.25rem; margin: 0; }
 .wide .row figure { flex-basis: 40%; }
