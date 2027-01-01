@@ -346,7 +346,7 @@
     pop.replaceChildren(h("div", { class: "pop" },
       h("header", null, title,
         h("div", { class: "pop-buttons" }, !p.poem && [step("prev", "Previous", -1, "ArrowLeft"), step("next", "Next", 1, "ArrowRight")], iconButton("close", "Close", { onclick: close }))),
-      p.poem ? h("p", { class: "poem" }, p.poem) : h("div", { class: "body" + (!p.media ? " no-media" : p.media.length > 3 ? " wide" : "") }, media(p),
+      p.poem ? h("p", { class: "poem" }, p.poem) : h("div", { class: "body" + (!p.media ? " no-media" : p.wide || p.media.length > 3 ? " wide" : "") }, media(p),
         h("div", null, byline(p), p.text && h("p", null, p.text),
           p.points && h("ul", { class: "points" }, p.points.map((t) => h("li", null, t))),
           bubbles(p), codeLink(p)))));
