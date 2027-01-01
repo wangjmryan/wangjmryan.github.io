@@ -115,6 +115,7 @@ const SITE = {
         { image: "assets/marsivity_new_tools.webp", alt: "A tool shed in the greenhouse with a green sprayer, a shovel hanging on a pegboard and a lamp", caption: "My sprayer, shovel and lamp", ratio: "16 / 9" },
         { image: "assets/marsivity_crops.webp", alt: "Watermelons and tomatoes growing in a soil bed inside the greenhouse", caption: "Greenhouse", ratio: "16 / 9" },
         { image: "assets/marsivity_hub_hologram.webp", alt: "A glowing hologram of Mars in the middle of the base's domed hub", caption: "The hub", ratio: "16 / 9" },
+        { image: "assets/marsivity_rover_front.webp", alt: "The rover from the front on red ground, with the base behind it", caption: "The rover", ratio: "16 / 9" },
         { image: "assets/marsivity_rover.webp", alt: "Driving the rover across red ground, hands on the wheel, with the base ahead", caption: "Driving through Gale Crater", ratio: "16 / 9" },
       ],
     },
